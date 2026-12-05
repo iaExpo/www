@@ -384,22 +384,86 @@
       .authority-chip { background: var(--glass); border: 1px solid var(--glass-border); border-radius: 100px; padding: 8px 18px; font-size: 12.5px; font-weight: 600; color: var(--text-muted); }
 
       /* ── SPEAKERS ── */
-      #speakers { background: var(--dark-2); }
-      .spk-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; margin-top: 48px; }
-      .spk-card {
-        background: var(--glass); border: 1px solid var(--glass-border); border-radius: 18px; padding: 24px 16px 20px;
-        text-align: center; position: relative; overflow: hidden; transition: all 0.3s;
-      }
-      .spk-card:hover { border-color: rgba(0,212,255,0.35); transform: translateY(-3px); }
-      .spk-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--gradient-1); opacity: 0.7; }
-      .spk-avatar {
-        width: 72px; height: 72px; border-radius: 50%; margin: 0 auto 14px; object-fit: cover;
-        border: 2px solid rgba(0,212,255,0.35); display: block;
-      }
-      .spk-name { font-size: 13.5px; font-weight: 700; color: var(--text); margin-bottom: 4px; line-height: 1.25; }
-      .spk-role { font-size: 10.5px; color: var(--cyan); font-weight: 600; line-height: 1.4; }
-      @media(max-width:900px) { .spk-grid { grid-template-columns: repeat(3, 1fr); } }
-      @media(max-width:560px) { .spk-grid { grid-template-columns: repeat(2, 1fr); } }
+      #speakers { background: var(--dark-2); overflow: hidden; }
+      #speakers::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 10% 0%, rgba(0,212,255,0.08) 0%, transparent 55%), radial-gradient(ellipse at 90% 60%, rgba(124,58,237,0.10) 0%, transparent 55%); }
+      #speakers .si { position: relative; }
+      #speakers svg { width: 12px; height: 12px; margin-top: 1px; fill: none; stroke: currentColor; stroke-width: 2; flex-shrink: 0; }
+      .spk-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; margin-top: 36px; background: var(--glass-border); border: 1px solid var(--glass-border); border-radius: 16px; overflow: hidden; }
+      .spk-stats div { background: var(--dark-2); padding: 18px 12px; text-align: center; }
+      .spk-stats b { display: block; font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 700; line-height: 1.1; background: var(--gradient-1); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .spk-stats span { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); font-weight: 600; }
+      .spk-badge { display: inline-block; align-self: flex-start; font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--cyan); background: var(--cyan-dim); border: 1px solid rgba(0,212,255,0.3); border-radius: 100px; padding: 5px 12px; }
+      .spk-badge.gold { color: var(--gold); background: rgba(245,158,11,0.1); border-color: rgba(245,158,11,0.35); }
+      .spk-more { color: var(--cyan); font-weight: 700; font-size: 12px; white-space: nowrap; }
+
+      .spk-feature { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 40px; }
+      .spk-hero { display: grid; grid-template-columns: 190px 1fr; background: linear-gradient(135deg, rgba(255,255,255,0.05), rgba(255,255,255,0.015)); border: 1px solid var(--glass-border); border-radius: 22px; overflow: hidden; text-decoration: none; color: var(--text); position: relative; transition: all 0.35s; }
+      .spk-hero::after { content: ''; position: absolute; inset: 0; border-radius: 22px; padding: 1px; background: var(--gradient-1); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; opacity: 0.45; pointer-events: none; transition: opacity 0.35s; }
+      .spk-hero:first-child::after { background: var(--gradient-gold); }
+      a.spk-hero:hover { transform: translateY(-4px); box-shadow: 0 20px 50px rgba(0,0,0,0.45), 0 0 40px rgba(0,212,255,0.12); }
+      a.spk-hero:hover::after { opacity: 1; }
+      .spk-hero-photo { position: relative; min-height: 220px; }
+      .spk-hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
+      .spk-hero-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 55%, rgba(10,15,30,0.9)); }
+      .spk-hero-body { padding: 24px 24px 22px 18px; display: flex; flex-direction: column; gap: 8px; justify-content: center; }
+      .spk-hero-name { font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700; line-height: 1.15; margin-top: 4px; }
+      .spk-hero-role { font-size: 13px; color: var(--text-muted); line-height: 1.45; }
+      .spk-hero-role b { color: var(--text); font-weight: 600; }
+      .spk-hero-talk { font-size: 14.5px; line-height: 1.5; color: var(--text); font-weight: 500; }
+      .spk-hero-talk b { color: var(--gold); font-weight: 700; }
+      .spk-hero-meta { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; font-size: 12px; color: var(--text-muted); font-weight: 600; margin-top: 4px; }
+      .spk-hero-meta span { display: inline-flex; align-items: center; gap: 5px; }
+
+      .spk-label { display: flex; align-items: center; gap: 16px; margin: 56px 0 22px; }
+      .spk-label span { font-family: 'Space Grotesk', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text); }
+      .spk-label i { flex: 1; height: 1px; background: linear-gradient(90deg, rgba(0,212,255,0.4), transparent); }
+
+      .spk-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+      .spk-card { display: flex; flex-direction: column; background: var(--glass); border: 1px solid var(--glass-border); border-radius: 18px; overflow: hidden; text-decoration: none; color: var(--text); transition: all 0.35s; position: relative; }
+      .spk-card:hover { border-color: rgba(0,212,255,0.45); transform: translateY(-5px); box-shadow: 0 18px 40px rgba(0,0,0,0.45), 0 0 30px rgba(0,212,255,0.12); }
+      .spk-photo { position: relative; aspect-ratio: 1 / 1; overflow: hidden; background: var(--dark-3); }
+      .spk-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; display: block; transition: transform 0.6s cubic-bezier(0.16,1,0.3,1); }
+      .spk-card:hover .spk-photo img { transform: scale(1.06); }
+      .spk-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(3,7,18,0.85)); }
+      .spk-when { position: absolute; left: 12px; bottom: 12px; z-index: 1; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; color: #fff; background: rgba(3,7,18,0.7); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.15); border-radius: 100px; padding: 4px 10px; }
+      .spk-body { padding: 16px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+      .spk-track { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--purple-light); }
+      .spk-name { font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 700; line-height: 1.2; }
+      .spk-role { font-size: 12px; color: var(--text-muted); line-height: 1.45; }
+      .spk-role b { color: var(--cyan); font-weight: 600; }
+      .spk-talk { font-size: 13px; line-height: 1.5; color: #e5e7eb; font-style: italic; margin-top: 4px; flex: 1; }
+      .spk-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 10px; padding-top: 12px; border-top: 1px solid var(--glass-border); }
+      .spk-from { display: inline-flex; align-items: flex-start; line-height: 1.35; gap: 5px; font-size: 11px; color: var(--text-dim); font-weight: 600; min-width: 0; }
+      .spk-card .spk-more { font-size: 11.5px; opacity: 0.85; }
+
+      .pnl-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+      .pnl { background: linear-gradient(160deg, rgba(124,58,237,0.10), rgba(0,212,255,0.04) 60%); border: 1px solid var(--glass-border); border-radius: 22px; padding: 24px; }
+      .pnl-head { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; margin-bottom: 20px; }
+      .pnl-tag { font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--orange); }
+      .pnl-title { font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; line-height: 1.2; margin-top: 6px; }
+      .pnl-sub { font-size: 13px; color: var(--text-muted); margin-top: 4px; line-height: 1.45; }
+      .pnl-mod { display: flex; align-items: center; gap: 8px; text-decoration: none; color: var(--text); background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); border-radius: 100px; padding: 4px 12px 4px 4px; flex-shrink: 0; font-size: 12px; font-weight: 700; line-height: 1.15; transition: border-color 0.2s; }
+      .pnl-mod:hover { border-color: var(--cyan); }
+      .pnl-mod img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; }
+      .pnl-mod small { display: block; font-size: 9.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-dim); }
+      .pnl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; }
+      .pnl-person { text-align: center; text-decoration: none; color: var(--text); background: rgba(3,7,18,0.45); border: 1px solid var(--glass-border); border-radius: 16px; padding: 16px 8px 14px; transition: all 0.3s; display: flex; flex-direction: column; align-items: center; }
+      .pnl-person:hover { border-color: rgba(0,212,255,0.45); transform: translateY(-3px); }
+      .pnl-person img { width: 76px; height: 76px; border-radius: 50%; object-fit: cover; object-position: center 20%; padding: 2px; background: var(--gradient-1); margin-bottom: 10px; }
+      .pnl-name { font-size: 13px; font-weight: 700; line-height: 1.25; }
+      .pnl-role { font-size: 10.5px; color: var(--text-muted); line-height: 1.4; margin-top: 4px; }
+      .pnl-from { display: inline-flex; align-items: center; gap: 4px; font-size: 10px; color: var(--text-dim); font-weight: 600; margin-top: auto; padding-top: 8px; }
+
+      .spk-teaser { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; border: 1px dashed rgba(0,212,255,0.3); border-radius: 16px; padding: 18px 22px; background: rgba(0,212,255,0.03); }
+      .spk-teaser p { font-size: 14px; color: var(--text-muted); flex: 1; min-width: 240px; }
+      .spk-teaser b { color: var(--text); }
+      .spk-ctas { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; align-items: center; margin-top: 40px; }
+      .spk-ghost { font-size: 14px; font-weight: 700; color: var(--text); text-decoration: none; border: 1px solid var(--glass-border); border-radius: 8px; padding: 13px 26px; transition: all 0.2s; }
+      .spk-ghost:hover { border-color: var(--cyan); color: var(--cyan); }
+
+      @media(max-width:1024px) { .spk-grid { grid-template-columns: repeat(3, 1fr); } .spk-feature, .pnl-wrap { grid-template-columns: 1fr; } }
+      @media(max-width:760px) { .spk-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; } .spk-stats { grid-template-columns: repeat(2, 1fr); } .pnl-grid { grid-template-columns: repeat(2, 1fr); } .pnl-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; } .pnl-head { flex-direction: column; } }
+      @media(max-width:520px) { .spk-hero { grid-template-columns: 1fr; } .spk-hero-photo { min-height: 0; aspect-ratio: 16 / 10; } .spk-hero-photo::after { background: linear-gradient(180deg, transparent 50%, rgba(10,15,30,0.9)); } .spk-hero-body { padding: 18px; } .spk-grid { grid-template-columns: 1fr; } .spk-photo { aspect-ratio: 4 / 3; } }
 
       /* ── PROGRAMA (condensado) ── */
       .prog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 48px; }
@@ -1134,25 +1198,196 @@
 
     <div class="gd"></div>
 
-    <!-- ═══════════ 07 · SPEAKERS / AUDIENCIA ═══════════ -->
+    <!-- ═══════════ 07 · SPEAKERS — CONFERENCISTAS Y PANELISTAS ═══════════ -->
     <section id="speakers">
       <div class="si">
-        <div class="eyebrow">Speakers</div>
-        <h2 class="stitle reveal">Tu <span class="accent">voz y experiencia</span> en el escenario <span class="accent">IA Expo</span></h2>
-        <p class="sdesc reveal d1">Líderes, expertos y creadores que están usando la IA para transformar negocios, carreras y vidas — compartiendo lo que realmente funciona.</p>
-        <div class="spk-grid">
-          <div class="spk-card reveal"><img class="spk-avatar" src="https://assets.cdn.filesafe.space/5RXj1eDQIjNx7eCHKaZA/media/6a7e0e0a99074f5ef685bda0.jpg" alt="Dr. Eduardo Pérez" loading="lazy"><div class="spk-name">Dr. Eduardo Pérez</div><div class="spk-role">Chair · IA Expo Internacional</div></div>
-          <div class="spk-card reveal"><img class="spk-avatar" src="https://assets.cdn.filesafe.space/5RXj1eDQIjNx7eCHKaZA/media/6a7e0e0a99074f5ef685bd9b.jpg" alt="Dr. Javier Novoa" loading="lazy"><div class="spk-name">Dr. Javier Novoa</div><div class="spk-role">Director General · Cultura Ágil</div></div>
-          <div class="spk-card reveal"><img class="spk-avatar" src="https://assets.cdn.filesafe.space/5RXj1eDQIjNx7eCHKaZA/media/6a7e0e0a5fc842636e8cecde.jpg" alt="Martín Sierra" loading="lazy"><div class="spk-name">Martín Sierra</div><div class="spk-role">PMO &amp; VMO Leader · Aeroméxico</div></div>
-          <div class="spk-card reveal"><img class="spk-avatar" src="https://assets.cdn.filesafe.space/5RXj1eDQIjNx7eCHKaZA/media/6a558fef0bc316e6a67cc189.jpg" alt="Max Quiroz" loading="lazy"><div class="spk-name">Max Quiroz</div><div class="spk-role">Director · Max &amp; Ruth Training</div></div>
-          <div class="spk-card reveal"><img class="spk-avatar" src="https://assets.cdn.filesafe.space/5RXj1eDQIjNx7eCHKaZA/media/6a733fdbac7d7ffc64ffc480.jpg" alt="Noelia González" loading="lazy"><div class="spk-name">Noelia González</div><div class="spk-role">Directora · Voiceinteractivos</div></div>
-          <div class="spk-card reveal"><img class="spk-avatar" src="https://assets.cdn.filesafe.space/5RXj1eDQIjNx7eCHKaZA/media/6a7b6982c94680bcf1fbcf02.jpg" alt="Pau Martí Felip" loading="lazy"><div class="spk-name">Pau Martí Felip</div><div class="spk-role">Profesor &amp; Divulgador · IA Aplicada</div></div>
-          <div class="spk-card reveal"><img class="spk-avatar" src="https://assets.cdn.filesafe.space/5RXj1eDQIjNx7eCHKaZA/media/6a7e0e0a255b571c8ef048b1.jpg" alt="Lic. Tere Olvera" loading="lazy"><div class="spk-name">Lic. Tere Olvera</div><div class="spk-role">Producción &amp; ExperiencIA</div></div>
-          <div class="spk-card reveal"><img class="spk-avatar" src="https://assets.cdn.filesafe.space/5RXj1eDQIjNx7eCHKaZA/media/6a7e0e0afe4291bd106a19fd.jpg" alt="Alejandra Díaz" loading="lazy"><div class="spk-name">Alejandra Díaz</div><div class="spk-role">CEO &amp; Cofundadora · CREAVIZER</div></div>
-          <div class="spk-card reveal"><img class="spk-avatar" src="https://assets.cdn.filesafe.space/5RXj1eDQIjNx7eCHKaZA/media/6a81045da6a03cda06d633b9.jpg" alt="Paola Pérez" loading="lazy"><div class="spk-name">Paola Pérez</div><div class="spk-role">Cofundadora &amp; COO · Creavizer</div></div>
+        <div class="eyebrow">Speakers 2027</div>
+        <h2 class="stitle reveal">Quienes ya lo están <span class="accent">haciendo con IA</span>, en un solo escenario</h2>
+        <p class="sdesc reveal d1">Directivos, fundadores, investigadores y creadores de 6 países que comparten lo que realmente les funcionó (y lo que no) al llevar la IA a su trabajo, su empresa y su vida.</p>
+
+        <div class="spk-stats reveal d1">
+          <div><b>9</b><span>Conferencistas</span></div>
+          <div><b>5</b><span>Panelistas</span></div>
+          <div><b>2</b><span>Paneles en vivo</span></div>
+          <div><b>6</b><span>Países</span></div>
         </div>
-        <div style="text-align:center;margin-top:36px;" class="reveal">
-          <a href="https://convocatoria.iaExpo.ai" class="nav-cta" style="display:inline-flex;font-size:14px;padding:14px 32px;margin-left:0;">Quiero ser Speaker →</a>
+
+        <!-- Destacados: anfitrión + sesiones magistrales -->
+        <div class="spk-feature">
+          <div class="spk-hero reveal">
+            <div class="spk-hero-photo"><img src="https://assets.cdn.filesafe.space/5RXj1eDQIjNx7eCHKaZA/media/6a7e0e0a99074f5ef685bda0.jpg" alt="Dr. Eduardo Pérez" loading="lazy"></div>
+            <div class="spk-hero-body">
+              <span class="spk-badge gold">Anfitrión · Apertura y clausura</span>
+              <div class="spk-hero-name">Dr. Eduardo Pérez</div>
+              <div class="spk-hero-role">Chair · IA Expo Internacional</div>
+              <p class="spk-hero-talk">Abre y cierra ambos días: <b>Bienvenida</b> el viernes 29 a las 10:00 y <b>Cierre del evento</b> el sábado 30 a las 16:10.</p>
+              <div class="spk-hero-meta"><span>Vie 29 · 10:00</span><span>Sáb 30 · 16:10</span></div>
+            </div>
+          </div>
+          <a class="spk-hero reveal d1" href="https://iaexpo.github.io/2027.Articulos/DrJorgeLozoya.html" target="_blank" rel="noopener">
+            <div class="spk-hero-photo"><img src="https://iaexpo.github.io/2027.Articulos/web/DrJorgeLozoya.jpg" alt="Dr. Jorge Lozoya" loading="lazy"></div>
+            <div class="spk-hero-body">
+              <span class="spk-badge">Sesión magistral · Visión y Futuro</span>
+              <div class="spk-hero-name">Dr. Jorge Lozoya</div>
+              <div class="spk-hero-role">Profesor Investigador · <b>Tecnológico de Monterrey</b></div>
+              <p class="spk-hero-talk">“El Fantástico: de la historia a la experiencia inmersiva”</p>
+              <div class="spk-hero-meta"><span>Vie 29 · 10:10</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>Monterrey, México</span><span class="spk-more">Ver perfil →</span></div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Conferencias -->
+        <div class="spk-label reveal"><span>Conferencias</span><i></i></div>
+        <div class="spk-grid">
+          <a class="spk-card reveal" href="https://iaexpo.github.io/2027.Articulos/EdgarGonzalez.html" target="_blank" rel="noopener">
+            <div class="spk-photo"><img src="https://iaexpo.github.io/2027.Articulos/web/EdgarGonzalez.jpg" alt="Edgar González Allegre" loading="lazy"><span class="spk-when">Vie 29 · 11:00</span></div>
+            <div class="spk-body">
+              <span class="spk-track">Visión y Futuro</span>
+              <div class="spk-name">Edgar González Allegre</div>
+              <div class="spk-role">Cofundador · Autor de TecnoSapiens · <b>UltraMed</b></div>
+              <div class="spk-talk">“El Sistema Operativo Socrático: de metacognición a metaprompts”</div>
+              <div class="spk-foot"><span class="spk-from"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>Ciudad de México, México</span><span class="spk-more">Ver perfil →</span></div>
+            </div>
+          </a>
+          <a class="spk-card reveal d1" href="https://iaexpo.github.io/2027.Articulos/RobertoDeDiego.html" target="_blank" rel="noopener">
+            <div class="spk-photo"><img src="https://iaexpo.github.io/2027.Articulos/web/RobertoDeDiego.jpg" alt="Roberto de Diego" loading="lazy"><span class="spk-when">Vie 29 · 12:20</span></div>
+            <div class="spk-body">
+              <span class="spk-track">Visión y Futuro</span>
+              <div class="spk-name">Roberto de Diego</div>
+              <div class="spk-role">Consejero independiente · Ex CEO de Jazztel y BT España · <b>Alacran Advisory</b></div>
+              <div class="spk-talk">“Delegar sin cruzar la frontera: cómo gobernar agentes de IA en un grupo asegurador”</div>
+              <div class="spk-foot"><span class="spk-from"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>Madrid, España</span><span class="spk-more">Ver perfil →</span></div>
+            </div>
+          </a>
+          <a class="spk-card reveal d2" href="https://iaexpo.github.io/2027.Articulos/LuzAngelicaForero.html" target="_blank" rel="noopener">
+            <div class="spk-photo"><img src="https://iaexpo.github.io/2027.Articulos/web/LuzAngelicaForero.jpg" alt="Luz Angélica Forero" loading="lazy"><span class="spk-when">Vie 29 · 14:00</span></div>
+            <div class="spk-body">
+              <span class="spk-track">Mercadotecnia</span>
+              <div class="spk-name">Luz Angélica Forero</div>
+              <div class="spk-role">Cofundadora &amp; CMO · <b>Lanza Fácil</b></div>
+              <div class="spk-talk">“Los 5 robos para crear todo un mes de contenido en 1 día”</div>
+              <div class="spk-foot"><span class="spk-from"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>Colombia</span><span class="spk-more">Ver perfil →</span></div>
+            </div>
+          </a>
+          <a class="spk-card reveal d3" href="https://iaexpo.github.io/2027.Articulos/SharonTirado.html" target="_blank" rel="noopener">
+            <div class="spk-photo"><img src="https://iaexpo.github.io/2027.Articulos/web/SharonTirado.jpg" alt="Sharon Tirado" loading="lazy"><span class="spk-when">Vie 29 · 14:35</span></div>
+            <div class="spk-body">
+              <span class="spk-track">Mercadotecnia</span>
+              <div class="spk-name">Sharon Tirado</div>
+              <div class="spk-role">Fundadora · IA para ventas y marketing · <b>Infinia Media</b></div>
+              <div class="spk-talk">“De usar IA a vender servicios de IA: experiencias en negocios latinos”</div>
+              <div class="spk-foot"><span class="spk-from"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>Miami, EE. UU.</span><span class="spk-more">Ver perfil →</span></div>
+            </div>
+          </a>
+          <a class="spk-card reveal" href="https://iaexpo.github.io/2027.Articulos/DrJavierNovoa.html" target="_blank" rel="noopener">
+            <div class="spk-photo"><img src="https://iaexpo.github.io/2027.Articulos/web/DrJavierNovoa.jpg" alt="Dr. Javier Novoa" loading="lazy"><span class="spk-when">Sáb 30 · 11:00</span></div>
+            <div class="spk-body">
+              <span class="spk-track">Cultura Empresarial</span>
+              <div class="spk-name">Dr. Javier Novoa</div>
+              <div class="spk-role">Director General · Cultura organizacional · <b>Cultura Ágil</b></div>
+              <div class="spk-talk">“El sentido de propósito ante la IA: cómo potenciar (y no inhibir) el talento”</div>
+              <div class="spk-foot"><span class="spk-from"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>Ciudad de México, México</span><span class="spk-more">Ver perfil →</span></div>
+            </div>
+          </a>
+          <a class="spk-card reveal d1" href="https://iaexpo.github.io/2027.Articulos/GinaSerrano.html" target="_blank" rel="noopener">
+            <div class="spk-photo"><img src="https://iaexpo.github.io/2027.Articulos/web/GinaSerrano.jpg" alt="Gina Serrano" loading="lazy"><span class="spk-when">Sáb 30 · 12:20</span></div>
+            <div class="spk-body">
+              <span class="spk-track">ROI y Automatización</span>
+              <div class="spk-name">Gina Serrano</div>
+              <div class="spk-role">Coach en comunicación · Conductora de TV · <b>Comunicación estratégica</b></div>
+              <div class="spk-talk">“De los nervios a la claridad: IA y comunicación ejecutiva”</div>
+              <div class="spk-foot"><span class="spk-from"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>Ciudad de México, México</span><span class="spk-more">Ver perfil →</span></div>
+            </div>
+          </a>
+          <a class="spk-card reveal d2" href="https://iaexpo.github.io/2027.Articulos/JuanDeLascurain.html" target="_blank" rel="noopener">
+            <div class="spk-photo"><img src="https://iaexpo.github.io/2027.Articulos/web/JuanDeLascurain.jpg" alt="Juan de Lascurain" loading="lazy"><span class="spk-when">Sáb 30 · 13:00</span></div>
+            <div class="spk-body">
+              <span class="spk-track">Casos Reales</span>
+              <div class="spk-name">Juan de Lascurain</div>
+              <div class="spk-role">Artista y diseñador · <b>Dream Big World</b></div>
+              <div class="spk-talk">“La IA es magia, pero se necesita un mago para hacer magia”</div>
+              <div class="spk-foot"><span class="spk-from"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>Ciudad de México, México</span><span class="spk-more">Ver perfil →</span></div>
+            </div>
+          </a>
+          <a class="spk-card reveal d3" href="https://iaexpo.github.io/2027.Articulos/NoeliaGonzalez.html" target="_blank" rel="noopener">
+            <div class="spk-photo"><img src="https://iaexpo.github.io/2027.Articulos/web/NoeliaGonzalez.jpg" alt="Noelia González" loading="lazy"><span class="spk-when">Sáb 30 · 14:40</span></div>
+            <div class="spk-body">
+              <span class="spk-track">Casos Reales</span>
+              <div class="spk-name">Noelia González</div>
+              <div class="spk-role">Docente universitaria · Directora · <b>Voiceinteractivos</b></div>
+              <div class="spk-talk">“La IA ya hace la tarea. ¿Y ahora qué?”</div>
+              <div class="spk-foot"><span class="spk-from"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>Argentina</span><span class="spk-more">Ver perfil →</span></div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Paneles -->
+        <div class="spk-label reveal"><span>Paneles</span><i></i></div>
+        <div class="pnl-wrap">
+          <div class="pnl reveal">
+            <div class="pnl-head">
+              <div>
+                <span class="pnl-tag">Panel · Viernes 29 · 16:00</span>
+                <div class="pnl-title">Visión y Futuro de la IA</div>
+                <div class="pnl-sub">¿Qué delegamos y qué seguimos decidiendo?</div>
+              </div>
+              <a class="pnl-mod" href="https://iaexpo.github.io/2027.Articulos/GinaSerrano.html" target="_blank" rel="noopener"><img src="https://iaexpo.github.io/2027.Articulos/web/GinaSerrano.jpg" alt="Gina Serrano" loading="lazy"><span><small>Modera</small>Gina Serrano</span></a>
+            </div>
+            <div class="pnl-grid">
+              <a class="pnl-person" href="https://iaexpo.github.io/2027.Articulos/JoePhillips.html" target="_blank" rel="noopener">
+                <img src="https://iaexpo.github.io/2027.Articulos/web/JoePhillips.jpg" alt="Joe Phillips" loading="lazy">
+                <div class="pnl-name">Joe Phillips</div>
+                <div class="pnl-role">Creador del Hybrid Workforce Standard</div>
+                <div class="pnl-from"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>San José, Costa Rica</div>
+              </a>
+              <a class="pnl-person" href="https://iaexpo.github.io/2027.Articulos/SergioGomez.html" target="_blank" rel="noopener">
+                <img src="https://iaexpo.github.io/2027.Articulos/web/SergioGomez.jpg" alt="Sergio G. Gómez" loading="lazy">
+                <div class="pnl-name">Sergio G. Gómez</div>
+                <div class="pnl-role">Fundador y CEO · Vantrium</div>
+                <div class="pnl-from"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>CDMX y Denver</div>
+              </a>
+              <a class="pnl-person" href="https://iaexpo.github.io/2027.Articulos/KarimKristell.html" target="_blank" rel="noopener">
+                <img src="https://iaexpo.github.io/2027.Articulos/web/KarimKristell.jpg" alt="Karim Kristell" loading="lazy">
+                <div class="pnl-name">Karim Kristell</div>
+                <div class="pnl-role">Psicóloga · Fundadora de Mente Colectiva</div>
+                <div class="pnl-from"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>Ciudad de México</div>
+              </a>
+            </div>
+          </div>
+          <div class="pnl reveal d1">
+            <div class="pnl-head">
+              <div>
+                <span class="pnl-tag">Panel · Sábado 30 · 15:20</span>
+                <div class="pnl-title">Casos y experiencias reales</div>
+                <div class="pnl-sub">Lo que funcionó, lo que falló y lo que haríamos distinto</div>
+              </div>
+              <a class="pnl-mod" href="https://iaexpo.github.io/2027.Articulos/GinaSerrano.html" target="_blank" rel="noopener"><img src="https://iaexpo.github.io/2027.Articulos/web/GinaSerrano.jpg" alt="Gina Serrano" loading="lazy"><span><small>Modera</small>Gina Serrano</span></a>
+            </div>
+            <div class="pnl-grid">
+              <a class="pnl-person" href="https://iaexpo.github.io/2027.Articulos/CristhelaChavez.html" target="_blank" rel="noopener">
+                <img src="https://iaexpo.github.io/2027.Articulos/web/CristhelaChavez.jpg" alt="Cristhela Chávez" loading="lazy">
+                <div class="pnl-name">Cristhela Chávez</div>
+                <div class="pnl-role">Fundadora y CEO · Consultoría Fourier</div>
+                <div class="pnl-from"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>Monterrey, México</div>
+              </a>
+              <a class="pnl-person" href="https://iaexpo.github.io/2027.Articulos/FranciscoUtrera.html" target="_blank" rel="noopener">
+                <img src="https://iaexpo.github.io/2027.Articulos/web/FranciscoUtrera.jpg" alt="Francisco Utrera Leyva" loading="lazy">
+                <div class="pnl-name">Francisco Utrera Leyva</div>
+                <div class="pnl-role">Managing Partner · Valenta · Ex AT&amp;T</div>
+                <div class="pnl-from"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>Ciudad de México</div>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="spk-teaser reveal">
+          <span class="spk-badge">Sábado 30 · 10:10 · Sesión magistral</span>
+          <p><b>Robots humanoides en el escenario.</b> Muy pronto anunciaremos la sesión magistral del sábado y la experiencia de b-drive.</p>
+        </div>
+
+        <div class="spk-ctas reveal">
+          <a href="#tickets" class="nav-cta" style="display:inline-flex;font-size:14px;padding:14px 32px;margin-left:0;">Asegura tu lugar →</a>
+          <a href="https://programa.iaExpo.ai" class="spk-ghost">Ver programa completo</a>
         </div>
       </div>
     </section>
