@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IA Expo Internacional 2027 · IA Para la Vida Real 2.0</title>
+    <meta name="description" content="IA Expo Internacional 2027 · 28, 29 y 30 de enero de 2027 · The Westin Santa Fe, Ciudad de México. No vienes a escuchar acerca de IA: vienes a vivir una ExperiencIA.">
+    <!-- Variante B (A/B testing) · Look & feel del Brochure IA Expo 2027 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Inter+Tight:wght@600;700;800;900&family=Lora:ital,wght@1,400;1,500;1,600&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --bg: #050820;
+        --bg-2: #0a0f2e;
+        --ink: #f3f4ff;
+        --muted: #aab0d6;
+        --dim: #6f76a6;
+        --cyan: #4cc9f0;
+        --blue: #3b82f6;
+        --violet: #8b7cf6;
+        --lilac: #c4a8f0;
+        --gold: #e8bd6a;
+        --gold-2: #f3d28f;
+        --line: rgba(150, 160, 255, 0.14);
+        --card: rgba(18, 24, 66, 0.55);
+        --card-2: rgba(255, 255, 255, 0.03);
+        --grad: linear-gradient(95deg, #4cc9f0 0%, #6f8cf7 30%, #8b7cf6 50%, #c4a8f0 72%, #e8bd6a 100%);
+        --grad-cool: linear-gradient(95deg, #4cc9f0 0%, #8b7cf6 60%, #c4a8f0 100%);
+        --grad-gold: linear-gradient(95deg, #f3d28f 0%, #e8bd6a 55%, #c9973f 100%);
+        --head: 'Inter Tight', 'Inter', system-ui, sans-serif;
+        --body: 'Inter', system-ui, sans-serif;
+        --serif: 'Lora', Georgia, serif;
+        --wrap: 1200px;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html { scroll-behavior: smooth; background: #060a26; }
+      body {
+        font-family: var(--body); color: var(--ink); line-height: 1.6; overflow-x: hidden;
+        background:
+          radial-gradient(1200px 700px at 85% -10%, rgba(80, 70, 200, 0.28), transparent 60%),
+          radial-gradient(900px 600px at -10% 40%, rgba(40, 90, 220, 0.18), transparent 60%),
+          linear-gradient(180deg, #050820 0%, #070b28 40%, #0b0d35 100%);
+        background-attachment: fixed;
+      }
+      #stars { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+      .page { position: relative; z-index: 1; }
+      a { color: inherit; }
+      img { max-width: 100%; display: block; }
+      ::-webkit-scrollbar { width: 5px; }
+      ::-webkit-scrollbar-track { background: var(--bg); }
+      ::-webkit-scrollbar-thumb { background: linear-gradient(var(--cyan), var(--violet)); border-radius: 3px; }
+
+      .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 28px; }
+      section { position: relative; padding: 110px 0; scroll-margin-top: 64px; }
+
+      /* ── Tipografía del brochure ── */
+      .eyebrow {
+        display: inline-flex; align-items: center; gap: 14px;
+        font-size: 12px; font-weight: 600; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold);
+        margin-bottom: 18px;
+      }
+      .eyebrow::before { content: ""; width: 34px; height: 1px; background: currentColor; opacity: .7; }
+      .eyebrow.cyan { color: var(--cyan); }
+      .slide-tag {
+        position: absolute; top: 44px; right: 28px; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--dim);
+      }
+      .slide-tag b { color: var(--muted); font-weight: 600; }
+      h1, h2, h3 { font-family: var(--head); font-weight: 800; letter-spacing: -0.035em; line-height: 1.02; }
+      h2 { font-size: clamp(34px, 5vw, 62px); margin-bottom: 20px; }
+      h3 { font-size: 22px; letter-spacing: -0.02em; line-height: 1.15; }
+      .g { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .gc { background: var(--grad-cool); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .gg { background: var(--grad-gold); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .lead { font-size: clamp(16px, 1.5vw, 19px); color: var(--muted); max-width: 640px; }
+      .lead strong { color: var(--ink); font-weight: 600; }
+      .serif { font-family: var(--serif); font-style: italic; font-weight: 400; }
+
+      /* ── Botones ── */
+      .btn {
+        display: inline-flex; align-items: center; gap: 10px; text-decoration: none; cursor: pointer;
+        font-family: var(--body); font-weight: 700; font-size: 15px; border-radius: 999px; padding: 15px 28px;
+        transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+      }
+      .btn-gold { background: var(--grad-gold); color: #1a1430; box-shadow: 0 10px 34px rgba(232, 189, 106, 0.28); }
+      .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 16px 44px rgba(232, 189, 106, 0.4); }
+      .btn-ghost { border: 1px solid rgba(76, 201, 240, 0.45); color: var(--cyan); padding: 13px 22px; font-size: 14px; font-weight: 600; }
+      .btn-ghost:hover { background: rgba(76, 201, 240, 0.08); }
+      .pill {
+        display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; padding: 7px 16px;
+        font-size: 13px; font-weight: 600; border: 1px solid var(--line); color: var(--muted); background: rgba(255,255,255,0.02);
+      }
+      .pill.c { border-color: rgba(76, 201, 240, 0.45); color: var(--cyan); }
+      .pill.o { border-color: rgba(232, 189, 106, 0.5); color: var(--gold); }
+
+      /* ── Tarjetas ── */
+      .card {
+        background: linear-gradient(180deg, rgba(30, 38, 96, 0.55), rgba(12, 16, 48, 0.55));
+        border: 1px solid var(--line); border-radius: 18px; padding: 26px;
+        backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+      }
+
+      /* ── NAV ── */
+      nav {
+        position: sticky; top: 0; z-index: 300; height: 64px;
+        background: rgba(5, 8, 32, 0.78); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+        border-bottom: 1px solid var(--line);
+      }
+      .nav-in { max-width: var(--wrap); margin: 0 auto; height: 100%; padding: 0 28px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+      .nav-logo img { height: 28px; width: auto; }
+      .nav-links { display: flex; align-items: center; gap: 4px; }
+      .nav-links a { text-decoration: none; font-size: 13.5px; color: var(--muted); padding: 8px 12px; border-radius: 8px; transition: color .2s, background .2s; }
+      .nav-links a:hover { color: var(--ink); background: rgba(255,255,255,0.05); }
+      .nav-links .btn { padding: 10px 20px; font-size: 13.5px; margin-left: 10px; color: #1a1430; }
+      .burger { display: none; background: none; border: 0; cursor: pointer; width: 40px; height: 40px; }
+      .burger span { display: block; width: 22px; height: 2px; background: var(--ink); margin: 5px auto; border-radius: 2px; transition: .25s; }
+      .mmenu { display: none; }
+
+      /* ── HERO ── */
+      #hero { padding: 70px 0 60px; min-height: calc(100vh - 64px); display: flex; align-items: center; overflow: hidden; }
+      .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 30px; align-items: center; }
+      .hero-title { font-size: clamp(54px, 8.4vw, 112px); line-height: 0.95; letter-spacing: -0.05em; margin-bottom: 28px; }
+      .hero-title .l1 { background: linear-gradient(95deg, #4cc9f0 0%, #7c8cf8 45%, #c4a8f0 85%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .hero-desc { font-size: clamp(17px, 1.6vw, 21px); color: #d6d9f5; max-width: 560px; margin-bottom: 32px; line-height: 1.55; }
+      .hero-desc strong { color: #fff; font-weight: 700; }
+      .hero-ctas { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 56px; }
+      .orb-wrap { position: relative; aspect-ratio: 1; width: 100%; max-width: 560px; justify-self: center; }
+      #orb { width: 100%; height: 100%; display: block; }
+      .hero-foot { display: grid; grid-template-columns: repeat(4, auto) 1fr; gap: 0; align-items: end; border-top: 1px solid var(--line); padding-top: 26px; }
+      .hstat { padding-right: 34px; margin-right: 34px; border-right: 1px solid var(--line); }
+      .hstat:nth-child(4) { border-right: 0; }
+      .hstat-n { font-family: var(--head); font-weight: 800; font-size: clamp(30px, 3.4vw, 44px); letter-spacing: -0.03em; line-height: 1; }
+      .hstat-l { font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--dim); margin-top: 8px; }
+      .hero-date { text-align: right; }
+      .hero-date .d { font-family: var(--head); font-weight: 800; font-size: clamp(30px, 3.4vw, 46px); letter-spacing: -0.03em; line-height: 1; }
+      .hero-date .s { font-size: 11px; letter-spacing: 0.28em; color: var(--gold); text-transform: uppercase; margin-top: 8px; font-weight: 600; }
+      .countdown { display: inline-flex; gap: 18px; margin-top: 14px; justify-content: flex-end; }
+      .cd { text-align: center; }
+      .cd b { display: block; font-family: var(--head); font-size: 22px; font-weight: 700; color: var(--ink); line-height: 1; font-variant-numeric: tabular-nums; }
+      .cd span { font-size: 9.5px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--dim); }
+
+      /* ── 03 · Ya lo vivimos ── */
+      .vivimos { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 50px; align-items: center; }
+      .stats6 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 34px; }
+      .s6 { padding: 18px 18px 16px; border-radius: 14px; }
+      .s6 .n { font-family: var(--head); font-weight: 800; font-size: 40px; letter-spacing: -0.03em; line-height: 1; }
+      .s6 .l { font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--dim); margin-top: 8px; line-height: 1.4; }
+      .collage { display: grid; grid-template-columns: repeat(6, 1fr); grid-auto-rows: 74px; gap: 14px; }
+      .collage figure { border-radius: 14px; overflow: hidden; border: 1px solid rgba(160, 170, 255, 0.22); box-shadow: 0 18px 40px rgba(0,0,0,0.45); }
+      .collage img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+      .collage figure:hover img { transform: scale(1.06); }
+      .c1 { grid-column: 1 / 4; grid-row: 1 / 3; transform: rotate(-1.2deg); }
+      .c2 { grid-column: 4 / 7; grid-row: 1 / 4; transform: rotate(1.4deg); }
+      .c3 { grid-column: 1 / 4; grid-row: 3 / 5; transform: rotate(0.8deg); }
+      .c4 { grid-column: 4 / 7; grid-row: 4 / 6; transform: rotate(-1deg); }
+      .c5 { grid-column: 1 / 4; grid-row: 5 / 7; transform: rotate(-0.6deg); }
+      .c6 { grid-column: 4 / 7; grid-row: 6 / 8; transform: rotate(1deg); }
+      .c7 { grid-column: 1 / 4; grid-row: 7 / 8; }
+
+      /* ── 04 · Testimonios ── */
+      .tgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 44px; }
+      .tcard { position: relative; padding: 28px 30px 24px; }
+      .tcard::after { content: "\201C"; position: absolute; top: 6px; right: 22px; font-family: var(--serif); font-size: 88px; color: rgba(160, 170, 220, 0.22); line-height: 1; }
+      .stars { color: var(--gold); letter-spacing: 4px; font-size: 13px; margin-bottom: 12px; }
+      .tcard p { font-family: var(--serif); font-style: italic; font-size: 17px; line-height: 1.6; color: #dfe2fb; margin-bottom: 20px; }
+      .who { display: flex; align-items: center; gap: 12px; }
+      .av { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 15px; color: #0b0d35; flex-shrink: 0; }
+      .who b { display: block; font-size: 14px; }
+      .who span { font-size: 12px; color: var(--dim); }
+      .vids { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 26px; }
+      .vid { text-decoration: none; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: var(--card); transition: transform .2s; }
+      .vid:hover { transform: translateY(-3px); }
+      .vid .th { position: relative; aspect-ratio: 16/9; overflow: hidden; }
+      .vid .th img { width: 100%; height: 100%; object-fit: cover; opacity: .85; }
+      .vid .th::after { content: "▶"; position: absolute; inset: 0; margin: auto; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: rgba(5,8,32,.7); border: 1px solid rgba(232,189,106,.6); color: var(--gold); font-size: 15px; padding-left: 3px; }
+      .vid .cap { padding: 12px 14px; font-size: 13px; }
+      .vid .cap b { display: block; font-size: 13.5px; }
+      .vid .cap span { color: var(--dim); font-size: 12px; }
+
+      /* ── 06 · Cinco dimensiones ── */
+      .dims { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+      .penta { max-width: 460px; width: 100%; margin: 0 auto; }
+      .penta svg { width: 100%; height: auto; display: block; }
+      .dlist { display: grid; gap: 12px; }
+      .ditem { display: flex; gap: 16px; align-items: flex-start; padding: 16px 20px; border-radius: 14px; }
+      .dnum { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0; font-weight: 700; font-size: 13px; border: 1.5px solid var(--cyan); color: var(--cyan); box-shadow: 0 0 18px rgba(76,201,240,.25); }
+      .ditem:nth-child(2) .dnum { border-color: #6f8cf7; color: #8fa6ff; }
+      .ditem:nth-child(3) .dnum { border-color: var(--violet); color: #b3a8ff; }
+      .ditem:nth-child(4) .dnum { border-color: var(--lilac); color: var(--lilac); }
+      .ditem:nth-child(5) .dnum { border-color: var(--gold); color: var(--gold); }
+      .ditem b { font-family: var(--head); font-size: 19px; letter-spacing: -0.02em; }
+      .ditem p { font-size: 14px; color: var(--muted); margin-top: 2px; }
+      .disclaimer { font-family: var(--serif); font-style: italic; color: var(--muted); font-size: 15px; margin-top: 18px; }
+
+      /* ── 07 · Programa ── */
+      .days { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 44px; }
+      .day .num { font-family: var(--head); font-weight: 900; font-size: 118px; line-height: .85; letter-spacing: -0.06em; }
+      .day:nth-child(1) .num { background: linear-gradient(160deg, #4cc9f0, #3b6ff6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .day:nth-child(2) .num { background: linear-gradient(160deg, #a99cff, #7b5cf0); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .day:nth-child(3) .num { background: var(--grad-gold); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .day .when { font-size: 11px; letter-spacing: .26em; text-transform: uppercase; margin: 10px 0 18px; font-weight: 600; }
+      .day:nth-child(1) .when { color: var(--cyan); }
+      .day:nth-child(2) .when { color: #b3a8ff; }
+      .day:nth-child(3) .when { color: var(--gold); }
+      .day h3 { margin-bottom: 14px; }
+      .day ul { list-style: none; display: grid; gap: 9px; }
+      .day li { font-size: 14.5px; color: #cfd3f2; padding-left: 18px; position: relative; }
+      .day li::before { content: ""; position: absolute; left: 0; top: 9px; width: 7px; height: 7px; border-radius: 50%; }
+      .day:nth-child(1) li::before { background: var(--cyan); }
+      .day:nth-child(2) li::before { background: var(--violet); }
+      .day:nth-child(3) li::before { background: var(--gold); }
+      .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+
+      /* ── 09 · El Fantástico ── */
+      .fant { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 50px; align-items: center; }
+      .tl { display: grid; gap: 10px; margin: 26px 0 22px; }
+      .tli { display: grid; grid-template-columns: 90px 1fr; gap: 16px; align-items: center; padding: 14px 18px; border-radius: 14px; }
+      .tli .y { font-family: var(--head); font-weight: 800; font-size: 28px; letter-spacing: -0.03em; }
+      .tli:nth-child(1) .y, .tli:nth-child(2) .y { color: #7fb4ff; }
+      .tli:nth-child(3) .y { color: var(--gold); }
+      .tli b { font-size: 14px; display: block; }
+      .tli span { font-size: 12.5px; color: var(--muted); }
+      .fant-ph { position: relative; }
+      .fant-ph .main { border-radius: 20px; overflow: hidden; border: 1px solid rgba(160,170,255,.25); box-shadow: 0 30px 70px rgba(0,0,0,.5); }
+      .fant-ph .main img { width: 100%; aspect-ratio: 16/10; object-fit: cover; }
+      .fant-ph .inset { position: absolute; left: -26px; bottom: -34px; width: 40%; border-radius: 14px; overflow: hidden; border: 2px solid rgba(255,255,255,.18); box-shadow: 0 20px 50px rgba(0,0,0,.55); }
+      .fant-ph .inset img { aspect-ratio: 4/3; object-fit: cover; width: 100%; }
+      .fant-ph .tag { position: absolute; top: 14px; right: 14px; }
+      .fant-q { margin-top: 60px; padding: 20px 24px; border-radius: 14px; }
+      .fant-q p { font-family: var(--serif); font-style: italic; font-size: 18px; }
+      .fant-q span { font-size: 12px; color: var(--dim); }
+
+      /* ── 10 · Speakers ── */
+      .spk-host { display: grid; grid-template-columns: 120px 1fr auto; gap: 24px; align-items: center; margin-top: 40px; padding: 22px 26px; }
+      .spk-host img { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 2px solid rgba(232,189,106,.6); }
+      .spk-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 18px; }
+      .spk { display: flex; flex-direction: column; text-decoration: none; padding: 0; overflow: hidden; transition: transform .25s, border-color .25s; }
+      .spk:hover { transform: translateY(-4px); border-color: rgba(76, 201, 240, .45); }
+      .spk .top { display: flex; gap: 16px; align-items: center; padding: 20px 20px 0; }
+      .spk img { width: 74px; height: 74px; border-radius: 50%; object-fit: cover; border: 2px solid rgba(139,124,246,.5); flex-shrink: 0; }
+      .spk .when { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+      .spk .nm { font-family: var(--head); font-weight: 700; font-size: 19px; letter-spacing: -0.02em; line-height: 1.15; margin: 2px 0; }
+      .spk .rl { font-size: 12.5px; color: var(--dim); line-height: 1.4; }
+      .spk .tt { padding: 14px 20px 0; font-family: var(--serif); font-style: italic; font-size: 15.5px; color: #dfe2fb; line-height: 1.5; flex: 1; }
+      .spk .ft { display: flex; justify-content: space-between; padding: 14px 20px 18px; font-size: 12px; color: var(--dim); }
+      .spk .ft .trk { color: var(--cyan); }
+      .panels { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
+      .panel .k { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+      .panel h3 { margin: 8px 0 4px; }
+      .panel .sub { font-family: var(--serif); font-style: italic; color: var(--muted); margin-bottom: 14px; }
+      .panel ul { list-style: none; display: grid; gap: 7px; }
+      .panel li { font-size: 13.5px; color: #cfd3f2; }
+      .panel li span { color: var(--dim); }
+      .robots { margin-top: 18px; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; border-color: rgba(232,189,106,.35); }
+
+      /* ── 11 · Tracks ── */
+      .tracks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 44px; }
+      .track { position: relative; overflow: hidden; padding-bottom: 30px; }
+      .track::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; }
+      .track:nth-child(1)::after { background: linear-gradient(90deg, #4cc9f0, #3b6ff6); }
+      .track:nth-child(2)::after { background: linear-gradient(90deg, #6f8cf7, #8b7cf6); }
+      .track:nth-child(3)::after { background: linear-gradient(90deg, #8b7cf6, #c4a8f0); }
+      .track:nth-child(4)::after { background: var(--grad-gold); }
+      .track .num { font-family: var(--head); font-weight: 900; font-size: 64px; letter-spacing: -0.05em; line-height: 1; margin-bottom: 14px; }
+      .track:nth-child(1) .num { background: linear-gradient(160deg, #4cc9f0, #3b6ff6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .track:nth-child(2) .num { background: linear-gradient(160deg, #8fa6ff, #7b5cf0); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .track:nth-child(3) .num { background: linear-gradient(160deg, #a99cff, #c4a8f0); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .track:nth-child(4) .num { background: var(--grad-gold); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .track h3 { font-size: 19px; margin-bottom: 10px; }
+      .track p { font-size: 13.5px; color: var(--muted); }
+      .cfp { display: grid; grid-template-columns: 1.3fr repeat(4, 1fr); gap: 0; margin-top: 16px; padding: 22px 26px; align-items: center; border-color: rgba(232,189,106,.3); }
+      .cfp > div + div { border-left: 1px solid var(--line); padding-left: 20px; margin-left: 20px; }
+      .cfp h3 { font-size: 19px; }
+      .cfp .s { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+      .cfp .d { font-family: var(--head); font-weight: 800; font-size: 24px; color: var(--gold); letter-spacing: -0.02em; }
+      .cfp .t { font-size: 11.5px; color: var(--muted); line-height: 1.35; }
+      .cfp .done .d { color: var(--dim); }
+      .cfp .done .t::before { content: "✓ "; color: var(--cyan); }
+
+      /* ── 12 · Talleres ── */
+      .tall-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; flex-wrap: wrap; }
+      .tall-head .r { text-align: right; }
+      .tall-head .r b { font-family: var(--head); font-size: clamp(24px, 2.6vw, 34px); letter-spacing: -0.03em; }
+      .tall-head .r div { font-size: 11px; letter-spacing: .22em; color: var(--gold); text-transform: uppercase; font-weight: 600; margin-top: 4px; }
+      .talleres { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 40px; }
+      .taller { display: flex; flex-direction: column; padding: 22px; }
+      .taller .hd { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+      .taller .L { font-family: var(--head); font-weight: 900; font-size: 58px; line-height: .9; letter-spacing: -0.04em; }
+      .taller:nth-child(1) .L { background: linear-gradient(160deg, #4cc9f0, #2f6bd8); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .taller:nth-child(2) .L { background: linear-gradient(160deg, #8fa6ff, #5b6bd0); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .taller:nth-child(3) .L { background: linear-gradient(160deg, #b3a8ff, #8b7cf6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .taller:nth-child(4) .L { background: var(--grad-gold); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .taller .ses { text-align: right; font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); line-height: 1.5; }
+      .taller .ses b { color: var(--cyan); display: block; letter-spacing: .2em; }
+      .taller h3 { font-size: 18.5px; margin-bottom: 8px; }
+      .taller .lvl { font-size: 12px; color: var(--gold); margin-bottom: 6px; }
+      .taller p { font-size: 13.5px; color: var(--muted); margin-bottom: 14px; }
+      .taller .inst { display: flex; gap: 10px; align-items: center; border-top: 1px solid var(--line); padding-top: 14px; margin-top: auto; }
+      .taller .inst img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 1.5px solid rgba(139,124,246,.5); }
+      .taller .inst b { font-size: 13.5px; display: block; line-height: 1.25; }
+      .taller .inst span { font-size: 11.5px; color: var(--dim); line-height: 1.3; display: block; }
+      .price-row { display: flex; align-items: baseline; gap: 8px 10px; flex-wrap: wrap; margin: 16px 0 14px; }
+      .price-row .eb { white-space: nowrap; font-family: var(--head); font-weight: 800; font-size: 25px; color: var(--gold); letter-spacing: -0.03em; }
+      .price-row .orig { white-space: nowrap; color: var(--dim); text-decoration: line-through; font-size: 14px; }
+      .price-row small { font-size: 10px; letter-spacing: .16em; color: var(--muted); text-transform: uppercase; }
+      .taller .btn { justify-content: center; padding: 12px 18px; font-size: 13.5px; }
+
+      /* ── 13 · Niveles ── */
+      .tiers { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 44px; position: relative; }
+      .tier { padding: 32px; display: flex; flex-direction: column; }
+      .tier.vip { border-color: rgba(232,189,106,.45); background: linear-gradient(180deg, rgba(60, 46, 110, 0.55), rgba(16, 16, 52, 0.6)); }
+      .tier .hd { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+      .tier h3 { font-size: 30px; }
+      .tier .cap { font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase; font-weight: 700; padding: 5px 12px; border-radius: 999px; border: 1px solid rgba(76,201,240,.5); color: var(--cyan); }
+      .tier.vip .cap { border-color: rgba(232,189,106,.6); color: var(--gold); }
+      .tier .ds { color: var(--muted); font-size: 14.5px; margin: 8px 0 18px; }
+      .tier .price { display: flex; align-items: baseline; gap: 12px; margin-bottom: 22px; }
+      .tier .price .big { font-family: var(--head); font-weight: 900; font-size: clamp(64px, 7vw, 92px); letter-spacing: -0.05em; line-height: .9; }
+      .tier .price .cur { font-size: 15px; color: var(--muted); font-weight: 600; }
+      .tier .price .old { font-size: 18px; color: var(--dim); text-decoration: line-through; }
+      .tier ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 18px; margin-bottom: 26px; }
+      .tier li { font-size: 14px; color: #d6d9f5; padding-left: 24px; position: relative; }
+      .tier li::before { content: ""; position: absolute; left: 0; top: 4px; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--cyan); box-shadow: inset 0 0 0 2.5px #0b1033, inset 0 0 0 10px var(--cyan); }
+      .tier.vip li::before { border-color: var(--gold); box-shadow: inset 0 0 0 2.5px #1b1840, inset 0 0 0 10px var(--gold); }
+      .tier li.no { color: var(--dim); text-decoration: line-through; }
+      .tier li.no::before { box-shadow: none; border-color: var(--dim); }
+      .tier .btn { justify-content: center; margin-top: auto; }
+      .tier .btn-cy { background: var(--grad-cool); color: #0b0d35; box-shadow: 0 10px 30px rgba(76,201,240,.25); }
+      .tier .btn-cy:hover { transform: translateY(-2px); }
+      .off-badge { position: absolute; right: -10px; top: -64px; transform: rotate(4deg); background: var(--grad-gold); color: #1a1430; border-radius: 14px; padding: 14px 22px; text-align: center; box-shadow: 0 18px 40px rgba(232,189,106,.3); z-index: 2; }
+      .off-badge b { font-family: var(--head); font-size: 46px; font-weight: 900; letter-spacing: -0.04em; line-height: 1; display: block; }
+      .off-badge span { font-size: 10.5px; letter-spacing: .2em; font-weight: 800; }
+      .guar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 18px; }
+      .gi { display: flex; gap: 12px; align-items: center; padding: 14px 16px; border-radius: 14px; }
+      .gi .ic { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; border: 1px solid rgba(76,201,240,.4); color: var(--cyan); flex-shrink: 0; font-size: 15px; }
+      .gi b { font-size: 13.5px; display: block; }
+      .gi span { font-size: 11.5px; color: var(--muted); line-height: 1.35; display: block; }
+      .fine { font-size: 11.5px; color: var(--dim); letter-spacing: .08em; text-transform: uppercase; margin-top: 18px; }
+      .aforo { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 30px; text-align: center; }
+      .aforo .card { padding: 18px; }
+      .aforo b { font-family: var(--head); font-size: 36px; font-weight: 800; letter-spacing: -0.03em; display: block; line-height: 1; }
+      .aforo span { font-size: 11px; color: var(--dim); letter-spacing: .14em; text-transform: uppercase; }
+
+      /* ── Frase del Chair ── */
+      .chair { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; flex-wrap: wrap; margin-top: 30px; padding: 26px 30px; }
+      .chair p { font-family: var(--serif); font-style: italic; font-size: clamp(19px, 2vw, 24px); line-height: 1.4; }
+      .chair p b { font-family: var(--head); font-style: normal; color: var(--gold); letter-spacing: -0.01em; }
+      .chair .sig { text-align: left; border-left: 2px solid var(--gold); padding-left: 14px; }
+      .chair .sig b { font-size: 15px; display: block; }
+      .chair .sig span { font-size: 10.5px; letter-spacing: .2em; color: var(--muted); text-transform: uppercase; display: block; line-height: 1.7; }
+      /* ── FAQ ── */
+      .faq { display: grid; gap: 10px; margin-top: 36px; max-width: 900px; }
+      .fq { border-radius: 14px; padding: 0; overflow: hidden; }
+      .fq button { width: 100%; text-align: left; background: none; border: 0; color: var(--ink); font-family: var(--head); font-weight: 700; font-size: 17.5px; letter-spacing: -0.01em; padding: 20px 24px; display: flex; justify-content: space-between; gap: 16px; cursor: pointer; }
+      .fq button span { color: var(--gold); font-size: 22px; line-height: 1; transition: transform .25s; }
+      .fq .ans { max-height: 0; overflow: hidden; transition: max-height .35s ease; }
+      .fq .ans p { padding: 0 24px 22px; color: var(--muted); font-size: 15px; }
+      .fq.open .ans { max-height: 400px; }
+      .fq.open button span { transform: rotate(45deg); }
+
+      /* ── Hospedaje + Contacto ── */
+      .hc { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 40px; align-items: start; }
+      .hosp .pct { font-family: var(--head); font-weight: 900; font-size: 82px; letter-spacing: -0.05em; line-height: 1; }
+      .hosp ul { list-style: none; display: grid; gap: 9px; margin: 18px 0 24px; }
+      .hosp li { font-size: 14.5px; color: #d6d9f5; padding-left: 22px; position: relative; }
+      .hosp li::before { content: "✓"; position: absolute; left: 0; color: var(--gold); font-weight: 700; }
+      .contact-rows { display: grid; gap: 14px; margin-top: 22px; }
+      .cr { display: flex; gap: 14px; align-items: center; }
+      .cr .ic { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; border: 1px solid var(--line); background: rgba(255,255,255,.03); font-size: 17px; }
+      .cr b { font-size: 10.5px; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); display: block; }
+      .cr a, .cr span { font-size: 15px; text-decoration: none; color: var(--ink); }
+      .form-card { padding: 8px; overflow: hidden; }
+
+      /* ── Cierre ── */
+      #cierre { overflow: hidden; padding: 130px 0 120px; }
+      #cierre .bgph { position: absolute; inset: 0; background-size: cover; background-position: center 35%; opacity: .22; filter: saturate(.7) hue-rotate(10deg); }
+      #cierre .bgph::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(5,8,32,.95) 0%, rgba(5,8,32,.6) 60%, rgba(5,8,32,.85) 100%); }
+      .cierre-t { font-size: clamp(72px, 12vw, 160px); line-height: .9; letter-spacing: -0.055em; margin-bottom: 26px; }
+      .cierre-t .a { background: var(--grad-gold); -webkit-background-clip: text; background-clip: text; color: transparent; display: block; }
+      .cierre-t .b { background: linear-gradient(95deg, #4cc9f0, #8b7cf6 55%, #c4a8f0 80%, #e8bd6a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .cierre-p { font-size: clamp(18px, 1.8vw, 23px); color: #dfe2fb; max-width: 620px; margin-bottom: 30px; }
+      .cierre-p b { color: #fff; }
+      .cierre-contact { display: flex; gap: 36px; flex-wrap: wrap; margin-top: 44px; }
+      .cierre-contact b { font-size: 10.5px; letter-spacing: .22em; color: var(--gold); display: block; }
+      .cierre-contact a { font-size: 17px; font-weight: 600; text-decoration: none; }
+
+      /* ── Footer ── */
+      footer { position: relative; z-index: 1; border-top: 1px solid var(--line); padding: 34px 0 40px; font-size: 12.5px; color: var(--dim); }
+      .ft-in { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+      .ft-in img { height: 22px; width: auto; }
+      .ft-links { display: flex; gap: 18px; flex-wrap: wrap; }
+      .ft-links a { text-decoration: none; color: var(--muted); }
+      .ft-links a:hover { color: var(--ink); }
+      .ft-legal { margin-top: 20px; font-size: 11px; line-height: 1.6; letter-spacing: .04em; }
+      .ft-legal b { color: var(--muted); font-weight: 600; }
+
+      /* ── Reveal ── */
+      .rv { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }
+      .rv.in { opacity: 1; transform: none; }
+      .d1 { transition-delay: .1s; } .d2 { transition-delay: .2s; } .d3 { transition-delay: .3s; }
+      @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+
+      /* ── Responsive ── */
+      @media (max-width: 1080px) {
+        .tracks, .talleres { grid-template-columns: 1fr 1fr; }
+                .vids { grid-template-columns: 1fr 1fr; }
+        .guar, .aforo { grid-template-columns: 1fr 1fr; }
+        .cfp { grid-template-columns: 1fr 1fr; gap: 16px; }
+        .cfp > div + div { border-left: 0; padding-left: 0; margin-left: 0; }
+        .cfp > div:first-child { grid-column: 1 / -1; }
+        .spk-grid { grid-template-columns: 1fr 1fr; }
+      }
+      @media (max-width: 900px) {
+        .nav-links { display: none; }
+        .burger { display: block; }
+        .mmenu { display: none; position: fixed; top: 64px; left: 0; right: 0; z-index: 299; background: rgba(5,8,32,.97); border-bottom: 1px solid var(--line); padding: 14px 24px 22px; flex-direction: column; gap: 4px; }
+        .mmenu.open { display: flex; }
+        .mmenu a { text-decoration: none; color: var(--ink); padding: 12px 4px; border-bottom: 1px solid var(--line); font-size: 15px; }
+        .mmenu .btn { justify-content: center; margin-top: 12px; border: 0; color: #1a1430; }
+        .hero-grid, .caos-top, .vivimos, .quote-sec, .dims, .fant, .salones, .tiers, .panels, .hc, .tgrid { grid-template-columns: 1fr; }
+        .orb-wrap { max-width: 380px; order: -1; margin-bottom: -20px; }
+        .hero-foot { grid-template-columns: 1fr 1fr; gap: 20px; }
+        .hstat { border-right: 0; margin-right: 0; padding-right: 0; }
+        .hero-date { grid-column: 1 / -1; text-align: left; }
+        .countdown { justify-content: flex-start; }
+        .caos-top .right { text-align: left; }
+        .caos-top .right .eyebrow { flex-direction: row; }
+        .caos-top .right .lead { margin-left: 0; }
+        .days { grid-template-columns: 1fr; }
+        .slide-tag { display: none; }
+        .off-badge { right: 10px; top: -40px; padding: 10px 16px; }
+        .off-badge b { font-size: 34px; }
+        .spk-host { grid-template-columns: 80px 1fr; }
+        .spk-host img { width: 80px; height: 80px; }
+        .spk-host .pills { grid-column: 1 / -1; }
+        .fant-ph .inset { left: 10px; bottom: -24px; }
+        section { padding: 80px 0; }
+        .flow { height: 170px; }
+      }
+      @media (max-width: 620px) {
+        .wrap { padding: 0 20px; }
+        .tracks, .talleres, .spk-grid, .vids, .guar, .stats6 { grid-template-columns: 1fr 1fr; }
+        .talleres, .spk-grid { grid-template-columns: 1fr; }
+        .tier ul, .salon ul { grid-template-columns: 1fr; }
+        .day .num { font-size: 92px; }
+        .collage { grid-auto-rows: 52px; gap: 10px; }
+        .s6 .n { font-size: 32px; }
+        .tli { grid-template-columns: 70px 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="stars" aria-hidden="true"></canvas>
+    <div class="page">
+
+    <!-- ═══════════ NAV ═══════════ -->
+    <nav>
+      <div class="nav-in">
+        <a href="#hero" class="nav-logo"><img src="data:image/png;base64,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" alt="IA Expo Internacional"></a>
+        <div class="nav-links">
+          <a href="#valor">Valor</a>
+          <a href="#tickets">Boletos</a>
+          <a href="#testimonios">Testimonios</a>
+          <a href="#programa">Programa</a>
+          <a href="#speakers">Speakers</a>
+          <a href="#talleres">Talleres</a>
+          <a href="#faq">FAQ</a>
+          <a href="#tickets" class="btn btn-gold">¿Estás Dentro?</a>
+        </div>
+        <button class="burger" id="burger" aria-label="Menú"><span></span><span></span><span></span></button>
+      </div>
+    </nav>
+    <div class="mmenu" id="mmenu">
+      <a href="#valor">Valor</a>
+      <a href="#tickets">Boletos</a>
+      <a href="#testimonios">Testimonios</a>
+      <a href="#programa">Programa</a>
+      <a href="#speakers">Speakers</a>
+      <a href="#talleres">Talleres</a>
+      <a href="#hospedaje">Hospedaje</a>
+      <a href="#faq">FAQ</a>
+      <a href="#tickets" class="btn btn-gold">¿Estás Dentro? · Asegura tu lugar</a>
+    </div>
+
+    <!-- ═══════════ 01 · HERO ═══════════ -->
+    <section id="hero">
+      <div class="wrap" style="width:100%;">
+        <div class="hero-grid">
+          <div>
+            <div class="eyebrow rv">Ciudad de México &nbsp;·&nbsp; 28 · 29 · 30 enero 2027</div>
+            <h1 class="hero-title rv d1"><span class="l1">IA Para la</span><br>Vida Real <span class="gg">2.0</span></h1>
+            <p class="hero-desc rv d2">No vienes a escuchar acerca de IA: <strong>vienes a vivir una ExperiencIA.</strong> Tres días para pasar del ruido a la claridad y de la claridad a los resultados.</p>
+            <div class="hero-ctas rv d3">
+              <a href="#tickets" class="btn btn-gold">¿Estás Dentro? →</a>
+              <a href="#hospedaje" class="pill c">The Westin Santa Fe</a>
+            </div>
+          </div>
+          <div class="orb-wrap rv d1"><canvas id="orb" aria-hidden="true"></canvas></div>
+        </div>
+        <div class="hero-foot rv d2">
+          <div class="hstat"><div class="hstat-n g">275+</div><div class="hstat-l">Líderes en IA</div></div>
+          <div class="hstat"><div class="hstat-n gc">3</div><div class="hstat-l">Días de impacto</div></div>
+          <div class="hstat"><div class="hstat-n gc">4</div><div class="hstat-l">Talleres prácticos</div></div>
+          <div class="hstat"><div class="hstat-n gc">10+</div><div class="hstat-l">Países en 2026</div></div>
+          <div class="hero-date">
+            <div class="d">28 – 30 ENE</div>
+            <div class="s">Edición 2027 · iaExpo.ai</div>
+            <div class="countdown" aria-label="Cuenta regresiva al evento">
+              <div class="cd"><b id="cd-days">---</b><span>Días</span></div>
+              <div class="cd"><b id="cd-hours">--</b><span>Horas</span></div>
+              <div class="cd"><b id="cd-mins">--</b><span>Min</span></div>
+              <div class="cd"><b id="cd-secs">--</b><span>Seg</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ 06 · CINCO DIMENSIONES ═══════════ -->
+    <section id="valor">
+      <div class="slide-tag"><b>01</b> · El valor de estar dentro</div>
+      <div class="wrap">
+        <div class="eyebrow cyan rv">Cinco dimensiones de valor</div>
+        <h2 class="rv d1">Convierte la IA Expo en<br><span class="g">oportunidades reales</span></h2>
+        <div class="dims">
+          <div class="penta rv">
+            <svg viewBox="0 0 400 400" role="img" aria-label="Diagrama de las cinco dimensiones de valor">
+              <defs>
+                <radialGradient id="core" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset=".12" stop-color="#ffe3a6" stop-opacity=".95"/><stop offset=".45" stop-color="#e8bd6a" stop-opacity=".25"/><stop offset="1" stop-color="#e8bd6a" stop-opacity="0"/></radialGradient>
+                <linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4cc9f0"/><stop offset=".6" stop-color="#8b7cf6"/><stop offset="1" stop-color="#e8bd6a"/></linearGradient>
+              </defs>
+              <g fill="none" stroke="url(#pg)" stroke-width="1" opacity=".55">
+                <polygon points="200,58 335,156 284,316 116,316 65,156"/>
+                <polygon points="200,98 297,168 260,284 140,284 103,168" opacity=".6"/>
+                <polygon points="200,58 284,316 65,156 335,156 116,316" opacity=".5"/>
+                <line x1="200" y1="200" x2="200" y2="58"/><line x1="200" y1="200" x2="335" y2="156"/><line x1="200" y1="200" x2="284" y2="316"/><line x1="200" y1="200" x2="116" y2="316"/><line x1="200" y1="200" x2="65" y2="156"/>
+              </g>
+              <circle cx="200" cy="200" r="70" fill="url(#core)"/>
+              <circle cx="200" cy="200" r="5" fill="#fff"/>
+              <g font-family="Inter, sans-serif" font-size="12" font-weight="700" text-anchor="middle">
+                <circle cx="200" cy="58" r="17" fill="#0b1033" stroke="#4cc9f0" stroke-width="1.6"/><text x="200" y="62" fill="#4cc9f0">01</text>
+                <circle cx="335" cy="156" r="17" fill="#0b1033" stroke="#6f8cf7" stroke-width="1.6"/><text x="335" y="160" fill="#8fa6ff">02</text>
+                <circle cx="284" cy="316" r="17" fill="#0b1033" stroke="#8b7cf6" stroke-width="1.6"/><text x="284" y="320" fill="#b3a8ff">03</text>
+                <circle cx="116" cy="316" r="17" fill="#0b1033" stroke="#c4a8f0" stroke-width="1.6"/><text x="116" y="320" fill="#c4a8f0">04</text>
+                <circle cx="65" cy="156" r="17" fill="#0b1033" stroke="#e8bd6a" stroke-width="1.6"/><text x="65" y="160" fill="#e8bd6a">05</text>
+              </g>
+            </svg>
+          </div>
+          <div>
+            <div class="dlist">
+              <div class="card ditem rv"><div class="dnum">01</div><div><b>Conocimiento</b><p>Perspectivas, speakers y casos reales: claridad sobre la IA aplicada a tu industria.</p></div></div>
+              <div class="card ditem rv d1"><div class="dnum">02</div><div><b>Conexiones</b><p>Acceso a una audiencia relevante: partners, clientes, inversionistas y colaboradores potenciales.</p></div></div>
+              <div class="card ditem rv d2"><div class="dnum">03</div><div><b>Descubrimiento</b><p>Tecnologías, empresas y herramientas: descubre posibilidades antes de que sean obvias para todos.</p></div></div>
+              <div class="card ditem rv d1"><div class="dnum">04</div><div><b>Experiencia</b><p>El ambiente, las demostraciones y los encuentros presenciales, que no se replican en línea.</p></div></div>
+              <div class="card ditem rv d2"><div class="dnum">05</div><div><b>Oportunidades</b><p>El entorno donde comienzan nuevas conversaciones y se abren nuevas puertas.</p></div></div>
+            </div>
+            <p class="disclaimer">No garantizamos resultados: creamos el contexto para que las posibilidades aparezcan.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ 07 · PROGRAMA ═══════════ -->
+    <section id="programa">
+      <div class="slide-tag"><b>02</b> · Tres días, una experiencia</div>
+      <div class="wrap">
+        <div class="eyebrow rv">Programa preliminar</div>
+        <h2 class="rv d1">3 días para <span class="gg">vivir la IA</span>, no solo escucharla</h2>
+        <div class="days">
+          <div class="card day rv">
+            <div class="num">28</div>
+            <div class="when">Enero 2027 · Jueves</div>
+            <h3>Talleres + Apertura</h3>
+            <ul>
+              <li>4 talleres hands-on en grupos de máx. 20 personas (3:00–7:00 PM)</li>
+              <li>2 sesiones de 1 h 45 min en Salón Cedro y Salón Nogal</li>
+              <li>Cóctel de bienvenida y cena privada para el nivel VIP All Access</li>
+            </ul>
+          </div>
+          <div class="card day rv d1">
+            <div class="num">29</div>
+            <div class="when">Enero 2027 · Viernes</div>
+            <h3>Conferencias + Expo</h3>
+            <ul>
+              <li>Keynote internacional de apertura</li>
+              <li>Track Visión y Futuro de IA en las Empresas</li>
+              <li>Track Marketing y Publicidad con IA</li>
+              <li>Networking estructurado 1:1</li>
+            </ul>
+          </div>
+          <div class="card day rv d2">
+            <div class="num">30</div>
+            <div class="when">Enero 2027 · Sábado</div>
+            <h3>Casos Reales + Cierre</h3>
+            <ul>
+              <li>Panel: Impacto Global de IA en Empresas</li>
+              <li>Track ROI: Operaciones y Automatización</li>
+              <li>Track ExperiencIA: Casos Reales</li>
+              <li>Clausura y anuncio de IA Expo 2028</li>
+            </ul>
+          </div>
+        </div>
+        <div class="chips rv">
+          <span class="pill">Zona de Expo con demos en vivo</span>
+          <span class="pill">Coffee breaks y alimentos</span>
+          <span class="pill">Acceso a Actas, Presentaciones y Videos</span>
+          <span class="pill">Comunidad IA Expo activa todo el año</span>
+          <a class="pill c" href="https://programa.iaExpo.ai" style="text-decoration:none;">Ver programa completo →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ 13 · NIVELES DE EXPERIENCIA ═══════════ -->
+    <section id="tickets">
+      <div class="slide-tag"><b>03</b> · Boletos</div>
+      <div class="wrap">
+        <div class="eyebrow rv">29 y 30 de enero de 2027</div>
+        <h2 class="rv d1">Niveles de <span class="g">ExperiencIA</span></h2>
+        <p class="lead rv d2">No vendemos paquetes. Vendemos niveles de ExperiencIA. ¿Cuál quieres vivir?</p>
+        <div class="tiers">
+          <div class="off-badge rv"><b>75%</b><span>OFF · EARLY BIRD</span></div>
+          <div class="card tier rv">
+            <div class="hd"><h3>Profesional</h3><span class="cap">Máx. 250 boletos</span></div>
+            <p class="ds">La experiencia principal: escenario, contenido y Expo.</p>
+            <div class="price"><span class="big g">$250</span><span class="cur">USD</span><span class="old">$1,000</span></div>
+            <ul>
+              <li>Salón XperiencIA</li><li>Keynotes</li>
+              <li>Panel de Expertos IA</li><li>Conferencias (2 días)</li>
+              <li>Networking abierto</li><li>Coffee breaks y alimentos</li>
+              <li>Actas, presentaciones y videos</li><li class="no">Cóctel y Cena VIP</li>
+            </ul>
+            <a href="https://iaExpo.ai/profesional" class="btn btn-cy">Asegura tu lugar Profesional →</a>
+          </div>
+          <div class="card tier vip rv d1">
+            <div class="hd"><h3>VIP All Access</h3><span class="cap">Solo 25 lugares · Más completo</span></div>
+            <p class="ds">Para líderes que buscan el nivel superior de acceso, comodidad y conexión.</p>
+            <div class="price"><span class="big gg">$500</span><span class="cur">USD</span><span class="old">$2,000</span></div>
+            <ul>
+              <li>Todo lo del Profesional</li><li>Asientos preferenciales</li>
+              <li>Membresía IA Expo Club (6 meses)</li><li>Cóctel de bienvenida</li>
+              <li>Networking estructurado</li><li>Cena VIP</li>
+              <li>Primeros derechos IA Expo 2028</li>
+            </ul>
+            <a href="https://iaExpo.ai/vip" class="btn btn-gold">Asegura tu VIP All Access →</a>
+          </div>
+        </div>
+        <div class="guar">
+          <div class="card gi rv"><div class="ic">🛡</div><div><b>Compra sin riesgo</b><span>Reembolso completo en 15 días*</span></div></div>
+          <div class="card gi rv d1"><div class="ic">⇄</div><div><b>Boleto transferible</b><span>Hasta 72 horas antes del evento</span></div></div>
+          <div class="card gi rv d2"><div class="ic">🔒</div><div><b>Precio garantizado</b><span>Tu tarifa queda fija al comprar</span></div></div>
+          <a href="#talleres" class="card gi rv d3" style="text-decoration:none;"><div class="ic">✦</div><div><b>Talleres: $100 USD →</b><span>Precio regular $400 · 20 cupos c/u</span></div></a>
+        </div>
+        <div class="aforo">
+          <div class="card rv"><b class="g">275</b><span>Aforo total</span></div>
+          <div class="card rv d1"><b class="gc">250</b><span>Máx. Profesional</span></div>
+          <div class="card rv d2"><b class="gg">25</b><span>Máx. VIP All Access</span></div>
+          <div class="card rv d3"><b class="gc">20</b><span>Lugares por taller</span></div>
+        </div>
+        <p class="fine">*Compras hasta el 31 de dic. 2026 · Precios en USD por persona · Información preliminar, sujeta a cambios</p>
+      </div>
+    </section>
+
+    <!-- ═══════════ 12 · TALLERES ═══════════ -->
+    <section id="talleres">
+      <div class="slide-tag"><b>04</b> · Talleres prácticos</div>
+      <div class="wrap">
+        <div class="tall-head">
+          <div>
+            <div class="eyebrow rv">Aprende haciendo</div>
+            <h2 class="rv d1" style="margin-bottom:0;">4 talleres. Máx. 20 personas.<br><span class="gg">Resultados el mismo día.</span></h2>
+          </div>
+          <div class="r rv d2"><b>Jueves 28 · 3–7 PM</b><div>Precio Early Bird · Cupo de 20 por taller</div></div>
+        </div>
+        <div class="talleres">
+          <div class="card taller rv">
+            <div class="hd"><div class="L">A</div><div class="ses"><b>Sesión 1</b>3:00–4:45 PM<br>Salón Cedro</div></div>
+            <h3>¡Hola IA! ¿Nos Conocemos?</h3>
+            <p>De cero a resultados reales con IA, con un enfoque humano, empático y sin miedo. No requiere conocimientos previos.</p>
+            <div class="inst"><img src="https://assets.cdn.filesafe.space/5RXj1eDQIjNx7eCHKaZA/media/6a733fdbac7d7ffc64ffc480.jpg" alt="Noelia González Pereyra" loading="lazy"><div><b>Noelia González Pereyra</b><span>Directora · Voiceinteractivos · 19+ años · 200+ personas capacitadas</span></div></div>
+            <div class="price-row"><span class="eb" id="tkt-taller-a-eb">$100 USD</span><span class="orig" id="tkt-taller-a-orig">$400 USD</span><small>Early Bird</small></div>
+            <a href="https://iaExpo.ai/admisiones/taller-a" class="btn btn-ghost">Reservar Taller A →</a>
+          </div>
+          <div class="card taller rv d1">
+            <div class="hd"><div class="L">B</div><div class="ses"><b>Sesión 1</b>3:00–4:45 PM<br>Salón Nogal</div></div>
+            <h3>Tu Equipo de IA: 5 Asistentes para Multiplicar tu Productividad</h3>
+            <p>Descubre 5 asistentes de IA listos para usar y transforma tu forma de trabajar desde el día uno.</p>
+            <div class="inst"><img src="https://assets.cdn.filesafe.space/5RXj1eDQIjNx7eCHKaZA/media/6a558fef0bc316e6a67cc189.jpg" alt="Max Quiroz Martínez" loading="lazy"><div><b>Max Quiroz Martínez</b><span>Director · Max &amp; Ruth Training · Creador de Cursos Que Dejan Huella®</span></div></div>
+            <div class="price-row"><span class="eb" id="tkt-taller-b-eb">$100 USD</span><span class="orig" id="tkt-taller-b-orig">$400 USD</span><small>Early Bird</small></div>
+            <a href="https://iaExpo.ai/admisiones/taller-b" class="btn btn-ghost">Reservar Taller B →</a>
+          </div>
+          <div class="card taller rv d2">
+            <div class="hd"><div class="L">C</div><div class="ses"><b>Sesión 2</b>5:00–6:45 PM<br>Salón Cedro</div></div>
+            <h3>Prospección Comercial usando IA</h3>
+            <p>Construye en vivo asistentes de IA con un Master Prompt para investigar clientes, personalizar acercamientos y dar seguimiento a oportunidades.</p>
+            <div class="inst"><img src="https://iaexpo.github.io/2027.Articulos/HernandoCharry.bak.jpg" alt="Hernando Charry Celis" loading="lazy"><div><b>Hernando Charry Celis</b><span>Consultor y Speaker · Cofundador de NOVABIZ · 20+ años en ventas</span></div></div>
+            <div class="price-row"><span class="eb" id="tkt-taller-c-eb">$100 USD</span><span class="orig" id="tkt-taller-c-orig">$400 USD</span><small>Early Bird</small></div>
+            <a href="https://iaExpo.ai/admisiones/taller-c" class="btn btn-ghost">Reservar Taller C →</a>
+          </div>
+          <div class="card taller rv d3">
+            <div class="hd"><div class="L">D</div><div class="ses"><b>Sesión 2</b>5:00–6:45 PM<br>Salón Nogal</div></div>
+            <h3>Tu oficina inteligente en una mochila</h3>
+            <div class="lvl">Nivel intermedio / intermedio+</div>
+            <p>Diseña tu sistema personal de trabajo con IA y sal con tu primera automatización.</p>
+            <div class="inst"><img src="https://assets.cdn.filesafe.space/5RXj1eDQIjNx7eCHKaZA/media/6a7b6982c94680bcf1fbcf02.jpg" alt="Pau Martí Felip" loading="lazy"><div><b>Pau Martí Felip</b><span>Profesor, conferenciante y divulgador · IA aplicada · 6+ años</span></div></div>
+            <div class="price-row"><span class="eb" id="tkt-taller-d-eb">$100 USD</span><span class="orig" id="tkt-taller-d-orig">$400 USD</span><small>Early Bird</small></div>
+            <a href="https://iaExpo.ai/admisiones/taller-d" class="btn btn-ghost">Reservar Taller D →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ PRUEBA SOCIAL · YA LO VIVIMOS + TESTIMONIOS ═══════════ -->
+    <section id="testimonios">
+      <div class="slide-tag"><b>05</b> · Ya lo vivimos</div>
+      <div class="wrap vivimos">
+        <div class="rv">
+          <div class="eyebrow">31 de enero de 2026 &nbsp;·&nbsp; The Westin Santa Fe</div>
+          <h2>Ya lo vivimos.<br><span class="gc">Ahora lo hacemos<br>más grande.</span></h2>
+          <p class="lead">Un solo día que cambió la conversación: de la teoría a la realidad. IA Expo 2026 reunió en un mismo escenario a líderes, académicos y empresas que ya usan la IA todos los días.</p>
+          <div class="stats6">
+            <div class="card s6"><div class="n gc">16+</div><div class="l">Speakers</div></div>
+            <div class="card s6"><div class="n gc">10+</div><div class="l">Países</div></div>
+            <div class="card s6"><div class="n gc">9</div><div class="l">Alianzas</div></div>
+            <div class="card s6"><div class="n gg">26</div><div class="l">Artículos en actas (123 págs.)</div></div>
+            <div class="card s6"><div class="n gg">18</div><div class="l">Presentaciones</div></div>
+            <div class="card s6"><div class="n gg">6</div><div class="l">Categorías temáticas</div></div>
+          </div>
+        </div>
+        <div class="collage rv d1">
+          <figure class="c1"><img src="https://raw.githubusercontent.com/iaExpo/www/main/galeria/iaExpo2026-003.jpg" alt="Conferencia en el escenario de IA Expo 2026" loading="lazy"></figure>
+          <figure class="c2"><img src="https://raw.githubusercontent.com/iaExpo/www/main/galeria/iaExpo2026-032.jpg" alt="Speaker en IA Expo 2026" loading="lazy"></figure>
+          <figure class="c3"><img src="https://raw.githubusercontent.com/iaExpo/www/main/galeria/iaExpo2026-029.jpg" alt="Audiencia de IA Expo 2026" loading="lazy"></figure>
+          <figure class="c4"><img src="https://raw.githubusercontent.com/iaExpo/www/main/galeria/iaExpo2026-033.jpg" alt="Panel de expertos IA Expo 2026" loading="lazy"></figure>
+          <figure class="c5"><img src="https://raw.githubusercontent.com/iaExpo/www/main/galeria/iaExpo2026-006.jpg" alt="Sala principal IA Expo 2026" loading="lazy"></figure>
+          <figure class="c6"><img src="https://raw.githubusercontent.com/iaExpo/www/main/galeria/iaExpo2026-045.jpg" alt="Networking IA Expo 2026" loading="lazy"></figure>
+        </div>
+      </div>
+      <div class="wrap">
+        <h2 class="rv d1" style="margin-top:80px;font-size:clamp(28px,3.6vw,44px);">Lo dicen quienes <span class="gg">estuvieron dentro</span></h2>
+        <div class="tgrid">
+          <div class="card tcard rv">
+            <div class="stars">★★★★★</div>
+            <p>Tanto mi esposa como yo estuvimos asombrados con la dinámica, el contenido, la diversidad de ponentes y los temas abordados. Maravilloso.</p>
+            <div class="who"><div class="av" style="background:#4cc9f0">W</div><div><b>Dr. William McKee</b><span>Asistente · Director Ejecutivo, Multi Radiance Medical</span></div></div>
+          </div>
+          <div class="card tcard rv d1">
+            <div class="stars">★★★★★</div>
+            <p>Estoy con la cabeza llena de ideas y el corazón explotado de alegría por la experiencia de haber compartido esas horas súper nutritivas, con tantos conferencistas, con tantas miradas.</p>
+            <div class="who"><div class="av" style="background:#a99cff">N</div><div><b>Noelia González</b><span>Speaker · Consultora en Comunicación Estratégica</span></div></div>
+          </div>
+          <div class="card tcard rv">
+            <div class="stars">★★★★★</div>
+            <p>Esto no era un evento más: era un ecosistema vivo de ideas, de conexiones reales y de conversaciones que no se dan en ningún otro escenario.</p>
+            <div class="who"><div class="av" style="background:#e8bd6a">A</div><div><b>Alejandra Díaz</b><span>Alianza · CEO, Creavizer</span></div></div>
+          </div>
+          <div class="card tcard rv d1">
+            <div class="stars">★★★★★</div>
+            <p>Es un espacio donde se redefinen los modelos de liderazgo, se entrelazan mentes audaces y se construye el nuevo lenguaje de valor para los negocios del futuro.</p>
+            <div class="who"><div class="av" style="background:#3b82f6;color:#fff">M</div><div><b>Martín Sierra</b><span>Speaker · PMO &amp; VMO Leader, Aeroméxico</span></div></div>
+          </div>
+        </div>
+        <div class="vids rv">
+          <a class="vid" href="https://www.youtube.com/watch?v=g4OrN7KXgB4" target="_blank" rel="noopener"><div class="th"><img src="https://img.youtube.com/vi/g4OrN7KXgB4/hqdefault.jpg" alt="Dr. Jaime García · IA Expo 2026" loading="lazy"></div><div class="cap"><b>Dr. Jaime García</b><span>Radiología e Imagen · Médica Sur</span></div></a>
+          <a class="vid" href="https://www.youtube.com/watch?v=yKQCUhmKcBQ" target="_blank" rel="noopener"><div class="th"><img src="https://img.youtube.com/vi/yKQCUhmKcBQ/hqdefault.jpg" alt="José Antonio González · IA Expo 2026" loading="lazy"></div><div class="cap"><b>José Antonio González</b><span>CEO · Zahoree</span></div></a>
+          <a class="vid" href="https://www.youtube.com/watch?v=OU2M1WALPls" target="_blank" rel="noopener"><div class="th"><img src="https://img.youtube.com/vi/OU2M1WALPls/hqdefault.jpg" alt="Dr. Gabriel Barrera · IA Expo 2026" loading="lazy"></div><div class="cap"><b>Dr. Gabriel Barrera</b><span>Coordinador · Grupo Cal y Mayor</span></div></a>
+          <a class="vid" href="https://www.youtube.com/watch?v=S433rtbAjgs" target="_blank" rel="noopener"><div class="th"><img src="https://img.youtube.com/vi/S433rtbAjgs/hqdefault.jpg" alt="Mireya González Corona · IA Expo 2026" loading="lazy"></div><div class="cap"><b>Mireya González Corona</b><span>Business &amp; Cognitive Coaching</span></div></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ 09 · EL FANTÁSTICO ═══════════ -->
+    <section id="fantastico">
+      <div class="slide-tag"><b>06</b> · Atracción estelar</div>
+      <div class="wrap fant">
+        <div class="rv">
+          <div class="eyebrow">Tec de Monterrey &nbsp;·&nbsp; Salón XperiencIA</div>
+          <h2><span class="gc">El Fantástico</span><br>vuelve a IA Expo</h2>
+          <p class="lead" style="font-size:16px;">El Porsche autónomo del Tec de Monterrey, que ha participado en <strong>La Carrera Panamericana</strong>, llega al Salón XperiencIA. Míralo de cerca y, con lentes <strong>Oculus</strong>, vive lo que siente un auto que se maneja solo.</p>
+          <div class="tl">
+            <div class="card tli"><div class="y">2025</div><div><b>Debut histórico</b><span>Se integra a La Carrera Panamericana en el primer vehículo autónomo de sus 75 años de historia.</span></div></div>
+            <div class="card tli"><div class="y">2026</div><div><b>Regresa a La Pana</b><span>Vuelve a la ruta del 16 al 22 de octubre como vehículo autónomo de desarrollo propio.</span></div></div>
+            <div class="card tli"><div class="y">+860</div><div><b>Estudiantes y profesores</b><span>Conectó con ellos en siete campus del Tec durante su recorrido de 2026.</span></div></div>
+          </div>
+          <div class="chips"><span class="pill c">Salón XperiencIA</span><span class="pill o">28 · 29 · 30 Ene 2027</span></div>
+        </div>
+        <div class="rv d1">
+          <div class="fant-ph">
+            <div class="main"><img src="https://raw.githubusercontent.com/iaExpo/www/main/galeria/iaExpo2026-047.jpg" alt="El Fantástico, Porsche autónomo del Tec de Monterrey en IA Expo 2026" loading="lazy"></div>
+            <span class="pill tag" style="background:rgba(5,8,32,.8);color:var(--ink);">IA EXPO 2026</span>
+            <div class="inset"><img src="https://raw.githubusercontent.com/iaExpo/www/main/galeria/iaExpo2026-022.jpg" alt="El Fantástico" loading="lazy"></div>
+          </div>
+          <div class="card fant-q">
+            <p>La movilidad es fantástica cuando es segura, limpia y para todos.</p>
+            <span><b style="color:var(--ink)">Dr. Jorge de Jesús Lozoya Santos</b> · Bloom Drive Intelligence · Tec de Monterrey</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ 10 · SPEAKERS 2027 ═══════════ -->
+    <section id="speakers">
+      <div class="slide-tag"><b>07</b> · Voces en el escenario</div>
+      <div class="wrap">
+        <div class="eyebrow cyan rv">Speakers 2027</div>
+        <h2 class="rv d1">Líderes que ya<br><span class="gc">usan la IA a diario</span></h2>
+        <p class="lead rv d2">Directivos, fundadores, investigadores y creadores de 6 países que comparten lo que realmente les funcionó (y lo que no) al llevar la IA a su trabajo, su empresa y su vida.</p>
+
+        <div class="card spk-host rv">
+          <img src="https://assets.cdn.filesafe.space/5RXj1eDQIjNx7eCHKaZA/media/6a7e0e0a99074f5ef685bda0.jpg" alt="Dr. Eduardo Pérez" loading="lazy">
+          <div>
+            <div class="eyebrow" style="margin-bottom:6px;">Anfitrión · Apertura y clausura</div>
+            <h3 style="font-size:26px;">Dr. Eduardo Pérez</h3>
+            <p style="color:var(--muted);font-size:14px;">Chair · IA Expo Internacional. Abre y cierra ambos días.</p>
+          </div>
+          <div class="pills" style="display:flex;gap:8px;flex-wrap:wrap;"><span class="pill c">Vie 29 · 10:00</span><span class="pill o">Sáb 30 · 16:10</span></div>
+        </div>
+
+        <div class="spk-grid">
+          <a class="card spk rv" href="https://iaexpo.github.io/2027.Articulos/DrJorgeLozoya.html" target="_blank" rel="noopener">
+            <div class="top"><img src="https://iaexpo.github.io/2027.Articulos/web/DrJorgeLozoya.jpg" alt="Dr. Jorge Lozoya" loading="lazy"><div><div class="when">Vie 29 · 10:10 · Magistral</div><div class="nm">Dr. Jorge Lozoya</div><div class="rl">Profesor Investigador · Tecnológico de Monterrey</div></div></div>
+            <div class="tt">“El Fantástico: de la historia a la experiencia inmersiva”</div>
+            <div class="ft"><span class="trk">Visión y Futuro</span><span>Monterrey, México</span></div>
+          </a>
+          <a class="card spk rv d1" href="https://iaexpo.github.io/2027.Articulos/EdgarGonzalez.html" target="_blank" rel="noopener">
+            <div class="top"><img src="https://iaexpo.github.io/2027.Articulos/web/EdgarGonzalez.jpg" alt="Edgar González Allegre" loading="lazy"><div><div class="when">Vie 29 · 11:00</div><div class="nm">Edgar González Allegre</div><div class="rl">Cofundador · Autor de TecnoSapiens · UltraMed</div></div></div>
+            <div class="tt">“El Sistema Operativo Socrático: de metacognición a metaprompts”</div>
+            <div class="ft"><span class="trk">Visión y Futuro</span><span>Ciudad de México</span></div>
+          </a>
+          <a class="card spk rv d2" href="https://iaexpo.github.io/2027.Articulos/RobertoDeDiego.html" target="_blank" rel="noopener">
+            <div class="top"><img src="https://iaexpo.github.io/2027.Articulos/web/RobertoDeDiego.jpg" alt="Roberto de Diego" loading="lazy"><div><div class="when">Vie 29 · 12:20</div><div class="nm">Roberto de Diego</div><div class="rl">Consejero independiente · Ex CEO de Jazztel y BT España · Alacran Advisory</div></div></div>
+            <div class="tt">“Delegar sin cruzar la frontera: cómo gobernar agentes de IA en un grupo asegurador”</div>
+            <div class="ft"><span class="trk">Visión y Futuro</span><span>Madrid, España</span></div>
+          </a>
+          <a class="card spk rv" href="https://iaexpo.github.io/2027.Articulos/LuzAngelicaForero.html" target="_blank" rel="noopener">
+            <div class="top"><img src="https://iaexpo.github.io/2027.Articulos/web/LuzAngelicaForero.jpg" alt="Luz Angélica Forero" loading="lazy"><div><div class="when">Vie 29 · 14:00</div><div class="nm">Luz Angélica Forero</div><div class="rl">Cofundadora &amp; CMO · Lanza Fácil</div></div></div>
+            <div class="tt">“Los 5 robos para crear todo un mes de contenido en 1 día”</div>
+            <div class="ft"><span class="trk">Mercadotecnia</span><span>Colombia</span></div>
+          </a>
+          <a class="card spk rv d1" href="https://iaexpo.github.io/2027.Articulos/SharonTirado.html" target="_blank" rel="noopener">
+            <div class="top"><img src="https://iaexpo.github.io/2027.Articulos/web/SharonTirado.jpg" alt="Sharon Tirado" loading="lazy"><div><div class="when">Vie 29 · 14:35</div><div class="nm">Sharon Tirado</div><div class="rl">Fundadora · IA para ventas y marketing · Infinia Media</div></div></div>
+            <div class="tt">“De usar IA a vender servicios de IA: experiencias en negocios latinos”</div>
+            <div class="ft"><span class="trk">Mercadotecnia</span><span>Miami, EE. UU.</span></div>
+          </a>
+          <a class="card spk rv d2" href="https://iaexpo.github.io/2027.Articulos/DrJavierNovoa.html" target="_blank" rel="noopener">
+            <div class="top"><img src="https://iaexpo.github.io/2027.Articulos/web/DrJavierNovoa.jpg" alt="Dr. Javier Novoa" loading="lazy"><div><div class="when">Sáb 30 · 11:00</div><div class="nm">Dr. Javier Novoa</div><div class="rl">Director General · Cultura Ágil</div></div></div>
+            <div class="tt">“El sentido de propósito ante la IA: cómo potenciar (y no inhibir) el talento”</div>
+            <div class="ft"><span class="trk">Cultura Empresarial</span><span>Ciudad de México</span></div>
+          </a>
+          <a class="card spk rv" href="https://iaexpo.github.io/2027.Articulos/GinaSerrano.html" target="_blank" rel="noopener">
+            <div class="top"><img src="https://iaexpo.github.io/2027.Articulos/web/GinaSerrano.jpg" alt="Gina Serrano" loading="lazy"><div><div class="when">Sáb 30 · 12:20</div><div class="nm">Gina Serrano</div><div class="rl">Coach en comunicación · Conductora de TV</div></div></div>
+            <div class="tt">“De los nervios a la claridad: IA y comunicación ejecutiva”</div>
+            <div class="ft"><span class="trk">ROI y Automatización</span><span>Ciudad de México</span></div>
+          </a>
+          <a class="card spk rv d1" href="https://iaexpo.github.io/2027.Articulos/JuanDeLascurain.html" target="_blank" rel="noopener">
+            <div class="top"><img src="https://iaexpo.github.io/2027.Articulos/web/JuanDeLascurain.jpg" alt="Juan de Lascurain" loading="lazy"><div><div class="when">Sáb 30 · 13:00</div><div class="nm">Juan de Lascurain</div><div class="rl">Artista y diseñador · Dream Big World</div></div></div>
+            <div class="tt">“La IA es magia, pero se necesita un mago para hacer magia”</div>
+            <div class="ft"><span class="trk">Casos Reales</span><span>Ciudad de México</span></div>
+          </a>
+          <a class="card spk rv d2" href="https://iaexpo.github.io/2027.Articulos/NoeliaGonzalez.html" target="_blank" rel="noopener">
+            <div class="top"><img src="https://iaexpo.github.io/2027.Articulos/web/NoeliaGonzalez.jpg" alt="Noelia González" loading="lazy"><div><div class="when">Sáb 30 · 14:40</div><div class="nm">Noelia González</div><div class="rl">Docente universitaria · Directora · Voiceinteractivos</div></div></div>
+            <div class="tt">“La IA ya hace la tarea. ¿Y ahora qué?”</div>
+            <div class="ft"><span class="trk">Casos Reales</span><span>Argentina</span></div>
+          </a>
+        </div>
+
+        <div class="panels">
+          <div class="card panel rv">
+            <div class="k">Panel · Viernes 29 · 16:00</div>
+            <h3>Visión y Futuro de la IA</h3>
+            <p class="sub">¿Qué delegamos y qué seguimos decidiendo?</p>
+            <ul>
+              <li><b>Gina Serrano</b> <span>· Modera</span></li>
+              <li><a href="https://iaexpo.github.io/2027.Articulos/JoePhillips.html" target="_blank" rel="noopener" style="text-decoration:none;"><b>Joe Phillips</b></a> <span>· Creador del Hybrid Workforce Standard · San José, Costa Rica</span></li>
+              <li><a href="https://iaexpo.github.io/2027.Articulos/SergioGomez.html" target="_blank" rel="noopener" style="text-decoration:none;"><b>Sergio G. Gómez</b></a> <span>· Fundador y CEO, Vantrium · CDMX y Denver</span></li>
+              <li><a href="https://iaexpo.github.io/2027.Articulos/KarimKristell.html" target="_blank" rel="noopener" style="text-decoration:none;"><b>Karim Kristell</b></a> <span>· Psicóloga, Fundadora de Mente Colectiva · CDMX</span></li>
+            </ul>
+          </div>
+          <div class="card panel rv d1">
+            <div class="k">Panel · Sábado 30 · 15:20</div>
+            <h3>Casos y experiencias reales</h3>
+            <p class="sub">Lo que funcionó, lo que falló y lo que haríamos distinto.</p>
+            <ul>
+              <li><b>Gina Serrano</b> <span>· Modera</span></li>
+              <li><a href="https://iaexpo.github.io/2027.Articulos/CristhelaChavez.html" target="_blank" rel="noopener" style="text-decoration:none;"><b>Cristhela Chávez</b></a> <span>· Fundadora y CEO, Consultoría Fourier · Monterrey</span></li>
+              <li><a href="https://iaexpo.github.io/2027.Articulos/FranciscoUtrera.html" target="_blank" rel="noopener" style="text-decoration:none;"><b>Francisco Utrera Leyva</b></a> <span>· Managing Partner, Valenta · Ex AT&amp;T · CDMX</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="card robots rv">
+          <div><div class="eyebrow" style="margin-bottom:4px;">Sábado 30 · 10:10 · Sesión magistral</div><h3>Robots humanoides en el escenario.</h3><p style="color:var(--muted);font-size:14px;margin-top:4px;">Muy pronto anunciaremos la sesión magistral del sábado y la experiencia de b-drive.</p></div>
+          <a href="#tickets" class="btn btn-gold">Asegura tu lugar →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ 11 · CUATRO TRACKS ═══════════ -->
+    <section id="tracks">
+      <div class="slide-tag"><b>08</b> · Cuatro tracks</div>
+      <div class="wrap">
+        <div class="eyebrow cyan rv">Contenido curado</div>
+        <h2 class="rv d1">Cuatro tracks. <span class="gc">Cero relleno.</span></h2>
+        <div class="tracks">
+          <div class="card track rv"><div class="num">01</div><h3>Visión y Futuro de IA en las Empresas</h3><p>Tendencias emergentes, roadmaps tecnológicos e impacto de la IA en los próximos años.</p></div>
+          <div class="card track rv d1"><div class="num">02</div><h3>Marketing y Publicidad con IA</h3><p>IA aplicada a campañas, personalización, generación de contenido y estrategia de marca.</p></div>
+          <div class="card track rv d2"><div class="num">03</div><h3>ROI: Operaciones y Automatización</h3><p>Casos reales de eficiencia, reducción de costos y automatización de procesos con IA.</p></div>
+          <div class="card track rv d3"><div class="num">04</div><h3>ExperiencIA: Casos Reales</h3><p>Historias de éxito, lecciones aprendidas y transformación empresarial impulsada por IA.</p></div>
+        </div>
+        <div class="card cfp rv">
+          <div><h3>Call for Papers: tu ExperiencIA en el escenario</h3><div class="s">4–8 páginas · Español o inglés · Revisión doble ciego por el Comité Organizador · <a href="https://convocatoria.iaExpo.ai" style="color:var(--cyan);">Convocatoria</a></div></div>
+          <div class="done"><div class="d">16 NOV</div><div class="t">Cierre de envíos (2026)</div></div>
+          <div class="done"><div class="d">30 NOV</div><div class="t">Notificación de aceptación</div></div>
+          <div><div class="d">9 ENE</div><div class="t">Entrega de presentaciones</div></div>
+          <div><div class="d">29–30 ENE</div><div class="t">Presentación en IA Expo 2027</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ FAQ ═══════════ -->
+    <section id="faq">
+      <div class="slide-tag"><b>09</b> · Preguntas frecuentes</div>
+      <div class="wrap">
+        <div class="eyebrow cyan rv">Sin rodeos</div>
+        <h2 class="rv d1">Sabemos lo que <span class="gc">estás pensando.</span></h2>
+        <div class="faq">
+          <div class="card fq rv"><button type="button">¿Tengo que saber programar o ser experto en IA?<span>+</span></button><div class="ans"><p>Para nada. IA Expo está diseñado para personas de todas las industrias y niveles técnicos. Nuestro lema es "IA Para la Vida Real": el contenido se enfoca en aplicaciones prácticas para marketing, ventas, finanzas, salud, educación, creatividad y más.</p></div></div>
+          <div class="card fq rv"><button type="button">“Puedo aprender esto en línea.”<span>+</span></button><div class="ans"><p>Puedes encontrar información en línea. Lo que no encuentras ahí es el contexto, el acceso directo a las personas que ya lo están aplicando y las conversaciones que solo pasan cuando estás en la misma sala que alguien que puede responder tu pregunta específica de inmediato.</p></div></div>
+          <div class="card fq rv"><button type="button">“No conozco a nadie.”<span>+</span></button><div class="ans"><p>El networking está diseñado, no improvisado: sesión de matchmaking estructurado, cóctel de bienvenida y — en el nivel VIP All Access — cena VIP con asientos preferenciales. Estarás rodeado de 275+ líderes que están en la misma búsqueda que tú.</p></div></div>
+          <div class="card fq rv"><button type="button">¿Cuándo y dónde es IA Expo Internacional 2027?<span>+</span></button><div class="ans"><p>Los días 28, 29 y 30 de enero de 2027 en The Westin Santa Fe, Ciudad de México.</p></div></div>
+          <div class="card fq rv"><button type="button">¿Cuánto cuesta y qué incluye cada nivel?<span>+</span></button><div class="ans"><p>Profesional ($250 USD Early Bird): Salón XperiencIA, keynotes, Panel de Expertos IA, conferencias (2 días), networking abierto, coffee breaks y alimentos, y acceso a actas, presentaciones y videos. VIP All Access ($500 USD Early Bird): todo lo anterior más asientos preferenciales, Membresía IA Expo Club (6 meses), cóctel de bienvenida, networking estructurado, cena VIP y primeros derechos para 2028. Talleres: $100 USD c/u.</p></div></div>
+          <div class="card fq rv"><button type="button">¿Y si no puedo asistir?<span>+</span></button><div class="ans"><p>No te quedas fuera. Como asistente registrado tienes acceso a las actas, presentaciones y videos del evento. Además, tu boleto es transferible sin costo hasta 72 horas antes del evento, y las compras hasta el 31 de diciembre de 2026 tienen 15 días para reembolso completo.</p></div></div>
+          <div class="card fq rv"><button type="button">¿Puedo obtener factura fiscal?<span>+</span></button><div class="ans"><p>Sí, emitimos facturas fiscales válidas en México. Al completar tu registro podrás solicitarla o enviarnos tus datos fiscales a info@iaExpo.ai. Para empresas con múltiples asistentes tenemos paquetes corporativos con facturación simplificada.</p></div></div>
+          <div class="card fq rv"><button type="button">¿Hay opciones de patrocinio o alianzas?<span>+</span></button><div class="ans"><p>Sí: Diamante, Platino, Oro y Plata, además de micro-patrocinios y alianzas académicas, de contenido y de tecnología. Escríbenos a info@iaExpo.ai para recibir el dossier completo.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ HOSPEDAJE + CONTACTO ═══════════ -->
+    <section id="hospedaje">
+      <div class="slide-tag"><b>10</b> · Sede y contacto</div>
+      <div class="wrap">
+        <div class="eyebrow rv">Sede oficial</div>
+        <h2 class="rv d1">The Westin Santa Fe.<br><span class="g">Tu casa durante la ExperiencIA.</span></h2>
+        <div class="hc">
+          <div class="card hosp rv">
+            <div class="pct gg">40%</div>
+            <div style="font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);">de descuento en hospedaje para asistentes</div>
+            <ul>
+              <li>Tarifa exclusiva para asistentes de IA Expo 2027</li>
+              <li>A pasos del venue del evento</li>
+              <li>Alberca, spa, fitness center y restaurantes</li>
+              <li>Disponibilidad limitada — reserva con anticipación</li>
+            </ul>
+            <a class="btn btn-gold" href="https://www.marriott.com/event-reservations/reservation-link.mi?app=resvlink&amp;id=1781217443074&amp;key=GRP" target="_blank" rel="noopener">Reservar habitación →</a>
+            <div id="contacto" style="scroll-margin-top:80px;"></div>
+            <div class="contact-rows" style="margin-top:34px;border-top:1px solid var(--line);padding-top:26px;">
+              <div class="cr"><div class="ic">✉</div><div><b>Correo</b><a href="mailto:info@iaExpo.ai?subject=Información IA Expo 2027">info@iaExpo.ai</a></div></div>
+              <div class="cr"><div class="ic">☏</div><div><b>WhatsApp</b><a href="https://wa.me/525559632687?text=Hola%2C%20me%20interesa%20la%20IA%20Expo%202027" target="_blank" rel="noopener">+52 55 5963-2687</a></div></div>
+              <div class="cr"><div class="ic">◎</div><div><b>Sede</b><span>The Westin Santa Fe · Ciudad de México</span></div></div>
+            </div>
+          </div>
+          <div class="card form-card rv d1">
+            <iframe src="https://api.fanforce.online/widget/form/ZytHIX9hH3aKeNV1fVt0" style="width:100%;height:780px;border:none;display:block;border-radius:12px;" id="inline-ZytHIX9hH3aKeNV1fVt0" data-layout="{'id':'INLINE'}" data-trigger-type="alwaysShow" data-activation-type="alwaysActivated" data-deactivation-type="neverDeactivate" data-form-name="IA Expo Registro" data-height="780" data-layout-iframe-id="inline-ZytHIX9hH3aKeNV1fVt0" data-form-id="ZytHIX9hH3aKeNV1fVt0" title="IA Expo Registro"></iframe>
+            <script src="https://api.fanforce.online/js/form_embed.js"></script>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ CIERRE · ¿ESTÁS DENTRO? ═══════════ -->
+    <section id="cierre">
+      <div class="bgph" style="background-image:url('https://raw.githubusercontent.com/iaExpo/www/main/galeria/iaExpo2026-029.jpg');"></div>
+      <div class="wrap" style="position:relative;">
+        <div class="eyebrow rv">28 · 29 · 30 enero 2027 &nbsp;·&nbsp; The Westin Santa Fe</div>
+        <h2 class="cierre-t rv d1"><span class="a">¿Estás</span><span class="b">Dentro</span><span class="gg">?</span></h2>
+        <p class="cierre-p rv d2">Solo <b>275 lugares</b>. Asegura el precio Early Bird de <b>75% de descuento</b> y vive la edición 2027 de IA Para la Vida Real.</p>
+        <div class="hero-ctas rv d3" style="margin-bottom:0;">
+          <a href="#tickets" class="btn btn-gold">Asegura tu lugar →</a>
+          <a href="#hospedaje" class="pill o" style="text-decoration:none;">Hospedaje con 40% de descuento en The Westin Santa Fe</a>
+        </div>
+        <div class="cierre-contact rv">
+          <div><b>WEB</b><a href="https://iaExpo.ai">iaExpo.ai</a></div>
+          <div><b>CORREO</b><a href="mailto:info@iaExpo.ai">info@iaExpo.ai</a></div>
+          <div><b>WHATSAPP</b><a href="https://wa.me/525559632687" target="_blank" rel="noopener">+52 55 5963-2687</a></div>
+        </div>
+        <div class="card chair rv" style="margin-top:48px;max-width:900px;background:rgba(10,14,46,.75);">
+          <p>La Inteligencia Artificial abre el acceso universal a <b>la creatividad del ser humano.</b></p>
+          <div class="sig"><b>Dr. Eduardo Pérez</b><span>Chair · IA Expo Internacional</span><span>CEO · Digital Gap, Inc.</span></div>
+        </div>
+      </div>
+    </section>
+
+    </div>
+
+    <footer>
+      <div class="wrap">
+        <div class="ft-in">
+          <a href="https://iaExpo.ai"><img src="data:image/png;base64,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" alt="IA Expo Internacional"></a>
+          <div class="ft-links">
+            <a href="#tickets">Participa</a>
+            <a href="https://programa.iaExpo.ai">Programa</a>
+            <a href="https://convocatoria.iaExpo.ai">Convocatoria</a>
+            <a href="#hospedaje">Sede</a>
+            <a href="#faq">FAQ</a>
+            <a href="https://iaExpo.ai/terminos" target="_blank" rel="noopener">Términos y Condiciones</a>
+            <a href="https://iaExpo.ai/privacidad" target="_blank" rel="noopener">Política de Privacidad</a>
+          </div>
+        </div>
+        <div class="ft-legal">
+          <b>IA EXPO INTERNACIONAL 2027</b> · 28–30 ENERO · THE WESTIN SANTA FE, CDMX · © 2025-2026 IA Expo Internacional · Digital Gap, Inc. · Todos los derechos reservados.<br>
+          La información contenida en este sitio, incluyendo precios, fechas, programas, ponentes y condiciones de participación, es de carácter informativo y está sujeta a cambios sin previo aviso.
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        /* ── Menú móvil ── */
+        var burger = document.getElementById('burger'), mm = document.getElementById('mmenu');
+        burger.addEventListener('click', function () { mm.classList.toggle('open'); });
+        mm.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { mm.classList.remove('open'); }); });
+
+        /* ── FAQ ── */
+        document.querySelectorAll('.fq button').forEach(function (b) {
+          b.addEventListener('click', function () {
+            var it = b.parentElement, open = it.classList.contains('open');
+            document.querySelectorAll('.fq').forEach(function (f) { f.classList.remove('open'); });
+            if (!open) it.classList.add('open');
+          });
+        });
+
+        /* ── Reveal ── */
+        if ('IntersectionObserver' in window) {
+          var io = new IntersectionObserver(function (es) {
+            es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+          }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+          document.querySelectorAll('.rv').forEach(function (el) { io.observe(el); });
+        } else { document.querySelectorAll('.rv').forEach(function (el) { el.classList.add('in'); }); }
+
+        /* ── Cuenta regresiva ── */
+        function pad(n, l) { return String(n).padStart(l, '0'); }
+        function tick() {
+          var d = new Date('2027-01-28T09:00:00-06:00') - new Date();
+          if (d < 0) d = 0;
+          document.getElementById('cd-days').textContent = pad(Math.floor(d / 864e5), 3);
+          document.getElementById('cd-hours').textContent = pad(Math.floor(d % 864e5 / 36e5), 2);
+          document.getElementById('cd-mins').textContent = pad(Math.floor(d % 36e5 / 6e4), 2);
+          document.getElementById('cd-secs').textContent = pad(Math.floor(d % 6e4 / 1e3), 2);
+        }
+        tick(); setInterval(tick, 1000);
+
+        /* ── Fondo de estrellas con constelaciones ── */
+        var sc = document.getElementById('stars'), sx = sc.getContext('2d'), stars = [], SW, SH, DPR = Math.min(window.devicePixelRatio || 1, 2);
+        function initStars() {
+          SW = window.innerWidth; SH = window.innerHeight;
+          sc.width = SW * DPR; sc.height = SH * DPR; sx.setTransform(DPR, 0, 0, DPR, 0, 0);
+          var n = Math.round(SW * SH / 9000); stars = [];
+          for (var i = 0; i < n; i++) stars.push({ x: Math.random() * SW, y: Math.random() * SH, r: Math.random() * 1.3 + .2, a: Math.random() * .6 + .2, p: Math.random() * 6.28, gold: Math.random() < .12 });
+        }
+        function drawStars(t) {
+          sx.clearRect(0, 0, SW, SH);
+          sx.lineWidth = .5;
+          for (var i = 0; i < stars.length; i++) {
+            var s = stars[i];
+            for (var j = i + 1; j < Math.min(stars.length, i + 12); j++) {
+              var o = stars[j], dx = s.x - o.x, dy = s.y - o.y, dd = dx * dx + dy * dy;
+              if (dd < 9000) { sx.strokeStyle = 'rgba(140,150,255,' + (0.09 * (1 - dd / 9000)) + ')'; sx.beginPath(); sx.moveTo(s.x, s.y); sx.lineTo(o.x, o.y); sx.stroke(); }
+            }
+          }
+          for (var k = 0; k < stars.length; k++) {
+            var q = stars[k], tw = reduce ? 1 : (.65 + .35 * Math.sin(t / 900 + q.p));
+            sx.fillStyle = q.gold ? 'rgba(243,210,143,' + q.a * tw + ')' : 'rgba(200,210,255,' + q.a * tw + ')';
+            sx.beginPath(); sx.arc(q.x, q.y, q.r, 0, 6.283); sx.fill();
+          }
+        }
+        initStars(); stars.sort(function (a, b) { return a.x - b.x; });
+        window.addEventListener('resize', function () { initStars(); stars.sort(function (a, b) { return a.x - b.x; }); if (reduce) drawStars(0); });
+
+        /* ── Orbe espiral del hero ── */
+        var oc = document.getElementById('orb'), ox = oc.getContext('2d'), OS;
+        function sizeOrb() { var r = oc.getBoundingClientRect(); OS = r.width; oc.width = OS * DPR; oc.height = OS * DPR; ox.setTransform(DPR, 0, 0, DPR, 0, 0); }
+        sizeOrb(); window.addEventListener('resize', sizeOrb);
+        function lerp(a, b, t) { return a + (b - a) * t; }
+        function col(t, al) {
+          var c = t < .5 ? [lerp(76, 139, t * 2), lerp(201, 124, t * 2), lerp(240, 246, t * 2)] : [lerp(139, 232, (t - .5) * 2), lerp(124, 189, (t - .5) * 2), lerp(246, 106, (t - .5) * 2)];
+          return 'rgba(' + (c[0] | 0) + ',' + (c[1] | 0) + ',' + (c[2] | 0) + ',' + al + ')';
+        }
+        function drawOrb(t) {
+          var c = OS / 2, R = OS * .44; ox.clearRect(0, 0, OS, OS);
+          var g = ox.createRadialGradient(c, c, 0, c, c, R * 1.05);
+          g.addColorStop(0, 'rgba(90,80,220,0.32)'); g.addColorStop(.6, 'rgba(40,50,160,0.12)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+          ox.fillStyle = g; ox.beginPath(); ox.arc(c, c, R * 1.05, 0, 6.283); ox.fill();
+          ox.globalCompositeOperation = 'lighter';
+          var N = 90, ph = t / 9000;
+          for (var k = 0; k < N; k++) {
+            var f = k / N, rot = ph + f * 1.9, base = R * (0.30 + 0.70 * f);
+            ox.strokeStyle = col(f, 0.22 + 0.30 * (1 - Math.abs(f - .5) * 2) + (f > .88 ? .3 : 0));
+            ox.lineWidth = f > .88 ? 1 : .85;
+            ox.beginPath();
+            for (var i = 0; i <= 180; i++) {
+              var a = i / 180 * 6.2832, rr = base * (1 + 0.24 * (1 - f * .75) * Math.sin(3 * a + rot * 3 + f * 5.5));
+              var x = c + rr * Math.cos(a + rot), y = c + rr * Math.sin(a + rot);
+              if (i) ox.lineTo(x, y); else ox.moveTo(x, y);
+            }
+            ox.stroke();
+          }
+          var cg = ox.createRadialGradient(c, c, 0, c, c, R * .32);
+          cg.addColorStop(0, 'rgba(255,255,255,1)'); cg.addColorStop(.08, 'rgba(255,236,190,.95)'); cg.addColorStop(.3, 'rgba(232,189,106,.35)'); cg.addColorStop(1, 'rgba(232,189,106,0)');
+          ox.fillStyle = cg; ox.beginPath(); ox.arc(c, c, R * .32, 0, 6.283); ox.fill();
+          ox.globalCompositeOperation = 'source-over';
+        }
+
+        /* ── Líneas: del caos a la claridad ── */
+        (function buildFlow() {
+          var host = document.getElementById('flow'); if (!host) return; var W = 1200, H = 300, cy = 160, ns = 'http://www.w3.org/2000/svg';
+          var svg = document.createElementNS(ns, 'svg'); svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.setAttribute('preserveAspectRatio', 'none');
+          svg.innerHTML = '<defs><linearGradient id="fl" x1="0" x2="1"><stop offset="0" stop-color="#8b7cf6" stop-opacity=".55"/><stop offset=".55" stop-color="#6f8cf7" stop-opacity=".8"/><stop offset=".75" stop-color="#4cc9f0"/><stop offset="1" stop-color="#c4a8f0" stop-opacity=".5"/></linearGradient><radialGradient id="fd"><stop offset="0" stop-color="#fff"/><stop offset=".15" stop-color="#fff6dc"/><stop offset=".45" stop-color="#e8bd6a" stop-opacity=".35"/><stop offset="1" stop-color="#e8bd6a" stop-opacity="0"/></radialGradient></defs>';
+          var seed = 7; function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+          var g = '';
+          for (var i = 0; i < 46; i++) {
+            var y0 = rnd() * H, y1 = rnd() * H, amp = 6 + rnd() * 10, ph = rnd() * 6;
+            var d = 'M0,' + y0.toFixed(1) + ' C 180,' + y1.toFixed(1) + ' 330,' + (rnd() * H).toFixed(1) + ' 520,' + (cy + (rnd() - .5) * 90).toFixed(1) + ' S 720,' + (cy + (rnd() - .5) * 12).toFixed(1) + ' 760,' + cy;
+            for (var x = 800; x <= W; x += 40) d += ' L' + x + ',' + (cy + Math.sin(x / 70 + ph + i * .05) * amp * (x - 760) / 440).toFixed(1);
+            g += '<path d="' + d + '" fill="none" stroke="url(#fl)" stroke-width="' + (0.5 + rnd() * .6).toFixed(2) + '" opacity="' + (0.35 + rnd() * .5).toFixed(2) + '"/>';
+          }
+          svg.innerHTML += g + '<circle cx="760" cy="' + cy + '" r="90" fill="url(#fd)"/><circle cx="760" cy="' + cy + '" r="9" fill="#fff"/>';
+          host.appendChild(svg);
+        })();
+
+        function loop(t) { drawStars(t); drawOrb(t); if (!reduce) requestAnimationFrame(loop); }
+        requestAnimationFrame(loop);
+      })();
+    </script>
+  </body>
+</html>
