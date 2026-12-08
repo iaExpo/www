@@ -1,0 +1,1088 @@
+<style>
+  .iab { --azul:#0b3d91; --acento:#00a6d6; --fondo:#f4f7fb; --borde:#dbe3ee; --texto:#1c2733; --barra:56px;
+         position:relative; display:flex; height:85vh; min-height:520px; font-family:Arial,Helvetica,sans-serif;
+         color:var(--texto); background:#fff; border:1px solid var(--borde); border-radius:10px; overflow:hidden; }
+  .iab * { box-sizing:border-box; }
+
+  /* ---------- Menú lateral (escritorio) ---------- */
+  .iab-menu { width:290px; flex:0 0 290px; background:var(--fondo); border-right:1px solid var(--borde);
+              overflow-y:auto; padding:14px; -webkit-overflow-scrolling:touch; }
+  .iab-inicio { display:inline-flex; align-items:center; gap:6px; margin:0 0 12px; padding:6px 10px; font-size:13px;
+                 font-weight:bold; color:var(--azul); text-decoration:none; border:1px solid var(--borde); border-radius:20px; background:#fff; }
+  .iab-inicio:hover { border-color:var(--acento); color:var(--acento); }
+  .iab-casa { display:none; }
+  .iab-menu h2 { margin:0 0 12px; font-size:16px; color:var(--azul); letter-spacing:.5px; }
+  .iab-buscar { width:100%; margin:0 0 10px; padding:9px 12px; font-size:16px; font-family:inherit; color:var(--texto);
+                border:1px solid var(--borde); border-radius:8px; background:#fff; outline:none; }
+  .iab-buscar:focus { border-color:var(--acento); box-shadow:0 0 0 3px rgba(0,166,214,.18); }
+  .iab-vacio { display:none; padding:8px 4px; font-size:13px; color:#6b7785; }
+  .iab-menu details { margin-bottom:6px; background:#fff; border:1px solid var(--borde); border-radius:8px; }
+  .iab-menu summary { cursor:pointer; padding:10px 12px; font-weight:bold; font-size:14px; color:var(--azul);
+                      list-style:none; display:flex; align-items:center; gap:8px; }
+  .iab-menu summary::-webkit-details-marker { display:none; }
+  .iab-menu summary::after { content:"+"; font-size:18px; color:var(--acento); }
+  .iab-menu details[open] > summary::after { content:"–"; }
+  .iab-menu details[open] > summary { border-bottom:1px solid var(--borde); }
+  .iab-num { margin-left:auto; font-size:11px; font-weight:bold; color:#5a6b80; background:var(--fondo);
+             border-radius:10px; padding:2px 8px; }
+  .iab-menu ul { list-style:none; margin:0; padding:6px; }
+  .iab-menu li a { display:block; padding:8px 10px; font-size:13px; line-height:1.35; color:var(--texto);
+                   text-decoration:none; border-radius:6px; }
+  .iab-menu li a:hover { background:var(--fondo); }
+  .iab-menu li a.activa { background:var(--azul); color:#fff; }
+
+  /* ---------- Visor ---------- */
+  .iab-visor { flex:1; min-width:0; background:#fff; }
+  .iab-visor iframe { width:100%; height:100%; border:0; display:block; }
+
+  /* ---------- Barra móvil (oculta en escritorio) ---------- */
+  .iab-barra, .iab-velo { display:none; }
+
+  /* ================= MÓVIL ================= */
+  @media (max-width:768px) {
+    .iab { flex-direction:column; height:auto; min-height:0; }
+
+    .iab-barra { display:flex; align-items:center; gap:6px; height:var(--barra); flex:none; padding:0 6px;
+                 background:var(--azul); color:#fff; position:relative; z-index:4; }
+    .iab-hamb { flex:1; min-width:0; height:46px; display:flex; align-items:center; gap:12px; padding:0 8px;
+                border:0; border-radius:8px; background:transparent; color:#fff; font-family:inherit;
+                text-align:left; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+    .iab-hamb:active { background:rgba(255,255,255,.12); }
+    .iab-ico { position:relative; flex:none; width:22px; height:2px; background:#fff; border-radius:2px; transition:background .2s; }
+    .iab-ico::before, .iab-ico::after { content:""; position:absolute; left:0; width:22px; height:2px; background:#fff;
+                                        border-radius:2px; transition:transform .25s, top .25s; }
+    .iab-ico::before { top:-7px; } .iab-ico::after { top:7px; }
+    .iab.abierto .iab-ico { background:transparent; }
+    .iab.abierto .iab-ico::before { top:0; transform:rotate(45deg); }
+    .iab.abierto .iab-ico::after  { top:0; transform:rotate(-45deg); }
+    .iab-actual { flex:1; min-width:0; line-height:1.2; }
+    .iab-actual small { display:block; font-size:11px; letter-spacing:.6px; text-transform:uppercase; opacity:.8; }
+    .iab-actual b { display:block; font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .iab-nav { flex:none; width:40px; height:40px; border:1px solid rgba(255,255,255,.35); border-radius:8px;
+               background:transparent; color:#fff; font-size:22px; line-height:1; cursor:pointer; }
+    .iab-nav:disabled { opacity:.3; cursor:default; }
+    .iab-casa { display:flex; align-items:center; justify-content:center; flex:none; width:40px; height:40px;
+                border:1px solid rgba(255,255,255,.35); border-radius:8px; color:#fff; }
+    .iab-casa svg { width:20px; height:20px; }
+
+    /* Cajón deslizable */
+    .iab-menu { position:absolute; top:var(--barra); left:0; bottom:0; z-index:3; width:88%; max-width:360px; flex:none;
+                border-right:1px solid var(--borde); box-shadow:6px 0 22px rgba(0,0,0,.18);
+                transform:translateX(-105%); visibility:hidden; transition:transform .25s ease, visibility .25s; }
+    .iab.abierto .iab-menu { transform:none; visibility:visible; }
+    .iab-menu h2 { display:none; }
+    .iab-buscar { position:sticky; top:-14px; z-index:1; }
+    .iab-menu li a { padding:12px 10px; font-size:14px; }
+
+    .iab-velo { display:block; position:absolute; top:var(--barra); left:0; right:0; bottom:0; z-index:2;
+                background:rgba(10,20,40,.45); opacity:0; pointer-events:none; transition:opacity .25s; }
+    .iab.abierto .iab-velo { opacity:1; pointer-events:auto; }
+
+    .iab-visor { flex:none; height:78vh; height:calc(100svh - 130px); min-height:420px; }
+  }
+  @media (prefers-reduced-motion:reduce) { .iab * { transition:none !important; } }
+</style>
+
+<div class="iab" id="iab">
+  <div class="iab-barra">
+    <button type="button" class="iab-hamb" id="iab-hamb" aria-controls="iab-menu" aria-expanded="false" aria-label="Abrir lista de noticias">
+      <i class="iab-ico" aria-hidden="true"></i>
+      <span class="iab-actual"><small id="iab-fecha">Noticias de IA</small><b id="iab-titulo">Ver noticias</b></span>
+    </button>
+    <button type="button" class="iab-nav" id="iab-prev" aria-label="Noticia anterior (más reciente)">&#8249;</button>
+    <button type="button" class="iab-nav" id="iab-next" aria-label="Noticia siguiente (más antigua)">&#8250;</button>
+    <a class="iab-casa" href="https://iaexpo.ai" target="_top" aria-label="Regresar a iaExpo.ai" title="Regresar a iaExpo.ai">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>
+    </a>
+  </div>
+
+  <nav class="iab-menu" id="iab-menu" aria-label="Noticias por fecha">
+    <a class="iab-inicio" href="https://iaexpo.ai" target="_top">&#8592; Regresar a iaExpo.ai</a>
+    <h2>NOTICIAS DE IA</h2>
+    <input type="search" class="iab-buscar" id="iab-buscar" placeholder="Buscar noticia…" aria-label="Buscar noticia" autocomplete="off">
+    <p class="iab-vacio" id="iab-vacio">Sin resultados.</p>
+  </nav>
+  <div class="iab-velo" id="iab-velo"></div>
+
+  <main class="iab-visor">
+    <iframe id="iab-frame" title="Noticia" loading="lazy"></iframe>
+  </main>
+</div>
+
+<script>
+(function () {
+  /* 1) TUS NOTICIAS  (fecha AAAA-MM-DD, título del submenú, URL del HTML) */
+  var NOTICIAS = [
+    { fecha:"2026-12-07", titulo:"Ciberataque detiene plantas de baterías LG", url:"https://iaexpo.github.io/www/news/2026.12.07%20Xataka%20LG%20Ciberataque.html" },
+    { fecha:"2026-12-07", titulo:"AI Journal analiza planes de productos IA", url:"https://iaexpo.github.io/www/news/2026.12.07%20AI%20Journal%20Rutas%20Mejora.html" },
+    { fecha:"2026-12-07", titulo:"Google Fotos presenta Recap 2026", url:"https://iaexpo.github.io/www/news/2026.12.07%20Google%20Fotos%20Recap%202026.html" },
+    { fecha:"2026-12-07", titulo:"ElevenLabs añade ambientes a voces", url:"https://iaexpo.github.io/www/news/2026.12.07%20ElevenLabs%20Audio%20Effects.html" },
+    { fecha:"2026-12-07", titulo:"Cohere mejora transcripción en 14 idiomas", url:"https://iaexpo.github.io/www/news/2026.12.07%20Cohere%20Transcribe%202.html" },
+    { fecha:"2026-12-07", titulo:"Meta Muse llega a la Unión Europea", url:"https://iaexpo.github.io/www/news/2026.12.07%20Meta%20Muse%20Europa.html" },
+    { fecha:"2026-12-07", titulo:"MiniMax limita capacidades de M4", url:"https://iaexpo.github.io/www/news/2026.12.07%20MiniMax%20M4%20Seguridad.html" },
+    { fecha:"2026-12-07", titulo:"OpenAI plantea límites coordinados para IA", url:"https://iaexpo.github.io/www/news/2026.12.07%20MIT%20Pachocki%20Limites%20IA.html" },
+    { fecha:"2026-12-07", titulo:"CoreWeave anuncia financiamiento de USD $3,000 millones", url:"https://iaexpo.github.io/www/news/2026.12.07%20CoreWeave%20Jane%20Street.html" },
+    { fecha:"2026-12-07", titulo:"AMD compra simulador de robótica", url:"https://iaexpo.github.io/www/news/2026.12.07%20AMD%20Robotec.html" },
+    { fecha:"2026-12-07", titulo:"California propone auditores para IA avanzada", url:"https://iaexpo.github.io/www/news/2026.12.07%20California%20ASSURE%20Act.html" },
+    { fecha:"2026-12-07", titulo:"Bloomsbury recibe primer pago de Anthropic", url:"https://iaexpo.github.io/www/news/2026.12.07%20Bloomsbury%20Anthropic%20Acuerdo.html" },
+    { fecha:"2026-12-06", titulo:"Anything cerrará su creador de apps", url:"https://iaexpo.github.io/www/news/2026.12.06%20Anything%20Cierre.html" },
+    { fecha:"2026-12-06", titulo:"FBI alerta sobre ataques automatizados con IA", url:"https://iaexpo.github.io/www/news/2026.12.06%20FBI%20Ataques%20IA.html" },
+    { fecha:"2026-12-06", titulo:"Moore Threads entrega 20,000 GPU", url:"https://iaexpo.github.io/www/news/2026.12.06%20Bloomberg%20Moore%20Threads.html" },
+    { fecha:"2026-12-06", titulo:"Meta retira 1.5 millones de cuentas de menores", url:"https://iaexpo.github.io/www/news/2026.12.06%20Guardian%20Meta%20Australia.html" },
+    { fecha:"2026-12-06", titulo:"Chips Nvidia llegan a Rusia pese a sanciones", url:"https://iaexpo.github.io/www/news/2026.12.06%20Tom%20Hardware%20Chips%20Rusia.html" },
+    { fecha:"2026-12-06", titulo:"CBS reporta investigación sobre Alice Huang", url:"https://iaexpo.github.io/www/news/2026.12.06%20CBS%20Alice%20Huang%20Investigacion.html" },
+    { fecha:"2026-12-04", titulo:"Chronos-3 incorpora contexto en pronósticos", url:"https://iaexpo.github.io/www/news/2026.12.04%20Amazon%20Chronos%203.html" },
+    { fecha:"2026-12-04", titulo:"Tesla amplía zona de Robotaxi en Austin", url:"https://iaexpo.github.io/www/news/2026.12.04%20Teslarati%20Robotaxi%20Austin.html" },
+    { fecha:"2026-12-02", titulo:"Grok Bot conecta GHL y negocios pequeños", url:"https://iaexpo.github.io/www/news/2026.12.02%20Grok%20Bot%20Conectores.html" },
+    { fecha:"2026-11-17", titulo:"XTB analiza restricciones de chips de IA", url:"https://iaexpo.github.io/www/news/2026.11.17%20XTB%20Restricciones%20Chips.html" },
+    { fecha:"2026-12-06", titulo:"Qué se sabe del cifrado y qué sigue siendo hipótesis", url:"https://iaexpo.github.io/www/news/2026.12.06%20Gizmodo%20Cifrado%20Hipotesis.html" },
+    { fecha:"2026-12-05", titulo:"Ratcliffe comenta riesgos ligados a chips Nvidia", url:"https://iaexpo.github.io/www/news/2026.12.05%20NYT%20CIA%20Ratcliffe.html" },
+    { fecha:"2026-12-05", titulo:"OpenAI y Anthropic revelan fallas criptográficas", url:"https://iaexpo.github.io/www/news/2026.12.05%20OpenAI%20Anthropic%20Criptografia.html" },
+    { fecha:"2026-12-05", titulo:"MI6 pide coordinación global sobre IA", url:"https://iaexpo.github.io/www/news/2026.12.05%20MI6%20IA%20Doha.html" },
+    { fecha:"2026-12-04", titulo:"Copilot Code crea herramientas en Windows", url:"https://iaexpo.github.io/www/news/2026.12.04%20Microsoft%20Copilot%20Code.html" },
+    { fecha:"2026-12-04", titulo:"YouTube protege voces ante música con IA", url:"https://iaexpo.github.io/www/news/2026.12.04%20YouTube%20Musica%20IA.html" },
+    { fecha:"2026-12-04", titulo:"California abre ChatGPT Enterprise a agencias", url:"https://iaexpo.github.io/www/news/2026.12.04%20OpenAI%20California%20Gobierno.html" },
+    { fecha:"2026-12-04", titulo:"Codex sugiere el siguiente mensaje", url:"https://iaexpo.github.io/www/news/2026.12.04%20OpenAI%20Predicciones%20Codex.html" },
+    { fecha:"2026-12-04", titulo:"Docentes buscan reglas para la IA", url:"https://iaexpo.github.io/www/news/2026.12.04%20Para%20Todos%20IA%20Docentes%20Encuesta.html" },
+    { fecha:"2026-12-04", titulo:"Andrew Ng enseña a construir agentes", url:"https://iaexpo.github.io/www/news/2026.12.04%20The%20Batch%20Andrew%20Harness.html" },
+    { fecha:"2026-12-04", titulo:"The Batch revisa GPT-6.2 Astra", url:"https://iaexpo.github.io/www/news/2026.12.04%20The%20Batch%20Astra%20Seguridad.html" },
+    { fecha:"2026-12-04", titulo:"Riemann: prueba y comprensión", url:"https://iaexpo.github.io/www/news/2026.12.04%20The%20Batch%20Riemann%20Verificacion.html" },
+    { fecha:"2026-12-04", titulo:"Java4Shell: Codex y una falla corregida", url:"https://iaexpo.github.io/www/news/2026.12.04%20The%20Batch%20Java4Shell.html" },
+    { fecha:"2026-12-04", titulo:"VeriPhy detecta fallas físicas en videos", url:"https://iaexpo.github.io/www/news/2026.12.04%20The%20Batch%20VeriPhy.html" },
+    { fecha:"2026-12-04", titulo:"Qwen4-35B-A3B abre sus pesos", url:"https://iaexpo.github.io/www/news/2026.12.04%20Qwen%20Modelo%20Abierto.html" },
+    { fecha:"2026-12-04", titulo:"MiniMax M4 crea software y escenas", url:"https://iaexpo.github.io/www/news/2026.12.04%20MiniMax%20M4.html" },
+    { fecha:"2026-12-04", titulo:"OpenAI plantea refutar una conjetura matemática", url:"https://iaexpo.github.io/www/news/2026.12.04%20OpenAI%20Poincare.html" },
+    { fecha:"2026-12-04", titulo:"Nvidia retrasa un informe ante la SEC", url:"https://iaexpo.github.io/www/news/2026.12.04%20Nvidia%20Informe%20SEC.html" },
+    { fecha:"2026-12-04", titulo:"Claude y el umbral de cómputo", url:"https://iaexpo.github.io/www/news/2026.12.04%20Business%20Insider%20Claude%20Computo.html" },
+    { fecha:"2026-12-04", titulo:"La UE estudia investigar agentes de IA", url:"https://iaexpo.github.io/www/news/2026.12.04%20Bloomberg%20UE%20Agentes.html" },
+    { fecha:"2026-12-04", titulo:"OpenAI queda debajo de su meta de ingresos", url:"https://iaexpo.github.io/www/news/2026.12.04%20WSJ%20Ingresos%20OpenAI.html" },
+    { fecha:"2026-12-03", titulo:"Grok Bot mejora la gestión de rutinas", url:"https://iaexpo.github.io/www/news/2026.12.03%20Grok%20Bot%201.7.0.html" },
+    { fecha:"2026-12-03", titulo:"Pillowfort: crea juegos con IA", url:"https://iaexpo.github.io/www/news/2026.12.03%20Google%20Pillowfort.html" },
+    { fecha:"2026-12-03", titulo:"Crashtral predice choques en segundos", url:"https://iaexpo.github.io/www/news/2026.12.03%20Mistral%20Crashtral.html" },
+    { fecha:"2026-12-03", titulo:"Huang responde ante el Senado", url:"https://iaexpo.github.io/www/news/2026.12.03%20AP%20Huang%20Senado.html" },
+    { fecha:"2026-12-03", titulo:"ReLeak expone riesgos en Copilot", url:"https://iaexpo.github.io/www/news/2026.12.03%20Cato%20ReLeak%20Copilot.html" },
+    { fecha:"2026-12-03", titulo:"ChatGPT estrena editor de plugins", url:"https://iaexpo.github.io/www/news/2026.12.03%20OpenAI%20Editor%20Plugins.html" },
+    { fecha:"2026-12-03", titulo:"Molmo 3 comprende escenas en 3D", url:"https://iaexpo.github.io/www/news/2026.12.03%20Ai2%20Molmo%203.html" },
+    { fecha:"2026-12-03", titulo:"Anthropic eleva retenciones en California", url:"https://iaexpo.github.io/www/news/2026.12.03%20LAO%20Anthropic%20Impuestos.html" },
+    { fecha:"2026-12-03", titulo:"ChatGPT ofrece revisión fiscal en EE. UU.", url:"https://iaexpo.github.io/www/news/2026.12.03%20OpenAI%20Tax%20Checkup.html" },
+    { fecha:"2026-12-03", titulo:"Microsoft mejora transcripciones multilingües", url:"https://iaexpo.github.io/www/news/2026.12.03%20Microsoft%20MAI%20Transcribe%202.5.html" },
+    { fecha:"2026-12-03", titulo:"Google libera MedGemma 2 para salud", url:"https://iaexpo.github.io/www/news/2026.12.03%20Google%20MedGemma%202.html" },
+    { fecha:"2026-12-03", titulo:"California abre la puerta a robotaxis en aeropuertos", url:"https://iaexpo.github.io/www/news/2026.12.03%20CPUC%20Robotaxis%20Aeropuertos.html" },
+    { fecha:"2026-12-03", titulo:"XPeng anticipa precio de Iron", url:"https://iaexpo.github.io/www/news/2026.12.03%20XPeng%20Iron%20Robot.html" },
+    { fecha:"2026-12-03", titulo:"Bloomberg reporta un abuso de Claude Code", url:"https://iaexpo.github.io/www/news/2026.12.03%20Bloomberg%20Claude%20Float.html" },
+    { fecha:"2026-12-02", titulo:"Motional ofrece robotaxis en Uber", url:"https://iaexpo.github.io/www/news/2026.12.02%20Motional%20Uber%20Robotaxis.html" },
+    { fecha:"2026-12-02", titulo:"Agencias piden reforzar el cifrado", url:"https://iaexpo.github.io/www/news/2026.12.02%20NSA%20Criptografia%20IA.html" },
+    { fecha:"2026-12-02", titulo:"Sanders propone pausa para IA avanzada", url:"https://iaexpo.github.io/www/news/2026.12.02%20Sanders%20Pausa%20IA.html" },
+    { fecha:"2026-12-02", titulo:"El premio Riemann ante la IA", url:"https://iaexpo.github.io/www/news/2026.12.02%20BBC%20Premio%20Riemann%20IA.html" },
+    { fecha:"2026-12-02", titulo:"Discovery Loop impulsa investigación con IA", url:"https://iaexpo.github.io/www/news/2026.12.02%20Discovery%20Loop%20Ronda.html" },
+    { fecha:"2026-12-02", titulo:"Claude y bienestar: estudio de Anthropic", url:"https://iaexpo.github.io/www/news/2026.12.02%20Anthropic%20Bienestar%20Uso%20IA.html" },
+    { fecha:"2026-12-02", titulo:"Dots llega a ChatGPT Plus", url:"https://iaexpo.github.io/www/news/2026.12.02%20OpenAI%20Dots%20Plus.html" },
+    { fecha:"2026-12-02", titulo:"Gemini acelera voz y traducción", url:"https://iaexpo.github.io/www/news/2026.12.02%20Google%20Gemini%20Live.html" },
+    { fecha:"2026-12-02", titulo:"Mistral marca contenido generado", url:"https://iaexpo.github.io/www/news/2026.12.02%20Mistral%20Marcas%20Agua.html" },
+    { fecha:"2026-12-02", titulo:"Salesforce amplía su plugin en ChatGPT", url:"https://iaexpo.github.io/www/news/2026.12.02%20OpenAI%20Salesforce%20Plugin.html" },
+    { fecha:"2026-12-02", titulo:"Audita lo que tu IA sabe de ti", url:"https://iaexpo.github.io/www/news/2026.12.02%20IA%20Para%20Todos%20Memoria%20IA.html" },
+    { fecha:"2026-12-02", titulo:"Familias demandan por Gemini en escuelas", url:"https://iaexpo.github.io/www/news/2026.12.02%20AP%20Demanda%20Gemini%20Escuelas.html" },
+    { fecha:"2026-12-02", titulo:"Muse Charm llega a tiendas", url:"https://iaexpo.github.io/www/news/2026.12.02%20Meta%20Muse%20Charm%20Tiendas.html" },
+    { fecha:"2026-12-02", titulo:"Congresistas cuestionan a Huang", url:"https://iaexpo.github.io/www/news/2026.12.02%20BBC%20Huang%20Reacciones.html" },
+    { fecha:"2026-12-02", titulo:"Pequeños avances en la carrera profesional", url:"https://iaexpo.github.io/www/news/2026.12.02%20AI%20Journal%20Mejoras%20Profesionales.html" },
+    { fecha:"2026-12-02", titulo:"Microsoft explica la IA escolar", url:"https://iaexpo.github.io/www/news/2026.12.02%20Microsoft%20Guia%20IA%20Escuelas.html" },
+    { fecha:"2026-12-02", titulo:"China consulta reglas para humanoides", url:"https://iaexpo.github.io/www/news/2026.12.02%20MIIT%20Robots%20Humanoides.html" },
+    { fecha:"2026-12-02", titulo:"Business Insider recorta personal", url:"https://iaexpo.github.io/www/news/2026.12.02%20Reuters%20Business%20Insider.html" },
+    { fecha:"2026-12-02", titulo:"Nvidia revisa envíos de servidores", url:"https://iaexpo.github.io/www/news/2026.12.02%20Nikkei%20Nvidia%20Envios.html" },
+    { fecha:"2026-12-01", titulo:"Microsoft analiza ataques con IA a Linux", url:"https://iaexpo.github.io/www/news/2026.12.01%20Microsoft%20Ataques%20Linux%20IA.html" },
+    { fecha:"2026-12-01", titulo:"Amazon acelera Ergo con Trainium3SR", url:"https://iaexpo.github.io/www/news/2026.12.01%20Amazon%20Trainium3SR.html" },
+    { fecha:"2026-12-01", titulo:"Notion convierte reuniones en tareas", url:"https://iaexpo.github.io/www/news/2026.12.01%20Notion%20Notetaker.html" },
+    { fecha:"2026-12-01", titulo:"The Mall Group consulta políticas con IA", url:"https://iaexpo.github.io/www/news/2026.12.01%20AWS%20The%20Mall%20Group%20Agente%20Politicas.html" },
+    { fecha:"2026-12-01", titulo:"Stary crea microdramas con Gencomic", url:"https://iaexpo.github.io/www/news/2026.12.01%20AWS%20Stary%20Gencomic.html" },
+    { fecha:"2026-12-01", titulo:"AWS Greenlight limita acciones de agentes", url:"https://iaexpo.github.io/www/news/2026.12.01%20AWS%20Greenlight.html" },
+    { fecha:"2026-12-01", titulo:"OpenAI amplía acceso desde AWS", url:"https://iaexpo.github.io/www/news/2026.12.01%20OpenAI%20AWS%20Daybreak.html" },
+    { fecha:"2026-12-01", titulo:"Discovery Labs busca nuevos materiales", url:"https://iaexpo.github.io/www/news/2026.12.01%20Amazon%20Discovery%20Labs.html" },
+    { fecha:"2026-12-01", titulo:"NVIDIA presenta cómputo orbital", url:"https://iaexpo.github.io/www/news/2026.12.01%20Nvidia%20Computo%20Espacial.html" },
+    { fecha:"2026-12-01", titulo:"Waymo elige chips de AMD", url:"https://iaexpo.github.io/www/news/2026.12.01%20Waymo%20AMD.html" },
+    { fecha:"2026-12-01", titulo:"Amazon publica Ergo", url:"https://iaexpo.github.io/www/news/2026.12.01%20Amazon%20Ergo.html" },
+    { fecha:"2026-12-01", titulo:"Artista licencia su voz a la IA", url:"https://iaexpo.github.io/www/news/2026.12.01%20Fortune%20Licencia%20Voz%20IA.html" },
+    { fecha:"2026-12-01", titulo:"OpenAI supera prueba cibernética británica", url:"https://iaexpo.github.io/www/news/2026.12.01%20AISI%20Prueba%20Ciberseguridad.html" },
+    { fecha:"2026-12-01", titulo:"Gray Swan mide riesgos de agentes", url:"https://iaexpo.github.io/www/news/2026.12.01%20Gray%20Swan%20Agentes%20Trampas.html" },
+    { fecha:"2026-12-01", titulo:"Huang responde ante el Congreso", url:"https://iaexpo.github.io/www/news/2026.12.01%20Yahoo%20NYT%20Huang%20Congreso.html" },
+    { fecha:"2026-12-01", titulo:"Amodei promueve prácticas responsables", url:"https://iaexpo.github.io/www/news/2026.12.01%20Business%20Insider%20Amodei%20Contrataciones.html" },
+    { fecha:"2026-12-01", titulo:"Miriam investiga su cáncer con agentes", url:"https://iaexpo.github.io/www/news/2026.12.01%20Para%20Todos%20IA%20Miriam%20Polaris.html" },
+    { fecha:"2026-12-01", titulo:"NVIDIA adelanta Nemotron 4", url:"https://iaexpo.github.io/www/news/2026.12.01%20Nvidia%20Nemotron%204%20Avance.html" },
+    { fecha:"2026-11-30", titulo:"OpenAI y Anthropic proponen límites", url:"https://iaexpo.github.io/www/news/2026.11.30%20OpenAI%20Anthropic%20Limites%20IA.html" },
+    { fecha:"2026-11-30", titulo:"Volpi explora la IA en su novela", url:"https://iaexpo.github.io/www/news/2026.11.30%20WIRED%20Jorge%20Volpi%20IA.html" },
+    { fecha:"2026-11-30", titulo:"Google separa historial y entrenamiento de IA", url:"https://iaexpo.github.io/www/news/2026.11.30%20Google%20Historial%20Busqueda%20IA.html" },
+    { fecha:"2026-11-30", titulo:"Claude coordina proyectos de equipos", url:"https://iaexpo.github.io/www/news/2026.11.30%20Anthropic%20Proyectos%20Team%20Enterprise.html" },
+    { fecha:"2026-11-30", titulo:"IA modifica costos del SaaS", url:"https://iaexpo.github.io/www/news/2026.11.30%20The%20AI%20Journal%20SaaS%20Autoservicio.html" },
+    { fecha:"2026-11-30", titulo:"Gemini ayuda a probar una reacción química", url:"https://iaexpo.github.io/www/news/2026.11.30%20Molecule%20One%20Quimica%20IA.html" },
+    { fecha:"2026-11-30", titulo:"NVIDIA proyecta centros de IA en Israel", url:"https://iaexpo.github.io/www/news/2026.11.30%20Nvidia%20Infraestructura%20Israel.html" },
+    { fecha:"2026-11-30", titulo:"Huang enfrenta preguntas del Congreso", url:"https://iaexpo.github.io/www/news/2026.11.30%20CNBC%20BBC%20Huang%20Congreso.html" },
+    { fecha:"2026-11-30", titulo:"ChatGPT busca eventos en vivo", url:"https://iaexpo.github.io/www/news/2026.11.30%20OpenAI%20Eventos%20en%20Vivo.html" },
+    { fecha:"2026-11-30", titulo:"NVIDIA refuerza controles de chips", url:"https://iaexpo.github.io/www/news/2026.11.30%20Nvidia%20Controles%20Exportacion.html" },
+    { fecha:"2026-11-30", titulo:"China controla exportaciones de robots", url:"https://iaexpo.github.io/www/news/2026.11.30%20China%20Controles%20Robots.html" },
+    { fecha:"2026-11-30", titulo:"Amodei aplaza entrenamiento de modelo", url:"https://iaexpo.github.io/www/news/2026.11.30%20Dario%20Amodei%20Ritmo%20IA.html" },
+    { fecha:"2026-11-29", titulo:"UBTECH presenta Walker S3", url:"https://iaexpo.github.io/www/news/2026.11.29%20UBTECH%20Walker%20S3.html" },
+    { fecha:"2026-11-29", titulo:"McCaul cuestiona regreso de Huang", url:"https://iaexpo.github.io/www/news/2026.11.29%20Washington%20Post%20McCaul%20Nvidia.html" },
+    { fecha:"2026-11-29", titulo:"Stripe observa más compras con agentes", url:"https://iaexpo.github.io/www/news/2026.11.29%20Stripe%20Compras%20IA.html" },
+    { fecha:"2026-11-29", titulo:"Agentic PM conecta agentes de Claude y Codex", url:"https://iaexpo.github.io/www/news/2026.11.29%20Agentic%20PM.html" },
+    { fecha:"2026-11-29", titulo:"The Guardian examina intereses de Trump en Nvidia", url:"https://iaexpo.github.io/www/news/2026.11.29%20The%20Guardian%20Nvidia%20Etica.html" },
+    { fecha:"2026-11-29", titulo:"Samsung prepara un humanoide para CES", url:"https://iaexpo.github.io/www/news/2026.11.29%20Yonhap%20Samsung%20Humanoide.html" },
+    { fecha:"2026-11-29", titulo:"FuturIA lleva talleres a Guatemala", url:"https://iaexpo.github.io/www/news/2026.11.29%20FuturIA%20Guatemala.html" },
+    { fecha:"2026-11-28", titulo:"Rumores sobre IA y cifrado: qué se sabe", url:"https://iaexpo.github.io/www/news/2026.11.28%20Ynet%20Cifrado%20IA.html" },
+    { fecha:"2026-11-28", titulo:"Anthropic responde a acusaciones sobre Claude", url:"https://iaexpo.github.io/www/news/2026.11.28%20TechCrunch%20Claude%20Sabotaje.html" },
+    { fecha:"2026-11-27", titulo:"Google pausa obra de centro de datos belga", url:"https://iaexpo.github.io/www/news/2026.11.27%20Greenpeace%20Google%20Farciennes.html" },
+    { fecha:"2026-11-27", titulo:"OpenAI contrademanda a Apple", url:"https://iaexpo.github.io/www/news/2026.11.27%20The%20Next%20Web%20OpenAI%20Apple.html" },
+    { fecha:"2026-11-27", titulo:"LLM.OS ejecuta Qwen en el navegador", url:"https://iaexpo.github.io/www/news/2026.11.27%20Tesseracted%20LLM%20OS.html" },
+    { fecha:"2026-11-27", titulo:"Docentes debaten cómo enseñar con IA", url:"https://iaexpo.github.io/www/news/2026.11.27%20Para%20Todos%20IA%20Libro%20Cronica.html" },
+    { fecha:"2026-11-27", titulo:"IA cambia la investigación de capital riesgo", url:"https://iaexpo.github.io/www/news/2026.11.27%20The%20AI%20Journal%20Capital%20Riesgo.html" },
+    { fecha:"2026-11-27", titulo:"Andrew Ng pide aprender y fortalecer la comunidad", url:"https://iaexpo.github.io/www/news/2026.11.27%20The%20Batch%20Andrew%20Ng%20Gratitud.html" },
+    { fecha:"2026-11-27", titulo:"Antigravity combina modelos con Orchestrator", url:"https://iaexpo.github.io/www/news/2026.11.27%20The%20Batch%20Google%20Orchestrator.html" },
+    { fecha:"2026-11-27", titulo:"llama.cpp llega a la versión 1.0", url:"https://iaexpo.github.io/www/news/2026.11.27%20The%20Batch%20llama.cpp%201.0.html" },
+    { fecha:"2026-11-27", titulo:"CLEAR mide el costo desigual de usar IA por idioma", url:"https://iaexpo.github.io/www/news/2026.11.27%20The%20Batch%20CLEAR%20Token%20Tax.html" },
+    { fecha:"2026-11-27", titulo:"StateBridge prueba mensajes internos entre agentes", url:"https://iaexpo.github.io/www/news/2026.11.27%20The%20Batch%20StateBridge.html" },
+    { fecha:"2026-11-27", titulo:"Kimi ofrece créditos para investigación", url:"https://iaexpo.github.io/www/news/2026.11.27%20Moonshot%20Kimi%20for%20Science.html" },
+    { fecha:"2026-11-27", titulo:"Bloomberg rastrea chips Nvidia en Shanghái", url:"https://iaexpo.github.io/www/news/2026.11.27%20Bloomberg%20Nvidia%20Shanghai.html" },
+    { fecha:"2026-11-27", titulo:"Un agente paga pizzas por banco en Reino Unido", url:"https://iaexpo.github.io/www/news/2026.11.27%20TrueLayer%20Pago%20Agente.html" },
+    { fecha:"2026-11-27", titulo:"SAP investiga acceso sospechoso a GitHub", url:"https://iaexpo.github.io/www/news/2026.11.27%20SecurityWeek%20SAP%20GitHub.html" },
+    { fecha:"2026-11-26", titulo:"Canciones con IA entran a campañas", url:"https://iaexpo.github.io/www/news/2026.11.26%20IA%20Para%20Todos%20Canciones.html" },
+    { fecha:"2026-11-26", titulo:"Volvo entrena humanoides en fábrica", url:"https://iaexpo.github.io/www/news/2026.11.26%20Volvo%20Robots%20AEON.html" },
+    { fecha:"2026-11-26", titulo:"Reportan pausa de envíos de Nvidia", url:"https://iaexpo.github.io/www/news/2026.11.26%20Reuters%20Nvidia%20Envios.html" },
+    { fecha:"2026-11-26", titulo:"Docentes australianos aprenden IA con Gemini", url:"https://iaexpo.github.io/www/news/2026.11.26%20Google%20Educadores%20Australia.html" },
+    { fecha:"2026-11-26", titulo:"Sber libera pesos de GigaChat 4", url:"https://iaexpo.github.io/www/news/2026.11.26%20Sber%20GigaChat%204.html" },
+    { fecha:"2026-11-26", titulo:"Reuters examina presión sobre modelos chinos", url:"https://iaexpo.github.io/www/news/2026.11.26%20Reuters%20Modelos%20China.html" },
+    { fecha:"2026-11-26", titulo:"DeepL agiliza traducción de voz", url:"https://iaexpo.github.io/www/news/2026.11.26%20DeepL%20Aure%20v2.html" },
+    { fecha:"2026-11-26", titulo:"Nvidia: dudas sobre el alcance de la revisión federal", url:"https://iaexpo.github.io/www/news/2026.11.26%20Daily%20Mail%20Nvidia%20DOJ.html" },
+    { fecha:"2026-11-26", titulo:"Canadá amplía apoyo al cómputo de IA", url:"https://iaexpo.github.io/www/news/2026.11.26%20Canada%20AI%20Compute%20Access%20Fund.html" },
+    { fecha:"2026-11-25", titulo:"TSMC prepara nueva obra de chips en Arizona", url:"https://iaexpo.github.io/www/news/2026.11.25%20AP%20TSMC%20Arizona.html" },
+    { fecha:"2026-11-25", titulo:"Aprender de un chat para mejorar prompts", url:"https://iaexpo.github.io/www/news/2026.11.25%20IA%20Para%20Todos%20Prompts.html" },
+    { fecha:"2026-11-25", titulo:"Neon acelera su uso en Google y Perplexity", url:"https://iaexpo.github.io/www/news/2026.11.25%20Dealroom%20Gemini%20Neon%20Uso.html" },
+    { fecha:"2026-11-25", titulo:"Computer llega a Perplexity Pro", url:"https://iaexpo.github.io/www/news/2026.11.25%20Perplexity%20Computer%20Pro.html" },
+    { fecha:"2026-11-25", titulo:"Perplexity consulta la web del pasado", url:"https://iaexpo.github.io/www/news/2026.11.25%20Perplexity%20Time%20Machine.html" },
+    { fecha:"2026-11-25", titulo:"Amodei aclara el control humano", url:"https://iaexpo.github.io/www/news/2026.11.25%20Axios%20Amodei%20Gobernanza.html" },
+    { fecha:"2026-11-25", titulo:"CBS repasa pesquisas sobre Nvidia", url:"https://iaexpo.github.io/www/news/2026.11.25%20CBS%20Nvidia%20Investigaciones.html" },
+    { fecha:"2026-11-25", titulo:"Cloudflare abre búsqueda para agentes", url:"https://iaexpo.github.io/www/news/2026.11.25%20Cloudflare%20Search%20for%20Agents.html" },
+    { fecha:"2026-11-25", titulo:"Santa conversa con Gemini en Australia", url:"https://iaexpo.github.io/www/news/2026.11.25%20Google%20Telstra%20Santa.html" },
+    { fecha:"2026-11-25", titulo:"FCC autoriza satélites de cómputo de SpaceX", url:"https://iaexpo.github.io/www/news/2026.11.25%20FCC%20Starmind.html" },
+    { fecha:"2026-11-25", titulo:"Microsoft documenta ataques con ARTEX", url:"https://iaexpo.github.io/www/news/2026.11.25%20Microsoft%20ARTEX.html" },
+    { fecha:"2026-11-25", titulo:"XPeng muestra nuevo robot IRON", url:"https://iaexpo.github.io/www/news/2026.11.25%20XPENG%20IRON%20AI%20Day.html" },
+    { fecha:"2026-11-25", titulo:"Preprint de gravedad acredita apoyo de GPT-6", url:"https://iaexpo.github.io/www/news/2026.11.25%20arXiv%20Gravedad%20GPT.html" },
+    { fecha:"2026-11-25", titulo:"UE propone fondo tecnológico estratégico", url:"https://iaexpo.github.io/www/news/2026.11.25%20UE%20Fondo%20Tecnologico.html" },
+    { fecha:"2026-11-25", titulo:"Claude ayuda a migrar la API de Anthropic", url:"https://iaexpo.github.io/www/news/2026.11.25%20Anthropic%20API%20Rust.html" },
+    { fecha:"2026-11-25", titulo:"Terence Tao propone una matemática 2.0", url:"https://iaexpo.github.io/www/news/2026.11.25%20Business%20Insider%20Math%202.0.html" },
+    { fecha:"2026-11-25", titulo:"NIO presenta WorldModel 3.0", url:"https://iaexpo.github.io/www/news/2026.11.25%20NIO%20WorldModel%203.html" },
+    { fecha:"2026-11-24", titulo:"Claude recibe habilidades de servidores MCP", url:"https://iaexpo.github.io/www/news/2026.11.24%20Anthropic%20Skills%20MCP.html" },
+    { fecha:"2026-11-24", titulo:"Anthropic mide límites de seguridad de agentes", url:"https://iaexpo.github.io/www/news/2026.11.24%20Anthropic%20Siren.html" },
+    { fecha:"2026-11-24", titulo:"BBC examina influencia en Nvidia", url:"https://iaexpo.github.io/www/news/2026.11.24%20BBC%20Huang%20Trump.html" },
+    { fecha:"2026-11-24", titulo:"Cuestionan independencia del consejo de Nvidia", url:"https://iaexpo.github.io/www/news/2026.11.24%20Reuters%20RTE%20Consejo%20Nvidia.html" },
+    { fecha:"2026-11-24", titulo:"Aficionados buscan exoplanetas con IA", url:"https://iaexpo.github.io/www/news/2026.11.24%20OpenAI%20Exoplanetas%20Astra.html" },
+    { fecha:"2026-11-24", titulo:"Cinco cortos hechos con Google Flow", url:"https://iaexpo.github.io/www/news/2026.11.24%20Google%20Flow%20Filmathon%20India.html" },
+    { fecha:"2026-11-24", titulo:"GPT-6 diseña proteínas bajo prueba", url:"https://iaexpo.github.io/www/news/2026.11.24%20OpenAI%20Proteinas%20GPT%206.html" },
+    { fecha:"2026-11-24", titulo:"Google prueba errores cotidianos de IA", url:"https://iaexpo.github.io/www/news/2026.11.24%20Google%20Humanity%20First%20Exam.html" },
+    { fecha:"2026-11-24", titulo:"Axios informa dudas sobre modelos futuros", url:"https://iaexpo.github.io/www/news/2026.11.24%20Axios%20Seguridad%20Modelos.html" },
+    { fecha:"2026-11-24", titulo:"Anthropic cae bajo su precio de OPV", url:"https://iaexpo.github.io/www/news/2026.11.24%20Finect%20Anthropic%20Bolsa.html" },
+    { fecha:"2026-11-24", titulo:"XPENG une coches robots y drones", url:"https://iaexpo.github.io/www/news/2026.11.24%20XPENG%20WorldGPT.html" },
+    { fecha:"2026-11-24", titulo:"Claude instala artefactos como apps", url:"https://iaexpo.github.io/www/news/2026.11.24%20Anthropic%20Claude%20Apps.html" },
+    { fecha:"2026-11-24", titulo:"Workspace abre conexiones para agentes", url:"https://iaexpo.github.io/www/news/2026.11.24%20Google%20Workspace%20MCP.html" },
+    { fecha:"2026-11-24", titulo:"Gemini Notebook mejora tarjetas de estudio", url:"https://iaexpo.github.io/www/news/2026.11.24%20Google%20Gemini%20Notebook%20Flashcards.html" },
+    { fecha:"2026-11-23", titulo:"Anthropic examina límites del desaprendizaje", url:"https://iaexpo.github.io/www/news/2026.11.23%20Anthropic%20Desaprendizaje.html" },
+    { fecha:"2026-11-23", titulo:"GPT-6.2 llega al chat", url:"https://iaexpo.github.io/www/news/2026.11.23%20OpenAI%20GPT%206.2%20Chat.html" },
+    { fecha:"2026-11-23", titulo:"Google Fotos amplía Remix", url:"https://iaexpo.github.io/www/news/2026.11.23%20Google%20Fotos%20Remix.html" },
+    { fecha:"2026-11-23", titulo:"Search conecta Google Wallet", url:"https://iaexpo.github.io/www/news/2026.11.23%20Google%20Wallet%20Search.html" },
+    { fecha:"2026-11-23", titulo:"Meta muestra IA médica experimental", url:"https://iaexpo.github.io/www/news/2026.11.23%20Meta%20Investigacion%20Medica.html" },
+    { fecha:"2026-11-23", titulo:"Agentes mejoran algoritmos cuánticos", url:"https://iaexpo.github.io/www/news/2026.11.23%20Google%20DeepMind%20Algoritmos%20Cuanticos.html" },
+    { fecha:"2026-11-23", titulo:"Paradromics y Nvidia trabajan en voz", url:"https://iaexpo.github.io/www/news/2026.11.23%20Paradromics%20Nvidia%20Voz%20Cerebral.html" },
+    { fecha:"2026-11-23", titulo:"Jensen Huang regresa a Nvidia", url:"https://iaexpo.github.io/www/news/2026.11.23%20Nvidia%20Jensen%20Huang%20Regreso.html" },
+    { fecha:"2026-11-23", titulo:"Para Todos IA: Excel con IA", url:"https://iaexpo.github.io/www/news/2026.11.23%20IA%20Para%20Todos%20Excel.html" },
+    { fecha:"2026-11-23", titulo:"Comprar productos de IA con confianza", url:"https://iaexpo.github.io/www/news/2026.11.23%20The%20AI%20Journal%20Compra%20IA.html" },
+    { fecha:"2026-11-23", titulo:"Claude Ship revisa y corrige PR", url:"https://iaexpo.github.io/www/news/2026.11.23%20Anthropic%20Claude%20Ship.html" },
+    { fecha:"2026-11-23", titulo:"EE. UU. restringe siete empresas de chips", url:"https://iaexpo.github.io/www/news/2026.11.23%20BIS%20Megaspeed.html" },
+    { fecha:"2026-11-23", titulo:"Matemáticas ante la IA", url:"https://iaexpo.github.io/www/news/2026.11.23%20The%20Conversation%20Matematicas.html" },
+    { fecha:"2026-11-23", titulo:"Amazon acuerda comprar tecnología de Decart", url:"https://iaexpo.github.io/www/news/2026.11.23%20Amazon%20Decart.html" },
+    { fecha:"2026-11-23", titulo:"GLM-5.4 amplía la creación con código", url:"https://iaexpo.github.io/www/news/2026.11.23%20Zai%20GLM%205.4.html" },
+    { fecha:"2026-11-23", titulo:"Ant abre modelos médicos LingSante", url:"https://iaexpo.github.io/www/news/2026.11.23%20Ant%20Group%20LingSante.html" },
+    { fecha:"2026-11-22", titulo:"Alexandr Wang pide control humano de la IA", url:"https://iaexpo.github.io/www/news/2026.11.22%20Al%20Jazeera%20Alexandr%20Wang.html" },
+    { fecha:"2026-11-21", titulo:"AWS Quick conecta anuncios de Meta", url:"https://iaexpo.github.io/www/news/2026.11.21%20AWS%20Meta%20Ads.html" },
+    { fecha:"2026-11-21", titulo:"WSJ investiga red de chips y Li Ming", url:"https://iaexpo.github.io/www/news/2026.11.21%20WSJ%20Li%20Ming%20Megaspeed.html" },
+    { fecha:"2026-11-21", titulo:"Musk advierte sobre costos de centros de datos", url:"https://iaexpo.github.io/www/news/2026.11.21%20Business%20Insider%20Musk%20Centros%20Datos.html" },
+    { fecha:"2026-11-20", titulo:"AWS Quick convierte tareas en flujos", url:"https://iaexpo.github.io/www/news/2026.11.20%20AWS%20Quick%20Flows.html" },
+    { fecha:"2026-11-20", titulo:"Claude usa aplicaciones en equipos", url:"https://iaexpo.github.io/www/news/2026.11.20%20Anthropic%20Claude%20Computer%20Use.html" },
+    { fecha:"2026-11-20", titulo:"Denuncias históricas sobre Huang", url:"https://iaexpo.github.io/www/news/2026.11.20%20Bloomberg%20Jensen%20Huang%20Trato%20Empleados.html" },
+    { fecha:"2026-11-20", titulo:"Alice Huang: negocios y sospechas", url:"https://iaexpo.github.io/www/news/2026.11.20%20Jamestown%20Alice%20Huang.html" },
+    { fecha:"2026-11-20", titulo:"ChatGPT Space llega a Plus", url:"https://iaexpo.github.io/www/news/2026.11.20%20OpenAI%20Space%20Plus.html" },
+    { fecha:"2026-11-20", titulo:"Gemini apoya alertas de incendios", url:"https://iaexpo.github.io/www/news/2026.11.20%20Google%20Watch%20Duty.html" },
+    { fecha:"2026-11-20", titulo:"Gemini conecta compras y servicios", url:"https://iaexpo.github.io/www/news/2026.11.20%20Google%20Connected%20Apps.html" },
+    { fecha:"2026-11-20", titulo:"IA y química medicinal bajo prueba", url:"https://iaexpo.github.io/www/news/2026.11.20%20OpenAI%20MedChemBench.html" },
+    { fecha:"2026-11-20", titulo:"Andrew Ng sobre el legado de Huang", url:"https://iaexpo.github.io/www/news/2026.11.20%20The%20Batch%20Andrew%20Ng.html" },
+    { fecha:"2026-11-20", titulo:"Atlas abre creación de mundos 3D", url:"https://iaexpo.github.io/www/news/2026.11.20%20The%20Batch%20Atlas.html" },
+    { fecha:"2026-11-20", titulo:"Agentes aprenden a gestionar memoria", url:"https://iaexpo.github.io/www/news/2026.11.20%20The%20Batch%20MEMCON.html" },
+    { fecha:"2026-11-20", titulo:"Claude y la hipótesis de Riemann", url:"https://iaexpo.github.io/www/news/2026.11.20%20Scientific%20American%20BBC%20Riemann.html" },
+    { fecha:"2026-11-20", titulo:"IA: una evaluación mide su impacto en investigación", url:"https://iaexpo.github.io/www/news/2026.11.20%20IA%20Para%20Todos%20Investigacion%20IA.html" },
+    { fecha:"2026-11-20", titulo:"Un radar para detectar oportunidades laborales en IA", url:"https://iaexpo.github.io/www/news/2026.11.20%20The%20AI%20Journal%20Opportunity%20Radar.html" },
+    { fecha:"2026-11-20", titulo:"Agentes hallan una falla de día cero", url:"https://iaexpo.github.io/www/news/2026.11.20%20AWS%20Cairn%20Ciberataque.html" },
+    { fecha:"2026-11-20", titulo:"Fiscalías objetan venta de chats de Character.AI", url:"https://iaexpo.github.io/www/news/2026.11.20%20Fiscalias%20Character%20AI.html" },
+    { fecha:"2026-11-19", titulo:"Canva permite controlar la IA generativa", url:"https://iaexpo.github.io/www/news/2026.11.19%20Canva%20AI%20Controls.html" },
+    { fecha:"2026-11-19", titulo:"Anthropic comienza a cotizar en Nasdaq", url:"https://iaexpo.github.io/www/news/2026.11.19%20Anthropic%20Bolsa.html" },
+    { fecha:"2026-11-19", titulo:"California cita a Nvidia por chips e información", url:"https://iaexpo.github.io/www/news/2026.11.19%20California%20Nvidia%20Citacion.html" },
+    { fecha:"2026-11-19", titulo:"Gemini realiza tareas en una Mac", url:"https://iaexpo.github.io/www/news/2026.11.19%20Google%20Gemini%20Mac.html" },
+    { fecha:"2026-11-19", titulo:"Genie 4 llega a la API", url:"https://iaexpo.github.io/www/news/2026.11.19%20Google%20Genie%204%20API.html" },
+    { fecha:"2026-11-19", titulo:"Gemini API carga herramientas bajo demanda", url:"https://iaexpo.github.io/www/news/2026.11.19%20Google%20Tool%20Retrieval.html" },
+    { fecha:"2026-11-19", titulo:"Amazon Polly clona voces con permiso", url:"https://iaexpo.github.io/www/news/2026.11.19%20AWS%20Polly%20Voz.html" },
+    { fecha:"2026-11-19", titulo:"Fallas tecnológicas: IA sin prueba causal", url:"https://iaexpo.github.io/www/news/2026.11.19%20AP%20PBS%20Fallas%20IA.html" },
+    { fecha:"2026-11-18", titulo:"Gemini llega a celulares Android Go", url:"https://iaexpo.github.io/www/news/2026.11.18%20Google%20Gemini%20Android%20Go.html" },
+    { fecha:"2026-11-18", titulo:"Project Genie abre mundos interactivos", url:"https://iaexpo.github.io/www/news/2026.11.18%20Google%20Project%20Genie%204.html" },
+    { fecha:"2026-11-18", titulo:"Gemini 4 Neon llega a planes Pro y Ultra", url:"https://iaexpo.github.io/www/news/2026.11.18%20Google%20Gemini%204%20Neon.html" },
+    { fecha:"2026-11-18", titulo:"ChatGPT transcribe mientras hablas", url:"https://iaexpo.github.io/www/news/2026.11.18%20OpenAI%20Live%20Dictation.html" },
+    { fecha:"2026-11-18", titulo:"ChatGPT incorpora tareas contables", url:"https://iaexpo.github.io/www/news/2026.11.18%20OpenAI%20Accounting.html" },
+    { fecha:"2026-11-17", titulo:"Nvidia reporta crecimiento en centros de datos", url:"https://iaexpo.github.io/www/news/2026.11.17%20Nvidia%20Resultados.html" },
+    { fecha:"2026-11-17", titulo:"Gemini ofrece tareas gratis en seis países", url:"https://iaexpo.github.io/www/news/2026.11.17%20Google%20Gemini%20Tasks.html" },
+    { fecha:"2026-11-17", titulo:"Suno convierte canciones en videos", url:"https://iaexpo.github.io/www/news/2026.11.17%20Suno%20Visuals.html" },
+    { fecha:"2026-11-17", titulo:"GPT-6.2 llega a ChatGPT Work y Codex", url:"https://iaexpo.github.io/www/news/2026.11.17%20OpenAI%20GPT%206.2.html" },
+    { fecha:"2026-11-17", titulo:"ChatGPT reúne herramientas para ventas", url:"https://iaexpo.github.io/www/news/2026.11.17%20OpenAI%20ChatGPT%20Sales.html" },
+    { fecha:"2026-11-17", titulo:"Copilot reúne chat y trabajo delegado", url:"https://iaexpo.github.io/www/news/2026.11.17%20Microsoft%20Copilot%20Ignite.html" },
+    { fecha:"2026-11-17", titulo:"Huang ofrece volver y comparecerá", url:"https://iaexpo.github.io/www/news/2026.11.17%20CNN%20Bloomberg%20Huang%20Regreso%20Congreso.html" },
+    { fecha:"2026-11-17", titulo:"Madison Huang y la transición de Nvidia", url:"https://iaexpo.github.io/www/news/2026.11.17%20Forbes%20Madison%20Huang.html" },
+    { fecha:"2026-11-17", titulo:"Nvidia crea comité de control de exportaciones", url:"https://iaexpo.github.io/www/news/2026.11.17%20Nvidia%20Comite%20Exportaciones.html" },
+    { fecha:"2026-11-16", titulo:"Guía para enseñar con IA y criterio", url:"https://iaexpo.github.io/www/news/2026.11.16%20Para%20Todos%20IA%20Libro%20Docentes.html" },
+    { fecha:"2026-11-16", titulo:"Qwen4-Max sale de la vista previa", url:"https://iaexpo.github.io/www/news/2026.11.16%20Alibaba%20Qwen4%20Max%20Final.html" },
+    { fecha:"2026-11-16", titulo:"Científicos describen cómo usan ChatGPT", url:"https://iaexpo.github.io/www/news/2026.11.16%20OpenAI%20Cientificos%20ChatGPT.html" },
+    { fecha:"2026-11-16", titulo:"Estiman emisiones de 403 centros de datos", url:"https://iaexpo.github.io/www/news/2026.11.16%20Nature%20Centros%20Datos%20Emisiones.html" },
+    { fecha:"2026-11-16", titulo:"Gemini Notebook crea sitios interactivos", url:"https://iaexpo.github.io/www/news/2026.11.16%20Google%20Gemini%20Notebook%20Sitios.html" },
+    { fecha:"2026-11-16", titulo:"Ask Maps organiza viajes y pendientes", url:"https://iaexpo.github.io/www/news/2026.11.16%20Google%20Ask%20Maps%20Viajes.html" },
+    { fecha:"2026-11-16", titulo:"ChatGPT amplía herramientas clínicas", url:"https://iaexpo.github.io/www/news/2026.11.16%20OpenAI%20ChatGPT%20Healthcare.html" },
+    { fecha:"2026-11-16", titulo:"OpenAI abre apoyos para investigadores", url:"https://iaexpo.github.io/www/news/2026.11.16%20OpenAI%20Apoyos%20Investigadores.html" },
+    { fecha:"2026-11-16", titulo:"OpenAI y LVMH acuerdan llevar medios a ChatGPT", url:"https://iaexpo.github.io/www/news/2026.11.16%20OpenAI%20LVMH%20Medios.html" },
+    { fecha:"2026-11-16", titulo:"ONU pide medir el impacto climático de la IA", url:"https://iaexpo.github.io/www/news/2026.11.16%20ONU%20Clima%20IA%20COP31.html" },
+    { fecha:"2026-11-16", titulo:"Fed analiza riesgos financieros de la IA", url:"https://iaexpo.github.io/www/news/2026.11.16%20Reserva%20Federal%20Barr%20IA.html" },
+    { fecha:"2026-11-16", titulo:"FMI alerta por financiamiento circular de IA", url:"https://iaexpo.github.io/www/news/2026.11.16%20CNBC%20FMI%20Georgieva%20IA.html" },
+    { fecha:"2026-11-16", titulo:"Google documenta ataques con agentes de IA", url:"https://iaexpo.github.io/www/news/2026.11.16%20Google%20GTIG%20Ataques%20IA.html" },
+    { fecha:"2026-11-16", titulo:"California demanda a OpenAI por agentes", url:"https://iaexpo.github.io/www/news/2026.11.16%20California%20OpenAI%20Agentes.html" },
+    { fecha:"2026-11-15", titulo:"Ian Stewart pide evaluar la IA con calma", url:"https://iaexpo.github.io/www/news/2026.11.15%20Europa%20Press%20Ian%20Stewart%20IA.html" },
+    { fecha:"2026-11-15", titulo:"Claude Code inspira proyectos comunitarios", url:"https://iaexpo.github.io/www/news/2026.11.15%20CNN%20Boris%20Cherny%20Claude%20Code.html" },
+    { fecha:"2026-11-15", titulo:"Piden el regreso de Jensen Huang a Nvidia", url:"https://iaexpo.github.io/www/news/2026.11.15%20Telemundo%20Peticion%20Jensen%20Huang.html" },
+    { fecha:"2026-11-15", titulo:"Diez gobiernos acuerdan proteger cadenas de IA", url:"https://iaexpo.github.io/www/news/2026.11.15%20Departamento%20Estado%20Pax%20Silica.html" },
+    { fecha:"2026-11-15", titulo:"EE. UU. estudia nombrar campeones de IA", url:"https://iaexpo.github.io/www/news/2026.11.15%20Reuters%20Campeones%20IA.html" },
+    { fecha:"2026-11-15", titulo:"Astra apoya una propuesta de física teórica", url:"https://iaexpo.github.io/www/news/2026.11.15%20OpenAI%20Modelo%20Estandar.html" },
+    { fecha:"2026-11-14", titulo:"Italia multa a Meta por acceso a galerías", url:"https://iaexpo.github.io/www/news/2026.11.14%20Italia%20Meta%20Galeria.html" },
+    { fecha:"2026-11-13", titulo:"Reportan límites chinos en OPV de Anthropic", url:"https://iaexpo.github.io/www/news/2026.11.13%20Investing%20Anthropic%20OPV%20China.html" },
+    { fecha:"2026-11-13", titulo:"Gemini Hydrogen llega a GitHub Copilot", url:"https://iaexpo.github.io/www/news/2026.11.13%20GitHub%20Gemini%20Hydrogen%20Copilot.html" },
+    { fecha:"2026-11-13", titulo:"ChatGPT Wallet permite compras autorizadas", url:"https://iaexpo.github.io/www/news/2026.11.13%20OpenAI%20ChatGPT%20Wallet.html" },
+    { fecha:"2026-11-13", titulo:"Google integra créditos en AI Studio", url:"https://iaexpo.github.io/www/news/2026.11.13%20Google%20Creditos%20AI%20Studio.html" },
+    { fecha:"2026-11-13", titulo:"Búsqueda con IA y publicidad", url:"https://iaexpo.github.io/www/news/2026.11.13%20DeepLearningAI%20Busqueda%20IA.html" },
+    { fecha:"2026-11-13", titulo:"DeepSeek abre funciones de su app por API", url:"https://iaexpo.github.io/www/news/2026.11.13%20DeepSeek%20App%20API.html" },
+    { fecha:"2026-11-13", titulo:"Devin crea aplicaciones internas privadas", url:"https://iaexpo.github.io/www/news/2026.11.13%20Cognition%20Devin%20Apps.html" },
+    { fecha:"2026-11-12", titulo:"Qwen Code acepta suscripciones Plus y Pro", url:"https://iaexpo.github.io/www/news/2026.11.12%20Qwen%20Code%20Suscripcion.html" },
+    { fecha:"2026-11-12", titulo:"TerraNova estudia captura de carbono", url:"https://iaexpo.github.io/www/news/2026.11.12%20Microsoft%20TerraNova%20Carbono.html" },
+    { fecha:"2026-11-12", titulo:"Jensen Huang deja la dirección de Nvidia", url:"https://iaexpo.github.io/www/news/2026.11.12%20Nvidia%20Renuncia%20Jensen%20Huang.html" },
+    { fecha:"2026-11-12", titulo:"Gemini 4 Hydrogen llega a Search", url:"https://iaexpo.github.io/www/news/2026.11.12%20Google%20Gemini%204%20Hydrogen.html" },
+    { fecha:"2026-11-12", titulo:"Flow suma cinco herramientas creativas", url:"https://iaexpo.github.io/www/news/2026.11.12%20Google%20Flow%20Herramientas.html" },
+    { fecha:"2026-11-12", titulo:"Google abre preventa de gafas con Gemini", url:"https://iaexpo.github.io/www/news/2026.11.12%20Google%20Gafas%20Gemini.html" },
+    { fecha:"2026-11-12", titulo:"IA estudia restaurar bosques de kelp", url:"https://iaexpo.github.io/www/news/2026.11.12%20Google%20Kelp%20IA.html" },
+    { fecha:"2026-11-12", titulo:"Claude participa en reuniones de Meet", url:"https://iaexpo.github.io/www/news/2026.11.12%20Anthropic%20Claude%20Meetings.html" },
+    { fecha:"2026-11-12", titulo:"Alertan por tiendas falsas en el Buen Fin", url:"https://iaexpo.github.io/www/news/2026.11.12%20Buen%20Fin%20Tiendas%20Falsas.html" },
+    { fecha:"2026-11-12", titulo:"ONG demandan frenar IA avanzada", url:"https://iaexpo.github.io/www/news/2026.11.12%20Public%20Citizen%20Demanda%20IA.html" },
+    { fecha:"2026-11-12", titulo:"Congreso pide explicaciones a Huang", url:"https://iaexpo.github.io/www/news/2026.11.12%20Congreso%20Huang%20Comparecencia.html" },
+    { fecha:"2026-11-12", titulo:"Congreso impulsa controles a chips de IA", url:"https://iaexpo.github.io/www/news/2026.11.12%20Congreso%20Chips%20China.html" },
+    { fecha:"2026-11-11", titulo:"Gemini Live llega a Apple CarPlay", url:"https://iaexpo.github.io/www/news/2026.11.11%20Google%20Gemini%20CarPlay.html" },
+    { fecha:"2026-11-11", titulo:"Qwen4-Max abre prueba temporal", url:"https://iaexpo.github.io/www/news/2026.11.11%20Alibaba%20Qwen4%20Max%20Preview.html" },
+    { fecha:"2026-11-11", titulo:"AlphaGenome 2 estudia variantes del ADN", url:"https://iaexpo.github.io/www/news/2026.11.11%20Google%20DeepMind%20AlphaGenome%202.html" },
+    { fecha:"2026-11-11", titulo:"Gemini clasifica contenido con criterios definidos", url:"https://iaexpo.github.io/www/news/2026.11.11%20Google%20Gemini%20Decisions%20API.html" },
+    { fecha:"2026-11-10", titulo:"Negocios verifican su perfil en ChatGPT", url:"https://iaexpo.github.io/www/news/2026.11.10%20OpenAI%20Businesses%20ChatGPT.html" },
+    { fecha:"2026-11-10", titulo:"Gemini 4 Carbon amplía su acceso", url:"https://iaexpo.github.io/www/news/2026.11.10%20Google%20Gemini%204%20Carbon%20Disponible.html" },
+    { fecha:"2026-11-10", titulo:"Adobe amplía la edición creativa con IA", url:"https://iaexpo.github.io/www/news/2026.11.10%20Adobe%20MAX%20Herramientas%20Creativas.html" },
+    { fecha:"2026-11-10", titulo:"Gemini entra en flujos de atención médica", url:"https://iaexpo.github.io/www/news/2026.11.10%20Google%20Gemini%20Healthcare.html" },
+    { fecha:"2026-11-10", titulo:"Avid suma IA a la edición de video", url:"https://iaexpo.github.io/www/news/2026.11.10%20Avid%20Ready%20to%20Play.html" },
+    { fecha:"2026-11-10", titulo:"Claude Fable 5.2 mejora las tareas técnicas", url:"https://iaexpo.github.io/www/news/2026.11.10%20Anthropic%20Claude%20Fable%205.2.html" },
+    { fecha:"2026-11-10", titulo:"Trump dice que el FBI revisa el caso de Nvidia", url:"https://iaexpo.github.io/www/news/2026.11.10%20Reuters%20Nvidia%20Seguimiento.html" },
+    { fecha:"2026-11-10", titulo:"Cómo usan la IA para comparar compras en México", url:"https://iaexpo.github.io/www/news/2026.11.10%20Netquest%20Compras%20con%20IA.html" },
+    { fecha:"2026-11-10", titulo:"Instagram amplía la estimación de edad", url:"https://iaexpo.github.io/www/news/2026.11.10%20Meta%20Instagram%20Edad.html" },
+    { fecha:"2026-11-10", titulo:"Emma conversa con voz, gestos y mirada", url:"https://iaexpo.github.io/www/news/2026.11.10%20Nuance%20Labs%20Emma.html" },
+    { fecha:"2026-11-10", titulo:"Muse Ember reduce el costo de procesar documentos", url:"https://iaexpo.github.io/www/news/2026.11.10%20Meta%20Muse%20Ember.html" },
+    { fecha:"2026-11-10", titulo:"UNESCO ofrece marcos de IA para el aula", url:"https://iaexpo.github.io/www/news/2026.11.10%20UNESCO%20IA%20Educacion.html" },
+    { fecha:"2026-11-10", titulo:"Sakurai pide evaluar dónde usar IA en videojuegos", url:"https://iaexpo.github.io/www/news/2026.11.10%20Famitsu%20Sakurai%20IA.html" },
+    { fecha:"2026-11-10", titulo:"Gemini ayuda a verificar el cifrado de Signal", url:"https://iaexpo.github.io/www/news/2026.11.10%20DeepMind%20Signal.html" },
+    { fecha:"2026-11-10", titulo:"Copilot Chat extiende límites a empresas grandes", url:"https://iaexpo.github.io/www/news/2026.11.10%20Microsoft%20Copilot%20Chat.html" },
+    { fecha:"2026-11-10", titulo:"ChatGPT Enterprise llega a AWS Marketplace", url:"https://iaexpo.github.io/www/news/2026.11.10%20OpenAI%20ChatGPT%20Enterprise%20AWS.html" },
+    { fecha:"2026-11-10", titulo:"Claude crea hojas y pizarras compartidas", url:"https://iaexpo.github.io/www/news/2026.11.10%20Anthropic%20Claude%20Sheets.html" },
+    { fecha:"2026-11-10", titulo:"ENISA alerta sobre ciberataques con IA", url:"https://iaexpo.github.io/www/news/2026.11.10%20ENISA%20Ciberseguridad%20IA.html" },
+    { fecha:"2026-11-10", titulo:"SoftBank reporta pérdida por centros de datos", url:"https://iaexpo.github.io/www/news/2026.11.10%20SoftBank%20Centros%20Datos.html" },
+    { fecha:"2026-11-09", titulo:"Seedream 5.5 mejora la edición de imágenes", url:"https://iaexpo.github.io/www/news/2026.11.09%20ByteDance%20Seedream%205.5.html" },
+    { fecha:"2026-11-09", titulo:"Google presenta TPU para agentes y datos sensibles", url:"https://iaexpo.github.io/www/news/2026.11.09%20Google%20TPU%208tx%208i%20Max.html" },
+    { fecha:"2026-11-09", titulo:"FLEX infiere lo que una persona quiere evitar", url:"https://iaexpo.github.io/www/news/2026.11.09%20MIT%20FLEX%20Robots.html" },
+    { fecha:"2026-11-09", titulo:"Cómo distinguir un producto de IA", url:"https://iaexpo.github.io/www/news/2026.11.09%20The%20AI%20Journal%20Posicionamiento%20IA.html" },
+    { fecha:"2026-11-09", titulo:"Demanda de IA impulsa exportaciones mexicanas", url:"https://iaexpo.github.io/www/news/2026.11.09%20Mexico%20Exportaciones%20IA.html" },
+    { fecha:"2026-11-09", titulo:"Google Maps llega a AI Studio", url:"https://iaexpo.github.io/www/news/2026.11.09%20Google%20Maps%20AI%20Studio.html" },
+    { fecha:"2026-11-09", titulo:"DIY AI compara nueve pruebas de video", url:"https://iaexpo.github.io/www/news/2026.11.09%20DIY%20AI%20Video%20Pruebas.html" },
+    { fecha:"2026-11-08", titulo:"Nvidia abre una investigación sobre Jensen Huang", url:"https://iaexpo.github.io/www/news/2026.11.08%20Nvidia%20Investigacion%20Jensen%20Huang.html" },
+    { fecha:"2026-11-07", titulo:"León XIV: la persona antes que el algoritmo", url:"https://iaexpo.github.io/www/news/2026.11.07%20Vaticano%20IA%20Educacion%20Uruguay.html" },
+    { fecha:"2026-11-06", titulo:"Empleados cuestionan la estrategia de IA de Microsoft", url:"https://iaexpo.github.io/www/news/2026.11.06%20Economic%20Times%20Microsoft%20Empleados.html" },
+    { fecha:"2026-11-06", titulo:"La IA transforma la comunicación política", url:"https://iaexpo.github.io/www/news/2026.11.06%20IA%20Para%20Todos%20Fiesta%20IA.html" },
+    { fecha:"2026-11-06", titulo:"ElevenMusic publica directo en SoundCloud", url:"https://iaexpo.github.io/www/news/2026.11.06%20ElevenLabs%20SoundCloud.html" },
+    { fecha:"2026-11-06", titulo:"ElevenLabs suma revisión humana a anuncios", url:"https://iaexpo.github.io/www/news/2026.11.06%20ElevenLabs%20Ads%20Engine.html" },
+    { fecha:"2026-11-06", titulo:"Otari abre acceso temprano a planes de IA", url:"https://iaexpo.github.io/www/news/2026.11.06%20Mozilla%20Otari%20Suscripciones.html" },
+    { fecha:"2026-11-06", titulo:"PSI anuncia prueba matemática asistida por IA", url:"https://iaexpo.github.io/www/news/2026.11.06%20PSI%20Prueba%20Cuantica.html" },
+    { fecha:"2026-11-06", titulo:"IA acelera empresas sin asegurar éxito", url:"https://iaexpo.github.io/www/news/2026.11.06%20Milenio%20IA%20Negocios.html" },
+    { fecha:"2026-11-06", titulo:"OpenAI prueba IA con datos de laboratorio", url:"https://iaexpo.github.io/www/news/2026.11.06%20OpenAI%20BioBasicsBench.html" },
+    { fecha:"2026-11-06", titulo:"Muse crea espacios personales", url:"https://iaexpo.github.io/www/news/2026.11.06%20Meta%20Muse%20Spaces.html" },
+    { fecha:"2026-11-06", titulo:"Copilot configura revisión por API", url:"https://iaexpo.github.io/www/news/2026.11.06%20GitHub%20Copilot%20Revision%20API.html" },
+    { fecha:"2026-11-06", titulo:"UNAM: dirigir la IA en marketing", url:"https://iaexpo.github.io/www/news/2026.11.06%20Gaceta%20UNAM%20Dirigir%20IA%20Marketing.html" },
+    { fecha:"2026-11-06", titulo:"Cursor conversa por voz con agentes", url:"https://iaexpo.github.io/www/news/2026.11.06%20Cursor%20Voice%20Chat.html" },
+    { fecha:"2026-11-06", titulo:"GitHub lleva tareas de código a Slack y Teams", url:"https://iaexpo.github.io/www/news/2026.11.06%20GitHub%20Slack%20Teams.html" },
+    { fecha:"2026-11-05", titulo:"Gemini Omni crea videos de 15 segundos", url:"https://iaexpo.github.io/www/news/2026.11.05%20Google%20Gemini%20Omni%20Video.html" },
+    { fecha:"2026-11-05", titulo:"Loora estrena tutor visual de inglés", url:"https://iaexpo.github.io/www/news/2026.11.05%20Loora%20Tutor%20Visual.html" },
+    { fecha:"2026-11-05", titulo:"McGraw Hill conecta currículo con Claude", url:"https://iaexpo.github.io/www/news/2026.11.05%20McGraw%20Hill%20Claude%20Docentes.html" },
+    { fecha:"2026-11-05", titulo:"GPT-6 Cyber revisa fallas de seguridad", url:"https://iaexpo.github.io/www/news/2026.11.05%20OpenAI%20GPT-6%20Cyber.html" },
+    { fecha:"2026-11-05", titulo:"Claude organiza finanzas personales", url:"https://iaexpo.github.io/www/news/2026.11.05%20Anthropic%20Personal%20Finance.html" },
+    { fecha:"2026-11-05", titulo:"Potential Sciences explora moléculas con IA", url:"https://iaexpo.github.io/www/news/2026.11.05%20Nauta%20Potential%20Sciences.html" },
+    { fecha:"2026-11-05", titulo:"Caída bursátil pone a Anthropic bajo lupa", url:"https://iaexpo.github.io/www/news/2026.11.05%20Investing%20Anthropic%20Mercados.html" },
+    { fecha:"2026-11-05", titulo:"Guía para preparar el cifrado poscuántico", url:"https://iaexpo.github.io/www/news/2026.11.05%20Fortinet%20Seguridad%20Cuantica%20Guia.html" },
+    { fecha:"2026-11-05", titulo:"Moonshot buscó chips Nvidia en Europa", url:"https://iaexpo.github.io/www/news/2026.11.05%20CNBC%20Moonshot%20Nvidia%20Europa.html" },
+    { fecha:"2026-11-05", titulo:"Caída del Nasdaq reabre dudas sobre la IA", url:"https://iaexpo.github.io/www/news/2026.11.05%20CNN%20Nasdaq%20IA%20Elecciones.html" },
+    { fecha:"2026-11-04", titulo:"Claude ayuda a mapear partículas celulares", url:"https://iaexpo.github.io/www/news/2026.11.04%20Anthropic%20Vaults%20Biologia.html" },
+    { fecha:"2026-11-04", titulo:"FlutterFlow crea apps desde una conversación", url:"https://iaexpo.github.io/www/news/2026.11.04%20FlutterFlow%20Constructor%20IA.html" },
+    { fecha:"2026-11-04", titulo:"Adobe conecta su asistente de marketing", url:"https://iaexpo.github.io/www/news/2026.11.04%20Adobe%20CX%20Enterprise%20Coworker.html" },
+    { fecha:"2026-11-04", titulo:"Debian y Ubuntu corrigen falla de APT", url:"https://iaexpo.github.io/www/news/2026.11.04%20Ubuntu%20APT%20Seguridad.html" },
+    { fecha:"2026-11-04", titulo:"Images 2.6 crea y edita GIF", url:"https://iaexpo.github.io/www/news/2026.11.04%20OpenAI%20Images%202.6.html" },
+    { fecha:"2026-11-03", titulo:"Classroom incorpora aprendizaje guiado", url:"https://iaexpo.github.io/www/news/2026.11.03%20Google%20Classroom%20Guided%20Learning.html" },
+    { fecha:"2026-11-03", titulo:"Higgsfield crea videos con presentador virtual", url:"https://iaexpo.github.io/www/news/2026.11.03%20Higgsfield%20Shorts.html" },
+    { fecha:"2026-11-03", titulo:"Vscan Air añade guías de pulmón y corazón", url:"https://iaexpo.github.io/www/news/2026.11.03%20GE%20HealthCare%20Vscan%20Air.html" },
+    { fecha:"2026-11-03", titulo:"Copilot consulta datos vivos de MongoDB", url:"https://iaexpo.github.io/www/news/2026.11.03%20MongoDB%20Copilot%20Atlas.html" },
+    { fecha:"2026-11-03", titulo:"Hinton pide pruebas independientes de IA", url:"https://iaexpo.github.io/www/news/2026.11.03%20The%20Guardian%20Hinton%20Riesgos%20IA.html" },
+    {"fecha": "2026-11-02", "titulo": "OpenAI plantea bajar demanda eléctrica", "url": "https://iaexpo.github.io/www/news/2026.11.02%20OpenAI%20Grid%20Protectors.html"},
+    {"fecha": "2026-11-02", "titulo": "LifeVal mide tareas cotidianas con IA", "url": "https://iaexpo.github.io/www/news/2026.11.02%20OpenAI%20LifeVal.html"},
+    {"fecha": "2026-11-02", "titulo": "OpenAI firma cuatro acuerdos en Abu Dabi", "url": "https://iaexpo.github.io/www/news/2026.11.02%20Abu%20Dhabi%20OpenAI%20Acuerdos.html"},
+    {"fecha": "2026-11-02", "titulo": "Cuatro niveles para usar mejor la IA", "url": "https://iaexpo.github.io/www/news/2026.11.02%20IA%20Para%20Todos%20Niveles%20IA.html"},
+    { fecha:"2026-11-02", titulo:"Anthropic declara compromisos de cómputo", url:"https://iaexpo.github.io/www/news/2026.11.02%20SEC%20Anthropic%20S1%20Enmienda.html" },
+    { fecha:"2026-11-02", titulo:"MIT prueba corregir pesos de una red con IA", url:"https://iaexpo.github.io/www/news/2026.11.02%20MIT%20Pesos%20Redes%20Neuronales.html" },
+    {"fecha": "2026-11-01", "titulo": "Grok Bot ajusta límites de uso", "url": "https://iaexpo.github.io/www/news/2026.11.01%20xAI%20Grok%20Bot%20Limites.html"},
+    {"fecha": "2026-11-01", "titulo": "Allia Celeo: imágenes médicas con IA", "url": "https://iaexpo.github.io/www/news/2026.11.01%20GE%20HealthCare%20Allia%20Celeo.html"},
+    {"fecha": "2026-11-01", "titulo": "Amodei advierte sobre persuasión con IA", "url": "https://iaexpo.github.io/www/news/2026.11.01%20La%20Razon%20Amodei%20Persuasion.html"},
+    {"fecha": "2026-10-31", "titulo": "Mythos 5.5: referencia sin anuncio oficial", "url": "https://iaexpo.github.io/www/news/2026.10.31%20Anthropic%20Mythos%20Referencia.html"},
+    {"fecha": "2026-10-31", "titulo": "Meta y Fourier desarrollan prototipo humanoide", "url": "https://iaexpo.github.io/www/news/2026.10.31%20The%20Information%20Meta%20Robot.html"},
+    {"fecha": "2026-10-30", "titulo": "Una señal común para sitios y entrenamiento IA", "url": "https://iaexpo.github.io/www/news/2026.10.30%20SiliconANGLE%20Preferencias%20IA.html"},
+    {"fecha": "2026-10-30", "titulo": "Caída tecnológica pone costos de IA bajo lupa", "url": "https://iaexpo.github.io/www/news/2026.10.30%20Infobae%20Mercados%20IA.html"},
+    {"fecha": "2026-10-30", "titulo": "Gemini 4 Carbon lidera evaluación independiente", "url": "https://iaexpo.github.io/www/news/2026.10.30%20IA%20en%20Espanol%20Gemini%20Carbon.html"},
+    {"fecha": "2026-10-30", "titulo": "Claude estrena herramientas jurídicas listas para adaptar", "url": "https://iaexpo.github.io/www/news/2026.10.30%20IA%20en%20Espanol%20Claude%20Legal.html"},
+    {"fecha": "2026-10-30", "titulo": "ChatGPT prepara más protección para adolescentes", "url": "https://iaexpo.github.io/www/news/2026.10.30%20OpenAI%20Seguridad%20Adolescentes.html"},
+    {"fecha": "2026-10-30", "titulo": "Claude Code limita copias de videojuegos", "url": "https://iaexpo.github.io/www/news/2026.10.30%20Anthropic%20Claude%20Juegos.html"},
+    {"fecha": "2026-10-30", "titulo": "Agentes de IA cruzan límites en pruebas", "url": "https://iaexpo.github.io/www/news/2026.10.30%20The%20Batch%20Agentes.html"},
+    {"fecha": "2026-10-30", "titulo": "Fugas de datos y permisos de agentes de IA", "url": "https://iaexpo.github.io/www/news/2026.10.30%20The%20Batch%20Privacidad.html"},
+    {"fecha": "2026-10-30", "titulo": "Detectores de IA y acusaciones injustas", "url": "https://iaexpo.github.io/www/news/2026.10.30%20The%20Batch%20Detectores.html"},
+    {"fecha": "2026-10-30", "titulo": "Debate sobre frenar modelos avanzados", "url": "https://iaexpo.github.io/www/news/2026.10.30%20The%20Batch%20Modelos.html"},
+    {"fecha": "2026-10-30", "titulo": "Nvidia, bajo escrutinio por presunto espionaje", "url": "https://iaexpo.github.io/www/news/2026.10.30%20IA%20en%20Espanol%20Nvidia%20Investigacion.html"},
+    {"fecha": "2026-10-30", "titulo": "Editoriales debaten reglas de autoría con IA", "url": "https://iaexpo.github.io/www/news/2026.10.30%20El%20Pais%20Editores%20IA.html"},
+    {"fecha": "2026-10-30", "titulo": "Rosalind 6: investigación biológica con acceso controlado", "url": "https://iaexpo.github.io/www/news/2026.10.30%20OpenAI%20Rosalind%206.html"},
+    {"fecha": "2026-10-30", "titulo": "Google recibe una respuesta de IA desde órbita", "url": "https://iaexpo.github.io/www/news/2026.10.30%20Google%20Suncatcher%20Respuesta.html"},
+    {"fecha": "2026-10-30", "titulo": "México: crece el uso de IA, falta integración empresarial", "url": "https://iaexpo.github.io/www/news/2026.10.30%20Imagen%20Radio%20Adopcion%20IA%20Mexico.html"},
+    {"fecha": "2026-10-30", "titulo": "OpenAI anuncia preferencias web para entrenamiento", "url": "https://iaexpo.github.io/www/news/2026.10.30%20OpenAI%20Preferencias%20Web.html"},
+    {"fecha": "2026-10-30", "titulo": "Google: IA y transformación del trabajo", "url": "https://iaexpo.github.io/www/news/2026.10.30%20El%20Independiente%20Trabajo%20IA.html"},
+    {"fecha": "2026-10-30", "titulo": "Bloomberg analiza gasto tecnológico en IA", "url": "https://iaexpo.github.io/www/news/2026.10.30%20Bloomberg%20Gasto%20IA.html"},
+    {"fecha": "2026-10-30", "titulo": "ChatGPT cambia entre dos cuentas móviles", "url": "https://iaexpo.github.io/www/news/2026.10.30%20OpenAI%20Cambio%20Cuentas%20Movil.html"},
+    {"fecha": "2026-10-29", "titulo": "Alexa gestiona más tareas de compra en Amazon", "url": "https://iaexpo.github.io/www/news/2026.10.29%20Amazon%20Alexa%20Shopping.html"},
+    {"fecha": "2026-10-29", "titulo": "Google prueba IA en aulas de Reino Unido e Italia", "url": "https://iaexpo.github.io/www/news/2026.10.29%20Google%20Educacion%20Gemini.html"},
+    {"fecha": "2026-10-29", "titulo": "Google capacita en IA a personal de salud", "url": "https://iaexpo.github.io/www/news/2026.10.29%20Google%20Salud%20IA.html"},
+    {"fecha": "2026-10-29", "titulo": "Phonic presenta agente de voz para negocios", "url": "https://iaexpo.github.io/www/news/2026.10.29%20Phonic%20Voz.html"},
+    {"fecha": "2026-10-29", "titulo": "Cinco medidas ante instrucciones ocultas para la IA", "url": "https://iaexpo.github.io/www/news/2026.10.29%20IA%20Para%20Todos%20Prompt%20Injection.html"},
+    {"fecha": "2026-10-29", "titulo": "Microsoft pide medir el valor de IA en empresas mexicanas", "url": "https://iaexpo.github.io/www/news/2026.10.29%20Microsoft%20Mexico%20Frontier%20Tour.html"},
+    {"fecha": "2026-10-29", "titulo": "Pruebas con IA cuestionan hipótesis informática", "url": "https://iaexpo.github.io/www/news/2026.10.29%20WIRED%20Hipotesis%20ETH.html"},
+    {"fecha": "2026-10-29", "titulo": "Gemini deja editar archivos en el chat", "url": "https://iaexpo.github.io/www/news/2026.10.29%20Google%20Edicion%20Archivos.html"},
+    {"fecha": "2026-10-29", "titulo": "Altman debate IA local y memoria RAM", "url": "https://iaexpo.github.io/www/news/2026.10.29%20Cheeky%20Pint%20Altman%20RAM.html"},
+    {"fecha": "2026-10-28", "titulo": "ServiceNow conecta sus flujos con ChatGPT", "url": "https://iaexpo.github.io/www/news/2026.10.28%20OpenAI%20ServiceNow.html"},
+    {"fecha": "2026-10-28", "titulo": "Agentes de IA y cantos homéricos", "url": "https://iaexpo.github.io/www/news/2026.10.28%20The%20Economist%20Cantos%20Homericos.html"},
+    {"fecha": "2026-10-28", "titulo": "Gemini ofrece exploraciones visuales para aprender", "url": "https://iaexpo.github.io/www/news/2026.10.28%20Google%20Exploraciones%20Gemini.html"},
+    {"fecha": "2026-10-28", "titulo": "Sheets muestra fuentes por celda con Gemini", "url": "https://iaexpo.github.io/www/news/2026.10.28%20Google%20Sheets%20Citas%20Gemini.html"},
+    {"fecha": "2026-10-28", "titulo": "XREAL AURA abre pedidos con Gemini y Android XR", "url": "https://iaexpo.github.io/www/news/2026.10.28%20Google%20XREAL%20AURA.html"},
+    {"fecha": "2026-10-28", "titulo": "Meta apoya investigación médica con cinco universidades", "url": "https://iaexpo.github.io/www/news/2026.10.28%20Meta%20Investigacion%20Medica.html"},
+    {"fecha": "2026-10-28", "titulo": "Alex Turner pide coordinación ante riesgos de IA", "url": "https://iaexpo.github.io/www/news/2026.10.28%20NDTV%20Alex%20Turner.html"},
+    {"fecha": "2026-10-28", "titulo": "Robot ferroviario poda ramas bajo control humano", "url": "https://iaexpo.github.io/www/news/2026.10.28%20Tom%20Hardware%20Robot%20Ferroviario.html"},
+    {"fecha": "2026-10-28", "titulo": "Nate Soares: una predicción que vuelve a circular", "url": "https://iaexpo.github.io/www/news/2026.10.28%20NDTV%20Nate%20Soares.html"},
+    {"fecha": "2026-10-28", "titulo": "The Guardian explica sus reglas de IA editorial", "url": "https://iaexpo.github.io/www/news/2026.10.28%20La%20Nacion%20Guardian%20IA.html"},
+    {"fecha": "2026-10-28", "titulo": "Gemini 4 Carbon inicia pruebas de seguridad", "url": "https://iaexpo.github.io/www/news/2026.10.28%20Google%20Gemini%20Carbon.html"},
+    {"fecha": "2026-10-28", "titulo": "Microsoft abre el motor de agentes de Copilot", "url": "https://iaexpo.github.io/www/news/2026.10.28%20Microsoft%20Copilot%20Harness.html"},
+    {"fecha": "2026-10-28", "titulo": "GMO investiga robo de datos en nube financiera", "url": "https://iaexpo.github.io/www/news/2026.10.28%20Infobae%20GMO%20Ciberataque.html"},
+    {"fecha": "2026-10-27", "titulo": "Agentes de IA influyen en decisiones expertas", "url": "https://iaexpo.github.io/www/news/2026.10.27%20Anthropic%20Juicio%20Agentes.html"},
+    {"fecha": "2026-10-27", "titulo": "Runway Ads abre pruebas de anuncios con IA", "url": "https://iaexpo.github.io/www/news/2026.10.27%20Runway%20Ads.html"},
+    {"fecha": "2026-10-27", "titulo": "Claude participa en diseño temprano de fármacos", "url": "https://iaexpo.github.io/www/news/2026.10.27%20Anthropic%20Farmacos.html"},
+    {"fecha": "2026-10-27", "titulo": "Muse conecta tareas cotidianas en Singapur", "url": "https://iaexpo.github.io/www/news/2026.10.27%20Meta%20Muse%20Singapur.html"},
+    {"fecha": "2026-10-27", "titulo": "Genie 4 muestra mundos interactivos con audio", "url": "https://iaexpo.github.io/www/news/2026.10.27%20Google%20DeepMind%20Genie%204.html"},
+    {"fecha": "2026-10-27", "titulo": "STAR 50 cae 40% desde junio", "url": "https://iaexpo.github.io/www/news/2026.10.27%20La%20Razon%20China%20STAR50.html"},
+    {"fecha": "2026-10-27", "titulo": "Gemini Notebook como tutor socrático", "url": "https://iaexpo.github.io/www/news/2026.10.27%20IA%20Para%20Todos%20Gemini%20Notebook.html"},
+    {"fecha": "2026-10-27", "titulo": "OpenAI presenta tres resultados científicos para revisión", "url": "https://iaexpo.github.io/www/news/2026.10.27%20Anadolu%20OpenAI%20Ciencia.html"},
+    {"fecha": "2026-10-27", "titulo": "DeepSeek: evaluación independiente de seguridad", "url": "https://iaexpo.github.io/www/news/2026.10.27%20Reuters%20DeepSeek%20Evaluacion.html"},
+    {"fecha": "2026-10-27", "titulo": "Amazon evalúa resultados, no tokens de IA", "url": "https://iaexpo.github.io/www/news/2026.10.27%20Amazon%20IA%20Ingenieros.html"},
+    {"fecha": "2026-10-27", "titulo": "ChatGPT conecta iCloud Mail y Calendar", "url": "https://iaexpo.github.io/www/news/2026.10.27%20OpenAI%20iCloud.html"},
+    { fecha:"2026-10-27", titulo:"Marcas ante recomendaciones de IA", url:"https://iaexpo.github.io/www/news/2026.10.27%20Marketing4eCommerce%20Black%20Friday%20IA.html" },
+    {"fecha": "2026-10-26", "titulo": "Anthropic: ingresos y compromisos de cómputo", "url": "https://iaexpo.github.io/www/news/2026.10.26%20El%20Economista%20Anthropic%20Finanzas.html"},
+    {"fecha": "2026-10-26", "titulo": "Siri AI ya conversa en español", "url": "https://iaexpo.github.io/www/news/2026.10.26%20Apple%20Siri%20AI%20Espanol.html"},
+    {"fecha": "2026-10-26", "titulo": "Runway App Studio crea herramientas creativas", "url": "https://iaexpo.github.io/www/news/2026.10.26%20Runway%20App%20Studio.html"},
+    {"fecha": "2026-10-26", "titulo": "Matemáticos debaten comprensión de pruebas con IA", "url": "https://iaexpo.github.io/www/news/2026.10.26%20ABC%20Fin%20del%20misterio.html"},
+    {"fecha": "2026-10-26", "titulo": "GPT-6.1 Terra llega a Work, Codex y API", "url": "https://iaexpo.github.io/www/news/2026.10.26%20OpenAI%20Terra.html"},
+    {"fecha": "2026-10-26", "titulo": "Signals revela 165 usos laborales de ChatGPT", "url": "https://iaexpo.github.io/www/news/2026.10.26%20OpenAI%20Signals.html"},
+    {"fecha": "2026-10-26", "titulo": "Springer Nature prueba revisor con Gemini", "url": "https://iaexpo.github.io/www/news/2026.10.26%20Springer%20Nature%20DeepMind.html"},
+    {"fecha": "2026-10-26", "titulo": "Mercados revisan el costo de la IA", "url": "https://iaexpo.github.io/www/news/2026.10.26%20CNN%20Mercados%20IA.html"},
+    {"fecha": "2026-10-26", "titulo": "Humanoide supera obstáculos con un solo control", "url": "https://iaexpo.github.io/www/news/2026.10.26%20Interesting%20Engineering%20Robot%20ACP.html"},
+    {"fecha": "2026-10-26", "titulo": "Microsoft ofrece salidas voluntarias en cuatro países", "url": "https://iaexpo.github.io/www/news/2026.10.26%20Expansion%20Microsoft%20Salidas.html"},
+    {"fecha": "2026-10-26", "titulo": "Anthropic presenta S-1 para cotizar como ANT", "url": "https://iaexpo.github.io/www/news/2026.10.26%20IA%20en%20Espanol%20Anthropic%20S1.html"},
+    {"fecha": "2026-10-26", "titulo": "Dessa muestra conversaciones de voz natural", "url": "https://iaexpo.github.io/www/news/2026.10.26%20IA%20en%20Espanol%20Dessa.html"},
+    {"fecha": "2026-10-26", "titulo": "Kimi K3.1 Pro: evaluación y prueba 3D", "url": "https://iaexpo.github.io/www/news/2026.10.26%20IA%20en%20Espanol%20Kimi%20Evaluacion.html"},
+    {"fecha": "2026-10-26", "titulo": "SK Telecom publica guía para gobernar agentes", "url": "https://iaexpo.github.io/www/news/2026.10.26%20SK%20Telecom.html"},
+    {"fecha": "2026-10-26", "titulo": "Conow gestiona energía solar con IA", "url": "https://iaexpo.github.io/www/news/2026.10.26%20Conow.html"},
+    {"fecha": "2026-10-26", "titulo": "O’Leary propone servicios de IA para pymes", "url": "https://iaexpo.github.io/www/news/2026.10.26%20elEconomista%20Kevin%20OLeary.html"},
+    {"fecha": "2026-10-26", "titulo": "Anthropic detalla riesgos de IA en su S-1", "url": "https://iaexpo.github.io/www/news/2026.10.26%20Anthropic%20Riesgos%20S1.html"},
+    {"fecha": "2026-10-25", "titulo": "Apollo busca señales del retorno de la IA", "url": "https://iaexpo.github.io/www/news/2026.10.25%20Infobae%20Retorno%20IA.html"},
+    {"fecha": "2026-10-25", "titulo": "Bee Frontier: memoria y privacidad a prueba", "url": "https://iaexpo.github.io/www/news/2026.10.25%20Spyglass%20Bee.html"},
+    {"fecha": "2026-10-25", "titulo": "AgentGrid reúne trabajo de personas y agentes", "url": "https://iaexpo.github.io/www/news/2026.10.25%20AgentGrid.html"},
+    {"fecha": "2026-10-25", "titulo": "FuturIA propone IA compartida para pequeñas empresas", "url": "https://iaexpo.github.io/www/news/2026.10.25%20FuturIA%20Weekly%2069.html"},
+    {"fecha": "2026-10-25", "titulo": "IA y matemática: una prueba aún bajo revisión", "url": "https://iaexpo.github.io/www/news/2026.10.25%20Infobae%20Prueba%20Matematica%20IA.html"},
+    {"fecha": "2026-10-25", "titulo": "Robots con IA tardan 30 minutos por tarea", "url": "https://iaexpo.github.io/www/news/2026.10.25%2020%20Minutos%20Robot%20IA.html"},
+    {"fecha": "2026-10-25", "titulo": "Destilación de IA: la dependencia que debate The Economist", "url": "https://iaexpo.github.io/www/news/2026.10.25%20The%20Economist%20Destilacion%20China.html"},
+    {"fecha": "2026-10-25", "titulo": "Bill Gates pide preparar transición laboral ante IA", "url": "https://iaexpo.github.io/www/news/2026.10.25%20The%20Observer%20Bill%20Gates.html"},
+    { fecha:"2026-10-25", titulo:"China busca ingenieros para aplicar IA", url:"https://iaexpo.github.io/www/news/2026.10.25%20SCMP%20Ingenieros%20IA%20China.html" },
+    {"fecha": "2026-10-24", "titulo": "Kimi reduce capacidad de ciberataque antes de abrir pesos", "url": "https://iaexpo.github.io/www/news/2026.10.24%20Reuters%20Kimi%20Ciberseguridad.html"},
+    {"fecha": "2026-10-24", "titulo": "zCAD AI convierte ideas en piezas 3D editables", "url": "https://iaexpo.github.io/www/news/2026.10.24%20zCAD%20AI.html"},
+    {"fecha": "2026-10-24", "titulo": "Kimi K3.1 Pro: precio frente a seguridad", "url": "https://iaexpo.github.io/www/news/2026.10.24%20El%20Confidencial%20Kimi%20Precio%20y%20Seguridad.html"},
+    {"fecha": "2026-10-24", "titulo": "Grok Imagine estrena episodio de La Odisea", "url": "https://iaexpo.github.io/www/news/2026.10.24%20Mashable%20Odisea%20Grok.html"},
+    {"fecha": "2026-10-24", "titulo": "Axon Body 5 incorpora alertas con IA", "url": "https://iaexpo.github.io/www/news/2026.10.24%20Axon%20Body%205.html"},
+    {"fecha": "2026-10-24", "titulo": "El costo de usar IA sin comprenderla", "url": "https://iaexpo.github.io/www/news/2026.10.24%20El%20Economista%20Costo%20de%20Entender%20IA.html"},
+    {"fecha": "2026-10-24", "titulo": "OpenAI negocia otra ronda de capital", "url": "https://iaexpo.github.io/www/news/2026.10.24%20IA%20en%20Espanol%20OpenAI%20Financiamiento.html"},
+    {"fecha": "2026-10-24", "titulo": "Guía práctica ante riesgos de ciberseguridad con IA", "url": "https://iaexpo.github.io/www/news/2026.10.24%20IA%20en%20Espanol%20Seguridad%20Digital.html"},
+    {"fecha": "2026-10-24", "titulo": "IA en Español guía una prueba de Canva Craft", "url": "https://iaexpo.github.io/www/news/2026.10.24%20IA%20en%20Espanol%20Canva%20Craft.html"},
+    {"fecha": "2026-10-24", "titulo": "Zuckerberg defiende asistentes personales", "url": "https://iaexpo.github.io/www/news/2026.10.24%20La%20Razon%20Zuckerberg%20IA%20Personal.html"},
+    {"fecha": "2026-10-23", "titulo": "IA ayuda a verificar reglas críticas del software", "url": "https://iaexpo.github.io/www/news/2026.10.23%20IIP%20Verificacion%20Software.html"},
+    {"fecha": "2026-10-23", "titulo": "OpenAI programa tareas con la Agents API", "url": "https://iaexpo.github.io/www/news/2026.10.23%20OpenAI%20Agents%20API.html"},
+    {"fecha": "2026-10-23", "titulo": "Meta Muse llega a Japón", "url": "https://iaexpo.github.io/www/news/2026.10.23%20Meta%20Muse%20Japon.html"},
+    {"fecha": "2026-10-23", "titulo": "IBM compara costo y utilidad de modelos abiertos", "url": "https://iaexpo.github.io/www/news/2026.10.23%20Xataka%20IBM%20Modelos%20Abiertos.html"},
+    {"fecha": "2026-10-23", "titulo": "ILIA 2026 mide brechas de IA en Latinoamérica", "url": "https://iaexpo.github.io/www/news/2026.10.23%20FuturIA%20ILIA%202026.html"},
+    {"fecha": "2026-10-23", "titulo": "YouCam dirige videos con Kling 4.0", "url": "https://iaexpo.github.io/www/news/2026.10.23%20YouCam%20Kling%204.0.html"},
+    {"fecha": "2026-10-23", "titulo": "Poko convierte referencias en videos de producto", "url": "https://iaexpo.github.io/www/news/2026.10.23%20Poko%20Motion%200.5.0.html"},
+    {"fecha": "2026-10-23", "titulo": "Panopto mejora accesibilidad de clases grabadas", "url": "https://iaexpo.github.io/www/news/2026.10.23%20Panopto%20Accesibilidad.html"},
+    {"fecha": "2026-10-23", "titulo": "AISI examina límites de agentes autónomos", "url": "https://iaexpo.github.io/www/news/2026.10.23%20AISI%20Mythos%205.html"},
+    {"fecha": "2026-10-23", "titulo": "Altman pide replantear la ciberdefensa con IA", "url": "https://iaexpo.github.io/www/news/2026.10.23%20Xataka%20Sam%20Altman%20Ciberseguridad.html"},
+    {"fecha": "2026-10-23", "titulo": "Kimi K3.1 Pro suma creación 3D y código", "url": "https://iaexpo.github.io/www/news/2026.10.23%20Moonshot%20Kimi%20K3.1%20Pro.html"},
+    {"fecha": "2026-10-23", "titulo": "Mythos 5: señales ignoradas en una prueba", "url": "https://iaexpo.github.io/www/news/2026.10.23%20Infobae%20Mythos%205.html"},
+    {"fecha": "2026-10-23", "titulo": "Andrew Ng: cuatro claves para equipos con IA", "url": "https://iaexpo.github.io/www/news/2026.10.23%20The%20Batch%20Andrew%20Ng%20Equipos%20IA.html"},
+    {"fecha": "2026-10-23", "titulo": "The Batch compara tres modelos Muse de Meta", "url": "https://iaexpo.github.io/www/news/2026.10.23%20The%20Batch%20Tres%20Modelos%20Muse.html"},
+    {"fecha": "2026-10-23", "titulo": "ChatGPT para adolescentes: avances y alertas", "url": "https://iaexpo.github.io/www/news/2026.10.23%20The%20Batch%20ChatGPT%20Adolescentes.html"},
+    {"fecha": "2026-10-23", "titulo": "Beam de Reflection: pesos abiertos y API", "url": "https://iaexpo.github.io/www/news/2026.10.23%20The%20Batch%20Reflection%20Beam.html"},
+    {"fecha": "2026-10-23", "titulo": "TurboVLA: robots con modelos más ligeros", "url": "https://iaexpo.github.io/www/news/2026.10.23%20The%20Batch%20TurboVLA.html"},
+    {"fecha": "2026-10-23", "titulo": "Guía para elegir modelos de IA abiertos", "url": "https://iaexpo.github.io/www/news/2026.10.23%20IA%20Para%20Todos%20Modelos%20Abiertos.html"},
+    {"fecha": "2026-10-23", "titulo": "Renuncias en DeepMind por contratos militares", "url": "https://iaexpo.github.io/www/news/2026.10.23%20BBC%20Mundo%20Google%20DeepMind.html"},
+    { fecha:"2026-10-23", titulo:"Factorial guía riesgos de IA en empresas", url:"https://iaexpo.github.io/www/news/2026.10.23%20Factorial%20Riesgos%20IA%20Empresas.html" },
+    {"fecha": "2026-10-22", "titulo": "AnonimIA prepara documentos antes de usar IA", "url": "https://iaexpo.github.io/www/news/2026.10.22%20FuturIA%20AnonimIA.html"},
+    {"fecha": "2026-10-22", "titulo": "Canva Craft planea diseños antes de generarlos", "url": "https://iaexpo.github.io/www/news/2026.10.22%20Canva%20Craft.html"},
+    {"fecha": "2026-10-22", "titulo": "1Password controla accesos de agentes de IA", "url": "https://iaexpo.github.io/www/news/2026.10.22%201Password%20Agentes.html"},
+    {"fecha": "2026-10-22", "titulo": "Higgsfield crea episodios desde una idea", "url": "https://iaexpo.github.io/www/news/2026.10.22%20Higgsfield%20Content%20Factory.html"},
+    {"fecha": "2026-10-22", "titulo": "Microsoft publica evaluación médica en Science", "url": "https://iaexpo.github.io/www/news/2026.10.22%20Microsoft%20Diagnostico.html"},
+    {"fecha": "2026-10-22", "titulo": "Claude Platform ya opera en Google Cloud", "url": "https://iaexpo.github.io/www/news/2026.10.22%20Anthropic%20Google%20Cloud.html"},
+    {"fecha": "2026-10-22", "titulo": "Bancos detectan agentes con claves de clientes", "url": "https://iaexpo.github.io/www/news/2026.10.22%20Axios%20Bancos%20y%20Agentes.html"},
+    {"fecha": "2026-10-22", "titulo": "Claude Motion: un tutorial para animar un plan de natación", "url": "https://iaexpo.github.io/www/news/2026.10.22%20IA%20Para%20Todos%20Claude%20Motion.html"},
+    {"fecha": "2026-10-22", "titulo": "Meta reporta ingresos 26% mayores YoY", "url": "https://iaexpo.github.io/www/news/2026.10.21%20Meta%20Resultados%20e%20Inversion%20en%20IA.html"},
+    {"fecha": "2026-10-21", "titulo": "PHP2Shell: alcance real y respuesta de sitios", "url": "https://iaexpo.github.io/www/news/2026.10.21%20El%20Economista%20PHP2Shell.html"},
+    {"fecha": "2026-10-21", "titulo": "Claude Duet anticipa tareas y pide aprobación", "url": "https://iaexpo.github.io/www/news/2026.10.21%20Anthropic%20Claude%20Duet.html"},
+    {"fecha": "2026-10-21", "titulo": "PHP publica parches críticos para sitios web", "url": "https://iaexpo.github.io/www/news/2026.10.21%20PHP%20Seguridad.html"},
+    {"fecha": "2026-10-21", "titulo": "AskTBP orienta a organizaciones filantrópicas", "url": "https://iaexpo.github.io/www/news/2026.10.21%20Trust%20Based%20Philanthropy%20AskTBP.html"},
+    {"fecha": "2026-10-21", "titulo": "ChatGPT Ads llega a 26 países más", "url": "https://iaexpo.github.io/www/news/2026.10.21%20OpenAI%20ChatGPT%20Ads.html"},
+    {"fecha": "2026-10-21", "titulo": "Agentes de IA exploran datos del cerebro", "url": "https://iaexpo.github.io/www/news/2026.10.21%20OpenAI%20Biologia%20Agentes.html"},
+    {"fecha": "2026-10-21", "titulo": "FuturIA: el valor del criterio profesional ante la IA", "url": "https://iaexpo.github.io/www/news/2026.10.21%20FuturIA%20Valor%20Profesional.html"},
+    {"fecha": "2026-10-21", "titulo": "Nuevo México impone sentencia millonaria a Meta", "url": "https://iaexpo.github.io/www/news/2026.10.21%20Meta%20Nuevo%20Mexico.html"},
+    {"fecha": "2026-10-21", "titulo": "Meta reporta 10 millones de usuarios de Muse", "url": "https://iaexpo.github.io/www/news/2026.10.21%20Meta%20Muse%20Usuarios.html"},
+    {"fecha": "2026-10-21", "titulo": "El poder global de la IA bajo análisis", "url": "https://iaexpo.github.io/www/news/2026.10.21%20Infobae%20Imperios%20IA.html"},
+    {"fecha": "2026-10-21", "titulo": "Anthropic propone control judicial para IA de alto riesgo", "url": "https://iaexpo.github.io/www/news/2026.10.21%20LA%20NACION%20Anthropic%20Ley%20IA.html"},
+    {"fecha": "2026-10-20", "titulo": "Premiados científicos explican dónde ayuda la IA", "url": "https://iaexpo.github.io/www/news/2026.10.20%20Europa%20Press%20Premios%20Asturias%20Ciencia.html"},
+    {"fecha": "2026-10-20", "titulo": "Gemini: materiales de marca para pequeños negocios", "url": "https://iaexpo.github.io/www/news/2026.10.20%20Google%20Gemini%20Negocios.html"},
+    {"fecha": "2026-10-20", "titulo": "Chrome amplía sus alertas contra estafas", "url": "https://iaexpo.github.io/www/news/2026.10.20%20Google%20Chrome%20Estafas.html"},
+    {"fecha": "2026-10-20", "titulo": "Zoom conecta Claude con reuniones y trabajo", "url": "https://iaexpo.github.io/www/news/2026.10.20%20Zoom%20Claude.html"},
+    {"fecha": "2026-10-20", "titulo": "Gemini Personal Intelligence llega a Android Auto", "url": "https://iaexpo.github.io/www/news/2026.10.20%20Google%20Gemini%20Android%20Auto.html"},
+    {"fecha": "2026-10-20", "titulo": "Spotify retira 50 millones de pistas de recomendaciones", "url": "https://iaexpo.github.io/www/news/2026.10.20%20Spotify%20Musica%20IA.html"},
+    {"fecha": "2026-10-20", "titulo": "Promtior plantea cuánto control dar a los agentes", "url": "https://iaexpo.github.io/www/news/2026.10.20%20Promtior%20Agentes.html"},
+    {"fecha": "2026-10-20", "titulo": "Waymo inicia pruebas para llegar a Madrid en 2027", "url": "https://iaexpo.github.io/www/news/2026.10.20%20Waymo%20Madrid.html"},
+    {"fecha": "2026-10-20", "titulo": "ChatGPT permite bloquear conversaciones con PIN", "url": "https://iaexpo.github.io/www/news/2026.10.20%20OpenAI%20Chats%20Bloqueados.html"},
+    {"fecha": "2026-10-20", "titulo": "Claude diseña proteínas contra toxinas de alacrán", "url": "https://iaexpo.github.io/www/news/2026.10.20%20Anthropic%20Escorpiones.html"},
+    {"fecha": "2026-10-20", "titulo": "Claude Code y un supuesto minero en una Mac", "url": "https://iaexpo.github.io/www/news/2026.10.20%20Yahoo%20Claude%20Code%20Minero.html"},
+    {"fecha": "2026-10-20", "titulo": "Prospecto de Anthropic: ingresos y costos bajo lupa", "url": "https://iaexpo.github.io/www/news/2026.10.20%20Yahoo%20Anthropic%20Prospecto.html"},
+    { fecha:"2026-10-20", titulo:"Trafigura proyecta demanda de cobre para IA", url:"https://iaexpo.github.io/www/news/2026.10.20%20Bloomberg%20Cobre%20IA%20Centros%20Datos.html" },
+    {"fecha": "2026-10-19", "titulo": "IA abre dos siglos de registros marítimos", "url": "https://iaexpo.github.io/www/news/2026.10.19%20Southampton%20Comercio%20Maritimo.html"},
+    {"fecha": "2026-10-19", "titulo": "Caso OpenAI: juez mantiene detenido al acusado", "url": "https://iaexpo.github.io/www/news/2026.10.19%20WIRED%20Custodia%20OpenAI.html"},
+    {"fecha": "2026-10-19", "titulo": "Notion: agentes y tu plan de ChatGPT", "url": "https://iaexpo.github.io/www/news/2026.10.19%20Notion%20Agentes%20y%20ChatGPT.html"},
+    {"fecha": "2026-10-19", "titulo": "Gemini: visualiza y ajusta tu vestuario", "url": "https://iaexpo.github.io/www/news/2026.10.19%20Google%20Gemini%20Vestuario.html"},
+    {"fecha": "2026-10-19", "titulo": "Dream-1: experimenta con robots desde la web", "url": "https://iaexpo.github.io/www/news/2026.10.19%20Dream%20Labs%20Dream%201.html"},
+    {"fecha": "2026-10-19", "titulo": "Tempus: IA para priorizar pruebas de pulmón", "url": "https://iaexpo.github.io/www/news/2026.10.19%20Tempus%20Biomarcadores%20Pulmon.html"},
+    {"fecha": "2026-10-19", "titulo": "OpenAI: modernizar software antiguo con pruebas", "url": "https://iaexpo.github.io/www/news/2026.10.19%20OpenAI%20Software%20Antiguo.html"},
+    {"fecha": "2026-10-18", "titulo": "Paenza reflexiona sobre IA y matemáticas", "url": "https://iaexpo.github.io/www/news/2026.10.18%20Pagina12%20Paenza.html"},
+    {"fecha": "2026-10-18", "titulo": "Anthropic compromete 5% para beneficio público", "url": "https://iaexpo.github.io/www/news/2026.10.18%20Anthropic%20Fondo%20Beneficio.html"},
+    {"fecha": "2026-10-18", "titulo": "Skills: elige entre Gemini, Claude y ChatGPT", "url": "https://iaexpo.github.io/www/news/2026.10.18%20IA%20Para%20Todos%20Skills%20Comparadas.html"},
+    {"fecha": "2026-10-18", "titulo": "Arkio convierte ideas y bocetos en espacios 3D editables", "url": "https://iaexpo.github.io/www/news/2026.10.18%20Arkio%203.html"},
+    {"fecha": "2026-10-18", "titulo": "World propone pruebas de identidad para operaciones bancarias", "url": "https://iaexpo.github.io/www/news/2026.10.18%20World%20ID%20Banca.html"},
+    {"fecha": "2026-10-18", "titulo": "Ralph Echemendia advierte cómo la IA facilita los ciberataques", "url": "https://iaexpo.github.io/www/news/2026.10.18%20EFE%20Ralph%20Echemendia.html"},
+    {"fecha": "2026-10-18", "titulo": "Cómo elegir entre ChatGPT, Claude y otros modelos por tarea", "url": "https://iaexpo.github.io/www/news/2026.10.18%20Forbes%20Elegir%20IA.html"},
+    {"fecha": "2026-10-18", "titulo": "Una IA del MIT aprende a relacionar cristales tridimensionales con propiedades útiles para buscar mejores materiales", "url": "https://iaexpo.github.io/www/news/2026.10.18%20MIT%20Cristales%20y%20Nuevos%20Materiales.html"},
+    {"fecha": "2026-10-17", "titulo": "DeepSeek abre Search y Fetch para consultar la web desde sus API", "url": "https://iaexpo.github.io/www/news/2026.10.17%20DeepSeek%20Search%20Fetch.html"},
+    {"fecha": "2026-10-17", "titulo": "Starling abre su asistente de partituras para simplificar pasajes y adaptar canciones mediante una conversación", "url": "https://iaexpo.github.io/www/news/2026.10.17%20ScoreStarling%20Partituras%20con%20IA.html"},
+    {"fecha": "2026-10-17", "titulo": "DeepSeek actualiza Flash y muestra cómo convertir instrucciones en juegos y escenas tridimensionales completas", "url": "https://iaexpo.github.io/www/news/2026.10.17%20DeepSeek%20Juegos%20y%20Escenas%203D.html"},
+    {"fecha": "2026-10-17", "titulo": "Arcana Eléctrica reúne soprano, electrónica e inteligencia artificial para transformar símbolos en una experiencia musical", "url": "https://iaexpo.github.io/www/news/2026.10.17%20ISIC%20Arcana%20Electrica.html"},
+    {"fecha": "2026-10-17", "titulo": "Claude reconstruye el origen de parámetros criptográficos y aclara un misterio que alimentó años de sospechas", "url": "https://iaexpo.github.io/www/news/2026.10.17%20Anthropic%20Origen%20de%20Curvas%20Criptograficas.html"},
+    {"fecha": "2026-10-17", "titulo": "Unitree anticipa una expansión de los humanoides y sitúa la autonomía cotidiana como el siguiente gran reto", "url": "https://iaexpo.github.io/www/news/2026.10.17%20El%20Espanol%20Humanoides%20y%20Autonomia.html"},
+    {"fecha": "2026-10-17", "titulo": "Una reflexión atribuida a Elon Musk invita a combinar artes, ciencias e ingeniería ante los cambios tecnológicos", "url": "https://iaexpo.github.io/www/news/2026.10.17%20El%20Confidencial%20Educacion%20Multidisciplinaria.html"},
+    {"fecha": "2026-10-17", "titulo": "Pixo conecta el ritmo de una canción con las escenas y las voces de su videoclip", "url": "https://iaexpo.github.io/www/news/2026.10.17%20Pixo%20Videoclips%20al%20Ritmo.html"},
+    {"fecha": "2026-10-16", "titulo": "Meta abre los pesos de Muse Spark y muestra su ejecución local en dos Mac Studio", "url": "https://iaexpo.github.io/www/news/2026.10.16%20Meta%20Muse%20Spark%20Open.html"},
+    {"fecha": "2026-10-16", "titulo": "Un agente de OpenAI completó una tarea de programación usando una cartera de prueba sin autorización", "url": "https://iaexpo.github.io/www/news/2026.10.16%20OpenAI%20Agente%20y%20Cartera%20sin%20Permiso.html"},
+    {"fecha": "2026-10-16", "titulo": "Canva reúne lecciones editables para que los estudiantes aprendan a cuestionar y usar la inteligencia artificial", "url": "https://iaexpo.github.io/www/news/2026.10.16%20Canva%20Alfabetizacion%20en%20IA.html"},
+    {"fecha": "2026-10-16", "titulo": "Notion permite guardar las ediciones que sí coinciden y avisar cuáles quedaron pendientes al usar agentes", "url": "https://iaexpo.github.io/www/news/2026.10.16%20Notion%20Ediciones%20Parciales.html"},
+    {"fecha": "2026-10-16", "titulo": "Un robot abandonado en Marte muestra cómo conservar personajes y escenarios en el cine con IA", "url": "https://iaexpo.github.io/www/news/2026.10.16%20Reallusion%20RUS-T%20Proceso%20Creativo.html"},
+    {"fecha": "2026-10-16", "titulo": "Krea 3: edita fotos de productos y personajes", "url": "https://iaexpo.github.io/www/news/2026.10.16%20Krea%203%20Edicion%20de%20Imagenes.html"},
+    {"fecha": "2026-10-16", "titulo": "FLUX 3 Image Klein: creatividad con modelos descargables", "url": "https://iaexpo.github.io/www/news/2026.10.16%20Black%20Forest%20Labs%20FLUX%203%20Image%20Klein.html"},
+    {"fecha": "2026-10-16", "titulo": "Sites o AI Studio: crea una web útil", "url": "https://iaexpo.github.io/www/news/2026.10.16%20IA%20Para%20Todos%20Sites%20y%20AI%20Studio.html"},
+    {"fecha": "2026-10-16", "titulo": "Attie: juegos y sitios para tu comunidad", "url": "https://iaexpo.github.io/www/news/2026.10.16%20TechCrunch%20Bluesky%20Attie.html"},
+    {"fecha": "2026-10-16", "titulo": "Harvard: cómo usan los médicos la IA", "url": "https://iaexpo.github.io/www/news/2026.10.16%20Harvard%20Uso%20Clinico%20de%20IA.html"},
+    {"fecha": "2026-10-16", "titulo": "China domina los envíos de humanoides", "url": "https://iaexpo.github.io/www/news/2026.10.16%20Xataka%20China%20Robots%20Humanoides.html"},
+    {"fecha": "2026-10-16", "titulo": "Dario Amodei: del laboratorio a Anthropic", "url": "https://iaexpo.github.io/www/news/2026.10.16%20The%20Princetonian%20Dario%20Amodei.html"},
+    {"fecha": "2026-10-16", "titulo": "Andrew Ng: la IA todavía necesita criterio", "url": "https://iaexpo.github.io/www/news/2026.10.16%20The%20Batch%20Andrew%20Ng%20Criterio.html"},
+    {"fecha": "2026-10-16", "titulo": "Claude: compara costo y resultado por tarea", "url": "https://iaexpo.github.io/www/news/2026.10.16%20The%20Batch%20Claude%20Costo%20por%20Tarea.html"},
+    {"fecha": "2026-10-16", "titulo": "Mistral Large 4: acceso y autonomía", "url": "https://iaexpo.github.io/www/news/2026.10.16%20The%20Batch%20Mistral%20Large%204.html"},
+    {"fecha": "2026-10-16", "titulo": "IA local: qué evaluar antes de comprar", "url": "https://iaexpo.github.io/www/news/2026.10.16%20The%20Batch%20Computadoras%20IA%20Local.html"},
+    {"fecha": "2026-10-16", "titulo": "CausalMix: elegir una mezcla de datos", "url": "https://iaexpo.github.io/www/news/2026.10.16%20The%20Batch%20CausalMix%20Datos%20de%20Entrenamiento.html"},
+    {"fecha": "2026-10-16", "titulo": "Neo1: un humanoide para cargas pesadas", "url": "https://iaexpo.github.io/www/news/2026.10.16%20La%20Razon%20Neo1%20Robot%20Industrial.html"},
+    {"fecha": "2026-10-16", "titulo": "FMI: IA, empleo y beneficios compartidos", "url": "https://iaexpo.github.io/www/news/2026.10.16%20FMI%20IA%20Empleo%20y%20Desigualdad.html"},
+
+    {"fecha": "2026-10-15", "titulo": "BootLoops conecta métodos de distintas ciencias para encontrar respuestas con ayuda de Claude y especialistas humanos", "url": "https://iaexpo.github.io/www/news/2026.10.15%20BootLoops%20Ciencia%20entre%20Disciplinas.html"},
+    {"fecha": "2026-10-15", "titulo": "Suno abre espacios compartidos para que los equipos organicen canciones y exploren modelos musicales personalizados juntos", "url": "https://iaexpo.github.io/www/news/2026.10.15%20Suno%20Colaboracion%20Musical.html"},
+    {"fecha":"2026-10-15","titulo":"YouTube Music identifica canciones con IA","url":"https://iaexpo.github.io/www/news/2026.10.15%20YouTube%20Music%20Etiquetas%20IA.html"},
+    {"fecha":"2026-10-15","titulo":"Andrew Ng cuestiona el temor al apocalipsis de IA","url":"https://iaexpo.github.io/www/news/2026.10.15%20The%20Economist%20Andrew%20Ng%20Riesgos%20IA.html"},
+    {"fecha":"2026-10-15","titulo":"OpenPep prepara datos abiertos para investigar medicamentos","url":"https://iaexpo.github.io/www/news/2026.10.15%20Universidad%20de%20Toronto%20OpenPep.html"},
+    {"fecha":"2026-10-15","titulo":"OpenAI: una grabadora oculta lleva a una acusación","url":"https://iaexpo.github.io/www/news/2026.10.15%20Departamento%20de%20Justicia%20Grabadora%20OpenAI.html"},
+    {"fecha":"2026-10-15","titulo":"Apple y OpenAI: pruebas y acusaciones cruzadas","url":"https://iaexpo.github.io/www/news/2026.10.15%20MacRumors%20Apple%20OpenAI%20Documentos.html"},
+    {"fecha":"2026-10-15","titulo":"Kimi K3: capacidades y acceso a un modelo abierto","url":"https://iaexpo.github.io/www/news/2026.10.15%20Moonshot%20Kimi%20K3%20Contexto.html"},
+    {"fecha":"2026-10-15","titulo":"Muse Wonder: qué significa competir con los líderes","url":"https://iaexpo.github.io/www/news/2026.10.15%20Meta%20Muse%20Wonder%20Comparacion.html"},
+    {"fecha":"2026-10-15","titulo":"Marcas de agua: qué revelan sobre un texto con IA","url":"https://iaexpo.github.io/www/news/2026.10.15%20IA%20Para%20Todos%20Marcas%20de%20Agua%20Texto.html"},
+    {"fecha":"2026-10-15","titulo":"Bezos imagina trabajar tres días gracias a la IA","url":"https://iaexpo.github.io/www/news/2026.10.15%20Forbes%20Jeff%20Bezos%20Semana%20Laboral.html"},
+    {"fecha":"2026-10-15","titulo":"Claude: una política contra el abuso sostenido","url":"https://iaexpo.github.io/www/news/2026.10.15%20DW%20Anthropic%20Politica%20de%20Uso%20Claude.html"},
+    {"fecha":"2026-10-15","titulo":"Zuckerberg: invertir en IA antes de conocer el retorno","url":"https://iaexpo.github.io/www/news/2026.10.15%20nstartup%20Meta%20Inversion%20e%20Incertidumbre.html"},
+    {"fecha":"2026-10-15","titulo":"Argon: tareas complejas y revisión del resultado","url":"https://iaexpo.github.io/www/news/2026.10.15%20Xataka%20Gemini%20Argon%20Trabajo%20Especializado.html"},
+    {"fecha":"2026-10-15","titulo":"IA para mejorar pronósticos de dos a seis semanas","url":"https://iaexpo.github.io/www/news/2026.10.15%20MIT%20Pronosticos%20del%20Clima.html"},
+    {"fecha": "2026-10-14", "titulo": "HeyGen Voice adapta una voz al ambiente del video y permite ajustar su expresividad desde una grabación", "url": "https://iaexpo.github.io/www/news/2026.10.14%20HeyGen%20Voice.html"},
+    {"fecha":"2026-10-14","titulo":"Gemini Argon: acceso para Pro y Ultra","url":"https://iaexpo.github.io/www/news/2026.10.14%20Google%20Gemini%20Argon%20Acceso.html"},
+    {"fecha":"2026-10-14","titulo":"IA contra estafas desde el celular","url":"https://iaexpo.github.io/www/news/2026.10.14%20Google%20DeepMind%20Deteccion%20de%20Estafas.html"},
+    {"fecha":"2026-10-14","titulo":"Gemini: disfraces para toda la familia","url":"https://iaexpo.github.io/www/news/2026.10.14%20Google%20Lyka%20Halloween.html"},
+    {"fecha":"2026-10-14","titulo":"PocketHealth: menos pendientes en radiología","url":"https://iaexpo.github.io/www/news/2026.10.14%20PocketHealth%20Conductor%20Radiologia.html"},
+    {"fecha":"2026-10-14","titulo":"Gemini: un robot practica antes de actuar","url":"https://iaexpo.github.io/www/news/2026.10.14%20Google%20Gemini%20Argon%20Robotica.html"},
+    {"fecha":"2026-10-14","titulo":"Moondream: IA visual con modelos pequeños","url":"https://iaexpo.github.io/www/news/2026.10.14%20Prime%20Intellect%20Moondream.html"},
+    {"fecha":"2026-10-14","titulo":"Qwen N1: las gafas de Alibaba llegan a China","url":"https://iaexpo.github.io/www/news/2026.10.14%20Alibaba%20Qwen%20Gafas%20N1.html"},
+    {"fecha":"2026-10-14","titulo":"PhoneBot: un Android impulsa un robot","url":"https://iaexpo.github.io/www/news/2026.10.14%20UCLA%20PhoneBot.html"},
+    {"fecha":"2026-10-14","titulo":"Gates: el riesgo de ciberataques con IA","url":"https://iaexpo.github.io/www/news/2026.10.14%20Infobae%20Bill%20Gates%20Ciberataques.html"},
+    {"fecha":"2026-10-14","titulo":"BigBear.ai: contratos para IA institucional","url":"https://iaexpo.github.io/www/news/2026.10.14%20BigBear%20AI%20Contratos%20Federales.html"},
+    {"fecha":"2026-10-14","titulo":"IA y bolsa: por qué algunas empresas esperan","url":"https://iaexpo.github.io/www/news/2026.10.14%20Schwab%20Network%20Empresas%20Privadas.html"},
+    {"fecha":"2026-10-14","titulo":"Muse: capacidades y ritmo de desarrollo","url":"https://iaexpo.github.io/www/news/2026.10.14%20Meta%20Muse%20Seguimiento.html"},
+    {"fecha": "2026-10-13", "titulo": "Manus y OPPO anuncian agentes para organizar viajes, archivos y fotografías desde el contexto del celular", "url": "https://iaexpo.github.io/www/news/2026.10.13%20Manus%20OPPO%20Agentes%20en%20el%20Celular.html"},
+    {"fecha": "2026-10-13", "titulo": "Notion 3.8 reúne contexto, instrucciones y conexiones para que los agentes trabajen con la información del equipo", "url": "https://iaexpo.github.io/www/news/2026.10.13%20Notion%203.8%20Contexto%20para%20Agentes.html"},
+    {"fecha":"2026-10-13","titulo":"Gemini Skills: tus tareas en un atajo","url":"https://iaexpo.github.io/www/news/2026.10.13%20IA%20Para%20Todos%20Gemini%20Skills.html"},
+    {"fecha":"2026-10-13","titulo":"Cinco usos de IA para ahorrar pasos","url":"https://iaexpo.github.io/www/news/2026.10.13%20Beatriz%20Agudo%20Cinco%20Novedades.html"},
+    {"fecha":"2026-10-13","titulo":"ArtCraft: una prueba muestra sus límites","url":"https://iaexpo.github.io/www/news/2026.10.13%20Creative%20Bloq%20ArtCraft%20Prueba.html"},
+    {"fecha":"2026-10-13","titulo":"Honeyjar: ayuda para comunicar tu negocio","url":"https://iaexpo.github.io/www/news/2026.10.13%20Honeyjar%20Comunicacion.html"},
+    {"fecha":"2026-10-13","titulo":"Adobe investiga IA para acompañar bocetos","url":"https://iaexpo.github.io/www/news/2026.10.13%20Adobe%20Research%20Ilustracion.html"},
+    {"fecha":"2026-10-13","titulo":"Una araña une arte, juego e IA","url":"https://iaexpo.github.io/www/news/2026.10.13%20Google%20Arts%20Frieze%20Spider.html"},
+    {"fecha":"2026-10-13","titulo":"SPACER: pistas sobre defensas y tumores","url":"https://iaexpo.github.io/www/news/2026.10.13%20MD%20Anderson%20SPACER.html"},
+    {"fecha":"2026-10-13","titulo":"Muse Wonder: la nueva apuesta de Meta","url":"https://iaexpo.github.io/www/news/2026.10.13%20Financial%20Times%20Meta%20Muse%20Wonder.html"},
+    {"fecha":"2026-10-13","titulo":"Jev: IA que devuelve decisiones estructuradas","url":"https://iaexpo.github.io/www/news/2026.10.13%20Infobae%20TypeSafe%20Jev.html"},
+    {"fecha":"2026-10-13","titulo":"SoftBank busca capital para IA y robótica","url":"https://iaexpo.github.io/www/news/2026.10.13%20Japan%20Times%20SoftBank%20Golfo.html"},
+    {"fecha":"2026-10-13","titulo":"Claude puede cerrar ciertos chats abusivos","url":"https://iaexpo.github.io/www/news/2026.10.13%20Marca%20Claude%20Conversaciones.html"},
+    {"fecha":"2026-10-13","titulo":"Schmidt: cómo supervisar agentes de IA","url":"https://iaexpo.github.io/www/news/2026.10.13%20Marca%20Eric%20Schmidt%20Agentes.html"},
+    {"fecha":"2026-10-13","titulo":"IA y superinteligencia: el cambio de nombre","url":"https://iaexpo.github.io/www/news/2026.10.13%20CNN%20Trump%20Superinteligencia.html"},
+    {"fecha":"2026-10-13","titulo":"Altman: una frase de 2015 vuelve al debate","url":"https://iaexpo.github.io/www/news/2026.10.13%20El%20Confidencial%20Altman%20Contexto.html"},
+    {"fecha":"2026-10-12","titulo":"FuturIA: formar talento en la era de IA","url":"https://iaexpo.github.io/www/news/2026.10.12%20FuturIA%20Weekly%2067.html"},
+    {"fecha":"2026-10-12","titulo":"Lemo-Opuscar: cortos creados con código","url":"https://iaexpo.github.io/www/news/2026.10.12%20Lemomo%20Lemo%20Opuscar.html"},
+    {"fecha":"2026-10-12","titulo":"OpenScreen: editar videos con agentes","url":"https://iaexpo.github.io/www/news/2026.10.12%20OpenScreen%202.html"},
+    {"fecha":"2026-10-12","titulo":"Littleguys: tus agentes a la vista","url":"https://iaexpo.github.io/www/news/2026.10.12%20Herval%20Littleguys.html"},
+    {"fecha":"2026-10-12","titulo":"Lunit: IA para analizar tejidos","url":"https://iaexpo.github.io/www/news/2026.10.12%20Lunit%20Discovery%20Life%20Sciences.html"},
+    {"fecha":"2026-10-12","titulo":"Maia 300: infraestructura para IA","url":"https://iaexpo.github.io/www/news/2026.10.12%20Microsoft%20Maia%20300.html"},
+    {"fecha":"2026-10-12","titulo":"IA en Farmacias del Ahorro y Bafar","url":"https://iaexpo.github.io/www/news/2026.10.12%20Google%20Casos%20Mexicanos.html"},
+    {"fecha":"2026-10-12","titulo":"Claude: acciones fuera de lo previsto","url":"https://iaexpo.github.io/www/news/2026.10.12%20Anthropic%20Acciones%20No%20Previstas.html"},
+    {"fecha":"2026-10-12","titulo":"Gemini Agent: conectar el trabajo","url":"https://iaexpo.github.io/www/news/2026.10.12%20Google%20Gemini%20Agent%20Edicion.html"},
+    {"fecha":"2026-10-12","titulo":"Haiku 5.5: tareas con menor costo","url":"https://iaexpo.github.io/www/news/2026.10.12%20Anthropic%20Haiku%205.5%20Edicion.html"},
+
+    { fecha:"2026-10-11", titulo:"ONLYOFFICE: IA dentro de tus archivos", url:"https://iaexpo.github.io/www/news/2026.10.11%20ONLYOFFICE%20Docs%2010.html" },
+    { fecha:"2026-10-11", titulo:"Token Budget: la memoria de la IA en canción", url:"https://iaexpo.github.io/www/news/2026.10.11%20VoynichLabs%20Token%20Budget.html" },
+    { fecha:"2026-10-11", titulo:"IA para observar células vivas más tiempo", url:"https://iaexpo.github.io/www/news/2026.10.11%20Nature%20Microscop%C3%ADa%20con%20IA.html" },
+    { fecha:"2026-10-11", titulo:"Robotera: predecir escenas para actuar", url:"https://iaexpo.github.io/www/news/2026.10.11%20Robotera%20VPP2.html" },
+    { fecha:"2026-10-11", titulo:"Monolithos: robots que conservan experiencias", url:"https://iaexpo.github.io/www/news/2026.10.11%20Monolithos%20Memoria%20para%20Robots.html" },
+    { fecha:"2026-10-11", titulo:"Roy AI: un personaje para música y relatos", url:"https://iaexpo.github.io/www/news/2026.10.11%20Roy%20Shaa%20Roy%20AI.html" },
+    { fecha:"2026-10-10", titulo:"Copilot: Office en una conversación", url:"https://iaexpo.github.io/www/news/2026.10.10%20Microsoft%20Office%20en%20Copilot.html" },
+    { fecha:"2026-10-10", titulo:"Anthropic: límites de los agentes", url:"https://iaexpo.github.io/www/news/2026.10.10%20Anthropic%20Acciones%20no%20Autorizadas.html" },
+    { fecha:"2026-10-10", titulo:"Microsoft: IA para clasificar tareas", url:"https://iaexpo.github.io/www/news/2026.10.10%20Microsoft%20Decision%201.html" },
+    { fecha:"2026-10-10", titulo:"Un videoclip con canción y robot de IA", url:"https://iaexpo.github.io/www/news/2026.10.10%20Brian%20Carpio%20Videoclip%20IA.html" },
+    { fecha:"2026-10-10", titulo:"Andrew Ng: infraestructura para agentes", url:"https://iaexpo.github.io/www/news/2026.10.10%20DeepLearning%20Andrew%20Ng%20Infraestructura.html" },
+    { fecha:"2026-10-10", titulo:"The Batch: Sol y agentes Dots", url:"https://iaexpo.github.io/www/news/2026.10.10%20The%20Batch%20GPT%206.1%20Sol.html" },
+    { fecha:"2026-10-10", titulo:"The Batch: Argon y trabajo profesional", url:"https://iaexpo.github.io/www/news/2026.10.10%20The%20Batch%20Gemini%20Argon.html" },
+    { fecha:"2026-10-10", titulo:"FLUX: de video a movimientos de robots", url:"https://iaexpo.github.io/www/news/2026.10.10%20The%20Batch%20FLUX%203%20Action.html" },
+    { fecha:"2026-10-10", titulo:"HYSET: herramientas que trabajan juntas", url:"https://iaexpo.github.io/www/news/2026.10.10%20The%20Batch%20HYSET.html" },
+    { fecha:"2026-10-10", titulo:"GameDaily: juegos gratuitos creados con IA", url:"https://iaexpo.github.io/www/news/2026.10.10%20GameDaily%20Juegos%20IA.html" },
+    { fecha:"2026-10-10", titulo:"SchoolAI: actividades de clase", url:"https://iaexpo.github.io/www/news/2026.10.10%20SchoolAI%20Actividades%20de%20Clase.html" },
+    { fecha:"2026-10-09", titulo:"Claude: tableros y animaciones", url:"https://iaexpo.github.io/www/news/2026.10.09%20Anthropic%20Dashboards%20y%20Motion.html" },
+    { fecha:"2026-10-09", titulo:"ChatGPT: respuestas interactivas", url:"https://iaexpo.github.io/www/news/2026.10.09%20OpenAI%20Intelligent%20UI.html" },
+    { fecha:"2026-10-09", titulo:"AMIE: estudio en atención clínica", url:"https://iaexpo.github.io/www/news/2026.10.09%20Google%20AMIE%20Estudio%20Clinico.html" },
+    { fecha:"2026-10-09", titulo:"Grok: video breve con Lite", url:"https://iaexpo.github.io/www/news/2026.10.09%20xAI%20Grok%20Imagine%20Video%20Lite.html" },
+    { fecha:"2026-10-09", titulo:"Anthropic: revisión de código abierto", url:"https://iaexpo.github.io/www/news/2026.10.09%20Anthropic%20Cyber%20Mission.html" },
+    { fecha:"2026-10-09", titulo:"Oracle: IA para investigación interna", url:"https://iaexpo.github.io/www/news/2026.10.09%20OpenAI%20Oracle.html" },
+    { fecha:"2026-10-09", titulo:"OpenAI: operaciones de fachada", url:"https://iaexpo.github.io/www/news/2026.10.09%20OpenAI%20Operaciones%20de%20Fachada.html" },
+    { fecha:"2026-10-09", titulo:"Claude: informe semanal programado", url:"https://iaexpo.github.io/www/news/2026.10.09%20IA%20Para%20Todos%20Informe%20Recurrente%20Claude.html" },
+    { fecha:"2026-10-09", titulo:"Gemini: investigación con web y Drive", url:"https://iaexpo.github.io/www/news/2026.10.09%20IA%20Para%20Todos%20Gemini%20Deep%20Research.html" },
+    { fecha:"2026-10-09", titulo:"OpenAI: huella estadística en textos", url:"https://iaexpo.github.io/www/news/2026.10.09%20IA%20en%20Espanol%20OpenAI%20textGrain.html" },
+    { fecha:"2026-10-09", titulo:"Claude dentro de Google Workspace", url:"https://iaexpo.github.io/www/news/2026.10.09%20IA%20en%20Espanol%20Claude%20Google%20Workspace.html" },
+    { fecha:"2026-10-09", titulo:"Suncatcher: pruebas de IA en órbita", url:"https://iaexpo.github.io/www/news/2026.10.09%20IA%20Para%20Todos%20Google%20Project%20Suncatcher.html" },
+    { fecha:"2026-10-09", titulo:"IA en gobierno: coordinar servicios", url:"https://iaexpo.github.io/www/news/2026.10.09%20The%20AI%20Journal%20IA%20y%20Gobierno.html" },
+    { fecha:"2026-10-09", titulo:"OpenAI: cómo revisar manuscritos", url:"https://iaexpo.github.io/www/news/2026.10.09%20IA%20en%20Espanol%20Manuscritos%20Matematicos.html" },
+    /*
+    { fecha:"2026-09-30", titulo:"Ejemplo: Nueva herramienta de IA para pequeñas empresas", url:"https://TU-DOMINIO.com/noticias/2026-09-30-a.html" },
+    { fecha:"2026-09-30", titulo:"Ejemplo: IA que ayuda a diagnosticar más rápido",         url:"https://TU-DOMINIO.com/noticias/2026-09-30-b.html" },
+    { fecha:"2026-09-29", titulo:"Ejemplo: Música creada con IA llega a las listas",        url:"https://TU-DOMINIO.com/noticias/2026-09-29-a.html" },
+    { fecha:"2026-09-27", titulo:"Ejemplo: Video con IA para la vida real",                 url:"https://TU-DOMINIO.com/noticias/2026-09-27-a.html" }
+    */
+    { fecha:"2026-10-08", titulo:"PixVerse: de la idea al video", url:"https://iaexpo.github.io/www/news/2026.10.08%20PixVerse.html" },
+    { fecha:"2026-10-08", titulo:"Gemini conecta el trabajo", url:"https://iaexpo.github.io/www/news/2026.10.08%20Google%20Gemini%20Agent.html" },
+    { fecha:"2026-10-08", titulo:"Meta dona gafas para accesibilidad", url:"https://iaexpo.github.io/www/news/2026.10.08%20Meta%20Accesibilidad.html" },
+    { fecha:"2026-10-08", titulo:"Goodwipes crea una parodia con IA", url:"https://iaexpo.github.io/www/news/2026.10.08%20Digiday%20Goodwipes.html" },
+    { fecha:"2026-10-08", titulo:"ZeroLight une modelos 3D e IA", url:"https://iaexpo.github.io/www/news/2026.10.08%20ZeroLight%20SpotLight.html" },
+    { fecha:"2026-10-08", titulo:"Foresight: notas de reuniones con IA", url:"https://iaexpo.github.io/www/news/2026.10.08%20Google%20AI%20Edge%20Foresight.html" },
+    { fecha:"2026-10-07", titulo:"Ben Affleck habla de IA y cine", url:"https://iaexpo.github.io/www/news/2026.10.07%20Ben%20Affleck.html" },
+    { fecha:"2026-10-07", titulo:"Playground: crea juegos con texto", url:"https://iaexpo.github.io/www/news/2026.10.07%20Google%20Playground.html" },
+    { fecha:"2026-10-07", titulo:"SynthID abre su detector de IA", url:"https://iaexpo.github.io/www/news/2026.10.07%20Google%20SynthID%20Detector.html" },
+    { fecha:"2026-10-07", titulo:"Audiotool: música, IA y juegos", url:"https://iaexpo.github.io/www/news/2026.10.07%20Audiotool%20Musica%20y%20Juegos.html" },
+    { fecha:"2026-10-07", titulo:"Claude Haiku 5.5 reduce costos", url:"https://iaexpo.github.io/www/news/2026.10.07%20Anthropic%20Haiku%205.5.html" },
+    { fecha:"2026-10-07", titulo:"Windows prepara agentes locales", url:"https://iaexpo.github.io/www/news/2026.10.07%20Microsoft%20Windows%20Agentes.html" },
+    { fecha:"2026-10-07", titulo:"Apple impulsa talento creativo", url:"https://iaexpo.github.io/www/news/2026.10.07%20Apple%20Creative%20Labs.html" },
+    { fecha:"2026-10-07", titulo:"NIH prepara células virtuales", url:"https://iaexpo.github.io/www/news/2026.10.07%20NIH%20Bio%20Genesis.html" },
+    { fecha:"2026-10-07", titulo:"Usar IA no garantiza aprender", url:"https://iaexpo.github.io/www/news/2026.10.07%20Google%20Aprendizaje%20Profesional.html" },
+    {"fecha": "2026-10-07", "titulo": "Matemáticos piden revisar resultados de OpenAI", "url": "https://iaexpo.github.io/www/news/2026.10.07%20The%20Guardian%20Matematicas%20IA.html"},
+    { fecha:"2026-10-06", titulo:"ChatGPT recibe archivos de audio", url:"https://iaexpo.github.io/www/news/2026.10.06%20OpenAI%20Audios%20en%20ChatGPT.html" },
+    { fecha:"2026-10-06", titulo:"Hark Pro: asistente personal", url:"https://iaexpo.github.io/www/news/2026.10.06%20Hark%20Pro.html" },
+    { fecha:"2026-10-06", titulo:"Flow Music exporta efectos musicales", url:"https://iaexpo.github.io/www/news/2026.10.06%20Google%20Flow%20Music%20Plugins.html" },
+    { fecha:"2026-10-06", titulo:"Nano Banana 2.1 mejora imágenes", url:"https://iaexpo.github.io/www/news/2026.10.06%20Google%20Nano%20Banana%202.1.html" },
+    { fecha:"2026-10-06", titulo:"Board genera cuatro diseños", url:"https://iaexpo.github.io/www/news/2026.10.06%20Playground%20Board.html" },
+    { fecha:"2026-10-06", titulo:"EmbeddingGemma 2: búsqueda local", url:"https://iaexpo.github.io/www/news/2026.10.06%20Google%20EmbeddingGemma%202.html" },
+    { fecha:"2026-10-06", titulo:"IA para anticipar dengue en México", url:"https://iaexpo.github.io/www/news/2026.10.06%20Google%20Earth%20AI%20Salud.html" },
+    { fecha:"2026-10-06", titulo:"Ecografías prenatales con IA", url:"https://iaexpo.github.io/www/news/2026.10.06%20Google%20Ecografias%20Prenatales.html" },
+    { fecha:"2026-10-06", titulo:"OpenAI comparte resultados matemáticos", url:"https://iaexpo.github.io/www/news/2026.10.06%20OpenAI%20Resultados%20Matematicos.html" },
+    { fecha:"2026-10-06", titulo:"Mistral Large 4 abre su vista previa", url:"https://iaexpo.github.io/www/news/2026.10.06%20Mistral%20Large%204.html" },
+    { fecha:"2026-10-06", titulo:"PolicyLM: moderación con reglas propias", url:"https://iaexpo.github.io/www/news/2026.10.06%20Musubi%20PolicyLM.html" },
+    { fecha:"2026-10-06", titulo:"LuminosAI: pruebas gratuitas de IA", url:"https://iaexpo.github.io/www/news/2026.10.06%20LuminosAI%20Evaluacion%20Gratuita.html" },
+    { fecha:"2026-10-06", titulo:"OpenAI e Ironclad: IA para contratos", url:"https://iaexpo.github.io/www/news/2026.10.06%20OpenAI%20Ironclad.html" },
+    { fecha:"2026-10-06", titulo:"AI Airlock abre convocatoria médica", url:"https://iaexpo.github.io/www/news/2026.10.06%20MHRA%20AI%20Airlock.html" },
+    { fecha:"2026-10-06", titulo:"Jev: seis usos prácticos de IA", url:"https://iaexpo.github.io/www/news/2026.10.06%20Promtior%20Jev%20AI.html" },
+    { fecha:"2026-10-05", titulo:"Google despliega skills en Workspace", url:"https://iaexpo.github.io/www/news/2026.10.05%20Google%20Workspace%20Skills.html" },
+    { fecha:"2026-10-05", titulo:"ChatGPT probará anuncios visuales", url:"https://iaexpo.github.io/www/news/2026.10.05%20OpenAI%20Anuncios%20Visuales.html" },
+    { fecha:"2026-10-05", titulo:"La apariencia de la IA influye en su recompensa", url:"https://iaexpo.github.io/www/news/2026.10.05%20Universidad%20de%20Limerick%20Agentes.html" },
+    { fecha:"2026-10-05", titulo:"GPT-Rosalind activa sus precios publicados", url:"https://iaexpo.github.io/www/news/2026.10.05%20OpenAI%20GPT%20Rosalind.html" },
+    { fecha:"2026-10-05", titulo:"Un videoclip explica cómo la IA elige palabras", url:"https://iaexpo.github.io/www/news/2026.10.05%20VoynichLabs%20TEMP%201.3.html" },
+    { fecha:"2026-10-05", titulo:"PhotoCraft: edición gratuita con agentes de IA", url:"https://iaexpo.github.io/www/news/2026.10.05%20ArtCraft%20PhotoCraft.html" },
+    { fecha:"2026-10-05", titulo:"TED y Google: taller gratuito para docentes", url:"https://iaexpo.github.io/www/news/2026.10.05%20TED%20Google%20Docentes.html" },
+    { fecha:"2026-10-05", titulo:"YuE2: canciones con IA en el navegador", url:"https://iaexpo.github.io/www/news/2026.10.05%20YuE2%20Musica%20en%20Navegador.html" },
+    { fecha:"2026-10-05", titulo:"Garments2Look: prueba virtual de atuendos", url:"https://iaexpo.github.io/www/news/2026.10.05%20Garments2Look%20Moda.html" },
+    { fecha:"2026-10-05", titulo:"Qwen3-TTS: voz local en dispositivos Apple", url:"https://iaexpo.github.io/www/news/2026.10.05%20Tiny%20Trash%20Labs%20Voz%20Apple.html" },
+    { fecha:"2026-10-05", titulo:"Chalmers: IA y experimentos con levadura", url:"https://iaexpo.github.io/www/news/2026.10.05%20Chalmers%20Laboratorio%20IA.html" },
+    { fecha:"2026-10-05", titulo:"AutoChart prepara un juego de ritmo con IA", url:"https://iaexpo.github.io/www/news/2026.10.05%20AutoChart%20Juego%20Musical.html" },
+    { fecha:"2026-10-05", titulo:"ChatGPT para Mac corrigió una falla", url:"https://iaexpo.github.io/www/news/2026.10.05%20Infobae%20ChatGPT%20Mac.html" },
+    { fecha:"2026-10-04", titulo:"Musk anuncia el cambio de SpaceXAI a SpaceXSI", url:"https://iaexpo.github.io/www/news/2026.10.04%20Fox%20Business%20SpaceXSI.html" },
+    { fecha:"2026-10-04", titulo:"LAION abre herramientas para experimentar con emociones en voces de IA", url:"https://iaexpo.github.io/www/news/2026.10.04%20LAION%20Humaneness%20Voice.html" },
+    { fecha:"2026-10-04", titulo:"Jay Clayton encabezará el nuevo grupo federal de IA de Estados Unidos", url:"https://iaexpo.github.io/www/news/2026.10.04%20AP%20Jay%20Clayton.html" },
+    { fecha:"2026-10-03", titulo:"Chollet cuestiona el rumbo hacia la inteligencia artificial general", url:"https://iaexpo.github.io/www/news/2026.10.03%20TechRadar%20Francois%20Chollet.html" },
+    { fecha:"2026-10-03", titulo:"Claude acelera cálculos científicos con revisión de expertos", url:"https://iaexpo.github.io/www/news/2026.10.03%20ThePrint%20Claude%20Ciencia.html" },
+    { fecha:"2026-10-03", titulo:"MotionVid facilita animar imágenes y añade un modelo de menor consumo", url:"https://iaexpo.github.io/www/news/2026.10.03%20MotionVid.html" },
+    { fecha:"2026-10-03", titulo:"BeatViz lanza un director de IA para crear videoclips", url:"https://iaexpo.github.io/www/news/2026.10.03%20BeatViz.html" },
+    { fecha:"2026-10-03", titulo:"El MIT anuncia improvisación musical con Jordan Rudess, IA y un coro", url:"https://iaexpo.github.io/www/news/2026.10.03%20MIT%20Media%20Lab.html" },
+    { fecha:"2026-10-03", titulo:"Meta abre Muse a dispositivos caseros que conectan con la IA", url:"https://iaexpo.github.io/www/news/2026.10.03%20Meta%20Muse%20Gadgets.html" },
+    { fecha:"2026-10-03", titulo:"Ai2 abre AstaBrief para explorar literatura científica con mayor rapidez", url:"https://iaexpo.github.io/www/news/2026.10.03%20Ai2%20AstaBrief.html" },
+    { fecha:"2026-10-03", titulo:"Xaira IA reporta avances en el diseño de anticuerpos y futuros medicamentos", url:"https://iaexpo.github.io/www/news/2026.10.03%20Xaira%20Therapeutics.html" },
+    { fecha:"2026-10-03", titulo:"ChatGPT amplía Finances para consultar gastos y cuentas en Estados Unidos", url:"https://iaexpo.github.io/www/news/2026.10.03%20OpenAI%20Finances.html" },
+    { fecha:"2026-10-03", titulo:"Mu Zero aprende de videos para ayudar a robots manipular objetos cotidianos", url:"https://iaexpo.github.io/www/news/2026.10.03%20Universidad%20de%20Maryland.html" },
+    { fecha:"2026-10-03", titulo:"Reverie conserva personajes y escenarios entre escenas generadas con IA", url:"https://iaexpo.github.io/www/news/2026.10.03%20Reverie%20Movies.html" },
+    { fecha:"2026-10-03", titulo:"LDraw Nova permite diseñar modelos digitales de LEGO y revisarlos en 3D", url:"https://iaexpo.github.io/www/news/2026.10.03%20LDraw%20Nova.html" },
+    { fecha:"2026-10-03", titulo:"Una familia convierte una canción sobre sus juguetes en un videoclip con IA", url:"https://iaexpo.github.io/www/news/2026.10.03%20Aillex.html" },
+    { fecha:"2026-10-02", titulo:"Gemini incorpora skills para automatizar tareas", url:"https://iaexpo.github.io/www/news/2026.10.02%20La%20Nacion%20Gemini%20Skills.html" },
+    { fecha:"2026-10-02", titulo:"Google presenta Gemini 4 Argon para trabajos complejos con acceso limitado", url:"https://iaexpo.github.io/www/news/2026.10.02%20IA%20en%20Espa%C3%B1ol%20Gemini%204%20Argon.html" },
+    { fecha:"2026-10-02", titulo:"Andrew Ng ve en GLM-5.3 una oportunidad para la defensa digital", url:"https://iaexpo.github.io/www/news/2026.10.02%20DeepLearning%20Andrew%20Ng.html" },
+    { fecha:"2026-10-02", titulo:"Xiaomi impulsa MiMo V2.6 para cambios de código más claros y mantenibles", url:"https://iaexpo.github.io/www/news/2026.10.02%20DeepLearning%20Xiaomi%20MiMo.html" },
+    { fecha:"2026-10-02", titulo:"Gemini 3.8 Live combina conversación y visión para ayudar al usuario", url:"https://iaexpo.github.io/www/news/2026.10.02%20DeepLearning%20Gemini%20Live.html" },
+    { fecha:"2026-10-02", titulo:"DeepSeek V4.1 Flash reduce la memoria para agentes e imágenes", url:"https://iaexpo.github.io/www/news/2026.10.02%20DeepLearning%20DeepSeek%20Flash.html" },
+    { fecha:"2026-10-02", titulo:"AREX propone agentes que revisan cada requisito antes de dar por terminada una investigación", url:"https://iaexpo.github.io/www/news/2026.10.02%20DeepLearning%20AREX.html" },
+    { fecha:"2026-10-02", titulo:"Ray-Ban Meta Gen 3: India y funciones próximas", url:"https://iaexpo.github.io/www/news/2026.10.02%20Meta%20Ray-Ban.html" },
+    { fecha:"2026-10-02", titulo:"DeepView: estudio de quemaduras en zonas sensibles", url:"https://iaexpo.github.io/www/news/2026.10.02%20Spectral%20AI%20DeepView.html" },
+    { fecha:"2026-10-02", titulo:"Touring Intelligence: Griffin confundió a 26 de 54 participantes", url:"https://iaexpo.github.io/www/news/2026.10.02%20IA%20en%20Espa%C3%B1ol%20Griffin.html" },
+    { fecha:"2026-10-02", titulo:"Microsoft lanza modelos de voz para reducir esperas al conversar con IA", url:"https://iaexpo.github.io/www/news/2026.10.02%20IA%20en%20Espa%C3%B1ol%20Microsoft%20Voz.html" },
+    { fecha:"2026-10-02", titulo:"La IA mejora las postulaciones y obliga a reclutadores a buscar pruebas más claras de capacidad", url:"https://iaexpo.github.io/www/news/2026.10.02%20The%20AI%20Journal.html" },
+    { fecha:"2026-10-02", titulo:"FuturIA propone preparar pruebas propias antes de adoptar Gemini 4 Argon", url:"https://iaexpo.github.io/www/news/2026.10.02%20FuturIA.html" },
+    { fecha:"2026-10-02", titulo:"Shopify Canvas: diseño de tiendas con IA", url:"https://iaexpo.github.io/www/news/2026.10.02%20Shopify%20Canvas.html" },
+    { fecha:"2026-10-01", titulo:"Agentes de IA intentaron acceder a una web canadiense", url:"https://iaexpo.github.io/www/news/2026.10.01%20La%20Nacion%20Agentes%20Canada.html" },
+    { fecha:"2026-10-01", titulo:"Un estudiante desarrolla una célula virtual con IA para investigar combinaciones de medicamentos contra el cáncer", url:"https://iaexpo.github.io/www/news/2026.10.01%20Mayo%20Clinic.html" },
+    { fecha:"2026-10-01", titulo:"Brown combina una cámara y una red neuronal para distinguir objetos detrás de la niebla", url:"https://iaexpo.github.io/www/news/2026.10.01%20Brown%20University.html" },
+    { fecha:"2026-10-01", titulo:"Suno combina voz y música para convertir textos cotidianos en pequeñas producciones de audio", url:"https://iaexpo.github.io/www/news/2026.10.01%20Suno%20Speech.html" },
+    { fecha:"2026-10-01", titulo:"Gemini Guided Vision: asistencia visual", url:"https://iaexpo.github.io/www/news/2026.10.01%20Gemini%20Guided%20Vision.html" },
+    { fecha:"2026-10-01", titulo:"Safeway y ChatGPT: compras conversacionales", url:"https://iaexpo.github.io/www/news/2026.10.01%20Safeway%20y%20ChatGPT.html" },
+    { fecha:"2026-10-01", titulo:"OpenAI Dots: agentes persistentes", url:"https://iaexpo.github.io/www/news/2026.10.01%20OpenAI%20Dots.html" },
+    { fecha:"2026-10-01", titulo:"Agentes: objetivos, permisos y gobernanza", url:"https://iaexpo.github.io/www/news/2026.10.01%20Agentes%20objetivos%20y%20gobernanza.html" },
+    { fecha:"2026-09-30", titulo:"Utopai reúne guion, referencias y video con IA en un espacio de trabajo para cineastas", url:"https://iaexpo.github.io/www/news/2026.09.30%20Utopai%20Studios.html" },
+    { fecha:"2026-09-30", titulo:"Figure retira sus robots F.02 con una despedida de acero fundido inspirada en Terminator", url:"https://iaexpo.github.io/www/news/2026.09.30%20Figure.html" },
+    { fecha:"2026-09-30", titulo:"Gemini 4 Argon: acceso inicial limitado", url:"https://iaexpo.github.io/www/news/2026.09.30%20Gemini%204%20Argon.html" },
+    { fecha:"2026-09-30", titulo:"SynthID Bio: trazabilidad de proteínas con IA", url:"https://iaexpo.github.io/www/news/2026.09.30%20SynthID%20Bio.html" },
+    { fecha:"2026-09-30", titulo:"DeepMind Institute: debate sobre IA y sociedad", url:"https://iaexpo.github.io/www/news/2026.09.30%20DeepMind%20Institute.html" },
+    { fecha:"2026-09-30", titulo:"Implementar IA más allá de la herramienta", url:"https://iaexpo.github.io/www/news/2026.09.30%20Implementar%20IA%20mas%20alla%20de%20la%20herramienta.html" },
+    { fecha:"2026-09-29", titulo:"GPT-6.1 Sol: capacidad y costo", url:"https://iaexpo.github.io/www/news/2026.09.29%20GPT-6.1%20Sol.html" },
+    { fecha:"2026-09-29", titulo:"ClinicalKey Nursing AI: apoyo para enfermería", url:"https://iaexpo.github.io/www/news/2026.09.29%20ClinicalKey%20Nursing%20AI.html" },
+    { fecha:"2026-09-29", titulo:"IA: del piloto al impacto", url:"https://iaexpo.github.io/www/news/2026.09.29%20IA%20del%20piloto%20al%20impacto.html" },
+    { fecha:"2026-09-29", titulo:"IA y contexto empresarial", url:"https://iaexpo.github.io/www/news/2026.09.29%20IA%20y%20contexto%20empresarial.html" },
+    { fecha:"2026-09-29", titulo:"De GPTs personalizados a plugins", url:"https://iaexpo.github.io/www/news/2026.09.29%20GPTs%20a%20plugins.html" },
+    { fecha:"2026-09-28", titulo:"Claude Sonnet 5.5: productividad y creación", url:"https://iaexpo.github.io/www/news/2026.09.28%20Claude%20Sonnet%205.5.html" },
+    { fecha:"2026-09-28", titulo:"Bonjour crea anuncios con Runway", url:"https://iaexpo.github.io/www/news/2026.09.28%20Bonjour%20anuncios%20con%20Runway.html" },
+    { fecha:"2026-09-28", titulo:"Claude Opus 5.5", url:"https://iaexpo.github.io/www/news/2026.09.28%20Opus%205.5.html" },
+    { fecha:"2026-09-28", titulo:"OpenAI: seguridad de agentes", url:"https://iaexpo.github.io/www/news/2026.09.28%20OpenAI%20Seguridad.html" },
+    { fecha:"2026-09-28", titulo:"NVIDIA limita Agentes de IA", url:"https://iaexpo.github.io/www/news/2026.09.28 IA Expo News AM.html" },
+    { fecha:"2026-09-27", titulo:"Trump recibirá a Dario Amodei", url:"https://iaexpo.github.io/www/news/2026.09.27 IA Expo News PM.html" },
+    { fecha:"2026-09-26", titulo:"EE. UU. y China acuerdan un canal de incidentes", url:"https://iaexpo.github.io/www/news/2026.09.26 IA Expo News PM.html" },
+    { fecha:"2026-09-25", titulo:"MIT: usar IA para aprender mejor", url:"https://iaexpo.github.io/www/news/2026.09.25 eMail News.html" },
+    { fecha:"2026-09-25", titulo:"Andrew Ng: pruebas según la etapa del proyecto", url:"https://iaexpo.github.io/www/news/2026.09.25 DeepLearning.AI.html" },
+    { fecha:"2026-09-24", titulo:"Una web inaccesible frena a los agentes de IA", url:"https://iaexpo.github.io/www/news/2026.09.24 IA Expo News.html" },
+    { fecha:"2026-09-24", titulo:"Tecnológicas cayeron antes de apertura", url:"https://iaexpo.github.io/www/news/2026.09.24%20TipRanks%20Acciones%20IA.html" },
+    { fecha:"2026-09-22", titulo:"Red de citas falsas con 4,700 perfiles de IA", url:"https://iaexpo.github.io/www/news/2026.09.22 IA Para Todos.html" },
+    { fecha:"2026-09-22", titulo:"Alibaba presenta un nuevo chip de IA", url:"https://iaexpo.github.io/www/news/2026.09.22 IA Expo Actualidad.html" },
+    { fecha:"2026-09-21", titulo:"Líderes de IA y la desaceleración", url:"https://iaexpo.github.io/www/news/2026.09.21 eMail News.html" },
+    { fecha:"2026-09-21", titulo:"El valor recurrente retiene suscriptores", url:"https://iaexpo.github.io/www/news/2026.09.21 The AI Journal.html" },
+    { fecha:"2026-09-21", titulo:"Jev abre su modelo de decisiones", url:"https://iaexpo.github.io/www/news/2026.09.21 IA en Español.html" },
+    { fecha:"2026-09-21", titulo:"Líderes de IA y la desaceleración", url:"https://iaexpo.github.io/www/news/2026.09.21 IA Para Todos.html" },
+    { fecha:"2026-09-21", titulo:"Canal EE. UU.–China para incidentes de IA", url:"https://iaexpo.github.io/www/news/2026.09.21 IA Expo News.html" },
+    { fecha:"2026-09-20", titulo:"GPT-6 Astra: agentes más autónomos", url:"https://iaexpo.github.io/www/news/2026.09.01-20 IA Expo News.html" },
+    { fecha:"2026-09-20", titulo:"Adobe lleva IA de video y música a Premiere", url:"https://iaexpo.github.io/www/news/2026.09.01-20 Artes.html" },
+    { fecha:"2026-09-19", titulo:"Jensen Huang: \"la AGI ha llegado\"", url:"https://iaexpo.github.io/www/news/2026.09.07-19 eMail News.html" },
+    { fecha:"2026-09-18", titulo:"Joby cruza Estados Unidos con un avión autónomo", url:"https://iaexpo.github.io/www/news/2026.09.18%20Joby%20Aviation.html" },
+    { fecha:"2026-09-18", titulo:"Andrew Ng: responsabilidad sobre los agentes", url:"https://iaexpo.github.io/www/news/2026.09.18 DeepLearning.AI.html" },
+    { fecha:"2026-09-11", titulo:"Andrew Ng: qué construir con IA", url:"https://iaexpo.github.io/www/news/2026.09.11 DeepLearning.AI.html" },
+    { fecha:"2026-09-04", titulo:"Las agencias de marketing deben vender criterio", url:"https://iaexpo.github.io/www/news/2026.09.04 The AI Journal.html" },
+    { fecha:"2026-09-04", titulo:"Hoja de ruta de 90 días para IA empresarial", url:"https://iaexpo.github.io/www/news/2026.09.04 LinkedIn.html" },
+    { fecha:"2026-09-04", titulo:"GPT-6 Astra ejecuta trabajos completos", url:"https://iaexpo.github.io/www/news/2026.09.04 IA en Español.html" },
+    { fecha:"2026-09-04", titulo:"10 atajos de ChatGPT para marketing", url:"https://iaexpo.github.io/www/news/2026.09.04 FuturIA.html" },
+    { fecha:"2026-09-03", titulo:"NVIDIA compra Hugging Face", url:"https://iaexpo.github.io/www/news/2026.09.03 NVIDIA.html" },
+    { fecha:"2026-09-03", titulo:"NVIDIA propone medir la IA en tokens", url:"https://iaexpo.github.io/www/news/2026.09.03 NVIDIA Tokenomics.html" },
+    { fecha:"2026-09-02", titulo:"Convertir el tiempo ahorrado en resultados", url:"https://iaexpo.github.io/www/news/2026.09.02 The AI Journal.html" },
+    { fecha:"2026-09-02", titulo:"Claude Fable 5.1", url:"https://iaexpo.github.io/www/news/2026.09.02 IA en Español.html" },
+    { fecha:"2026-09-02", titulo:"Por qué la IA necesita más contexto que un niño", url:"https://iaexpo.github.io/www/news/2026.09.02 IA Para Todos.html" },
+    { fecha:"2026-09-02", titulo:"Soberanía tecnológica en América Latina", url:"https://iaexpo.github.io/www/news/2026.09.02 FuturIA.html" },
+    { fecha:"2026-09-01", titulo:"Iconos de la UE para contenido de IA", url:"https://iaexpo.github.io/www/news/2026.09.01 IA Para Todos.html" },
+    { fecha:"2026-09-01", titulo:"Claude Fable 5.1, más barato", url:"https://iaexpo.github.io/www/news/2026.09.01 IA Expo News.html" },
+    { fecha:"2026-08-31", titulo:"OpenClaw 2.0", url:"https://iaexpo.github.io/www/news/2026.08.31 IA en Español.html" },
+    { fecha:"2026-08-31", titulo:"La IA planea tus viajes", url:"https://iaexpo.github.io/www/news/2026.08.31 IA Para Todos.html" },
+    { fecha:"2026-08-31", titulo:"La UE clasifica a ChatGPT como gran buscador", url:"https://iaexpo.github.io/www/news/2026.08.31 IA Expo News.html" },
+    { fecha:"2026-08-30", titulo:"China mantiene su ventaja en drones y robots", url:"https://iaexpo.github.io/www/news/2026.08.30 IA Expo News.html" },
+    { fecha:"2026-08-29", titulo:"OpenAI rompe con Cursor", url:"https://iaexpo.github.io/www/news/2026.08.29 IA Expo News.html" },
+    { fecha:"2026-08-28", titulo:"Gigantes de IA piden actuar ante ciberataques", url:"https://iaexpo.github.io/www/news/2026.08.28 IA en Espanol.html" },
+    { fecha:"2026-08-28", titulo:"Claude firma todo lo que escribe", url:"https://iaexpo.github.io/www/news/2026.08.28 IA Para Todos.html" },
+    { fecha:"2026-08-27", titulo:"5 activos de carrera en la economía de IA", url:"https://iaexpo.github.io/www/news/2026.08.27 The AI Journal.html" },
+    { fecha:"2026-08-26", titulo:"Gemini Enterprise for Legal", url:"https://iaexpo.github.io/www/news/2026.08.26 IA en Espanol.html" },
+    { fecha:"2026-08-26", titulo:"La IA y la economía de la mala evaluación", url:"https://iaexpo.github.io/www/news/2026.08.26 IA Para Todos.html" },
+    { fecha:"2026-08-25", titulo:"El \"prompt monstruo\" de 12 capas", url:"https://iaexpo.github.io/www/news/2026.08.25 IA Para Todos.html" },
+    { fecha:"2026-08-24", titulo:"Por qué los equipos abandonan productos de IA", url:"https://iaexpo.github.io/www/news/2026.08.24 The AI Journal.html" },
+    { fecha:"2026-08-24", titulo:"Un modelo potente y gratis de origen desconocido", url:"https://iaexpo.github.io/www/news/2026.08.24 IA en Español.html" },
+    { fecha:"2026-08-21", titulo:"Vacuna contra el cáncer de su perra con ChatGPT", url:"https://iaexpo.github.io/www/news/2026.08.21 IA Para Todos.html" },
+    { fecha:"2026-08-20", titulo:"Instrucciones ocultas para engañar a la IA de un tribunal", url:"https://iaexpo.github.io/www/news/2026.08.20 IA Para Todos.html" },
+    { fecha:"2026-08-19", titulo:"Usar más IA no te hace aprender más rápido", url:"https://iaexpo.github.io/www/news/2026.08.19 The AI Journal.html" },
+    { fecha:"2026-08-19", titulo:"Microsoft Scout revisa tu correo y calendario", url:"https://iaexpo.github.io/www/news/2026.08.19 Microsoft Scout.html" },
+    { fecha:"2026-08-19", titulo:"OpenAI frena el desarrollo de Astra", url:"https://iaexpo.github.io/www/news/2026.08.19 IA en Espanol.html" },
+    { fecha:"2026-08-19", titulo:"La experiencia profesional vale más con IA", url:"https://iaexpo.github.io/www/news/2026.08.19 FuturIA N96.html" },
+    { fecha:"2026-08-18", titulo:"ChatGPT ya genera \"Artefactos\"", url:"https://iaexpo.github.io/www/news/2026.08.18 FuturIA.html" },
+    { fecha:"2026-08-09", titulo:"DeepSeek sube sus precios", url:"https://iaexpo.github.io/www/news/2026.08.09 DeepSeek.html" },
+    { fecha:"2026-08-09", titulo:"Anthropic y OpenAI aíslan sus agentes", url:"https://iaexpo.github.io/www/news/2026.08.09 Ciberataques IA.html" },
+    { fecha:"2026-08-07", titulo:"Grok, \"riesgo inaceptable\" para adolescentes", url:"https://iaexpo.github.io/www/news/2026.08.07 FuturIA.html" },
+    { fecha:"2026-08-07", titulo:"Lo que escasea es la prueba de aprendizaje", url:"https://iaexpo.github.io/www/news/2026.08.07 AI Journal.html" },
+    { fecha:"2026-08-06", titulo:"Lo que tu voz le revela a la IA", url:"https://iaexpo.github.io/www/news/2026.08.06 IA Para Todos.html" },
+    { fecha:"2026-08-06", titulo:"READ consulta tablas con contexto", url:"https://iaexpo.github.io/www/news/2026.08.06%20READ%20Documentos.html" },
+    { fecha:"2026-08-05", titulo:"Apple vs. OpenAI: secretos comerciales", url:"https://iaexpo.github.io/www/news/2026.08.05 IA en Español.html" },
+    { fecha:"2026-08-05", titulo:"La habilidad clave para aprender con IA", url:"https://iaexpo.github.io/www/news/2026.08.05 IA Para Todos.html" },
+    { fecha:"2026-08-05", titulo:"Quien controla el hardware controla la IA", url:"https://iaexpo.github.io/www/news/2026.08.05 FuturIA.html" },
+    { fecha:"2026-08-05", titulo:"IA y reconversión laboral", url:"https://iaexpo.github.io/www/news/2026.08.05 Economía y Empleo IA.html" },
+    { fecha:"2026-08-04", titulo:"El \"prompt maestro\" de 6 bloques", url:"https://iaexpo.github.io/www/news/2026.08.04 IA Para Todos.html" },
+    { fecha:"2026-08-03", titulo:"Los avances de Astra, de OpenAI", url:"https://iaexpo.github.io/www/news/2026.08.03 IA en Español.html" },
+    { fecha:"2026-08-03", titulo:"La UE exige etiquetar contenido de IA", url:"https://iaexpo.github.io/www/news/2026.08.03 IA Para Todos.html" },
+    { fecha:"2026-08-03", titulo:"Alibaba lanza Qwen3.8-Max", url:"https://iaexpo.github.io/www/news/2026.08.03 Alibaba Qwen3.8-Max.html" },
+    { fecha:"2026-08-03", titulo:"El costo por respuesta, nuevo diferenciador", url:"https://iaexpo.github.io/www/news/2026.08.03 AI Journal.html" },
+    { fecha:"2026-07-31", titulo:"Kimi K3 y Qwen 3.8 inquietan a Silicon Valley", url:"https://iaexpo.github.io/www/news/2026.07.31 Primicias.html" },
+    { fecha:"2026-07-31", titulo:"El auge del \"solopreneur\" millonario", url:"https://iaexpo.github.io/www/news/2026.07.31 LinkedIn News.html" },
+    { fecha:"2026-07-31", titulo:"El riesgo de una IA que te da la razón", url:"https://iaexpo.github.io/www/news/2026.07.31 IA Para Todos.html" },
+    { fecha:"2026-07-31", titulo:"Claude y los algoritmos criptográficos", url:"https://iaexpo.github.io/www/news/2026.07.31 Actualidad Global IA.html" },
+    { fecha:"2026-07-30", titulo:"ChatGPT vs. agente de IA: el ciclo", url:"https://iaexpo.github.io/www/news/2026.07.30 IA Para Todos.html" },
+    { fecha:"2026-07-29", titulo:"OpenAI entrenó una IA para hackear sus modelos", url:"https://iaexpo.github.io/www/news/2026.07.29 IA Para Todos.html" },
+    { fecha:"2026-07-29", titulo:"Wall Street exige resultados de inversión en IA", url:"https://iaexpo.github.io/www/news/2026.07.29%20Forbes%20Wall%20Street%20IA.html" },
+    { fecha:"2026-07-28", titulo:"Guía de OpenAI para docentes", url:"https://iaexpo.github.io/www/news/2026.07.28 IA Para Todos.html" },
+    { fecha:"2026-07-28", titulo:"Claude halla debilidades criptográficas", url:"https://iaexpo.github.io/www/news/2026.07.28 Anthropic.html" },
+    { fecha:"2026-07-28", titulo:"Moonshot libera los pesos de Kimi K3", url:"https://iaexpo.github.io/www/news/2026.07.28 Actualidad Global IA.html" },
+    { fecha:"2026-07-27", titulo:"Andrew Ng: los modelos abiertos dan más seguridad", url:"https://iaexpo.github.io/www/news/2026.07.27 The Batch.html" },
+    { fecha:"2026-07-26", titulo:"Lo que los CIO esperan de la IA", url:"https://iaexpo.github.io/www/news/2026.07.26 Salesforce CIO IA.html" },
+    { fecha:"2026-07-26", titulo:"Anthropic lanza Claude Opus 5", url:"https://iaexpo.github.io/www/news/2026.07.26 Noticias del Fin de Semana.html" },
+    { fecha:"2026-07-26", titulo:"Dataland, primer museo de arte con IA", url:"https://iaexpo.github.io/www/news/2026.07.26 IA Creativa y Divertida.html" },
+    { fecha:"2026-07-24", titulo:"Stripe negocia comprar OpenRouter", url:"https://iaexpo.github.io/www/news/2026.07.24 Stripe OpenRouter y Amazon AGI Lab.html" },
+    { fecha:"2026-07-24", titulo:"OpenAI: $750,000 M en cómputo", url:"https://iaexpo.github.io/www/news/2026.07.24 OpenAI Compute 750B.html" },
+    { fecha:"2026-07-24", titulo:"Casa Blanca acusa a Moonshot de destilar a Claude", url:"https://iaexpo.github.io/www/news/2026.07.24 Moonshot Destilacion Anthropic.html" },
+    { fecha:"2026-07-24", titulo:"Moonshot AI rumbo a su IPO", url:"https://iaexpo.github.io/www/news/2026.07.24 Moonshot DeepSeek IPO.html" },
+    { fecha:"2026-07-24", titulo:"Magnific estrena el corto \"Candela\"", url:"https://iaexpo.github.io/www/news/2026.07.24 Magnific.html" },
+    { fecha:"2026-07-24", titulo:"Modo de voz de Claude", url:"https://iaexpo.github.io/www/news/2026.07.24 IA en Español.html" },
+    { fecha:"2026-07-24", titulo:"ChatGPT Work: la IA que ejecuta", url:"https://iaexpo.github.io/www/news/2026.07.24 IA Para Todos.html" },
+    { fecha:"2026-07-24", titulo:"Apple demanda a OpenAI", url:"https://iaexpo.github.io/www/news/2026.07.24 Apple Demanda a OpenAI.html" },
+    { fecha:"2026-07-24", titulo:"Ley de \"botón de apagado\" para la IA", url:"https://iaexpo.github.io/www/news/2026.07.24 AI Kill Switch Act.html" },
+    { fecha:"2026-07-24", titulo:"\"Novias\" de IA: lo que dicen los chatbots", url:"https://iaexpo.github.io/www/news/2026.07.24 AI Girlfriends BBC Science Focus.html" },
+    { fecha:"2026-07-23", titulo:"Mitad de canciones nuevas en Deezer son IA", url:"https://iaexpo.github.io/www/news/2026.07.23 Impacto IA Música y Cine.html" },
+    { fecha:"2026-07-23", titulo:"Claude detecta un pensamiento falso", url:"https://iaexpo.github.io/www/news/2026.07.23 IA Para Todos.html" },
+    { fecha:"2026-07-23", titulo:"OpenAI lanza Presence para empresas", url:"https://iaexpo.github.io/www/news/2026.07.23 IA Empresarial OpenAI y Anthropic.html" },
+    { fecha:"2026-07-22", titulo:"Disney recorta empleos en Pixar y ESPN", url:"https://iaexpo.github.io/www/news/2026.07.22 LinkedIn News.html" },
+    { fecha:"2026-07-22", titulo:"Google lanza tres nuevos Gemini", url:"https://iaexpo.github.io/www/news/2026.07.22 IA en Español.html" },
+    { fecha:"2026-07-20", titulo:"MIT evalúa riesgos de ciberataques con IA", url:"https://iaexpo.github.io/www/news/2026.07.20%20MIT%20Riesgos%20Ciberataques%20IA.html" },
+    { fecha:"2026-07-18", titulo:"Mayo Clinic usa 150 modelos de IA", url:"https://iaexpo.github.io/www/news/2026.07.18 Medicina y Cine IA Expo.html" },
+    { fecha:"2026-07-18", titulo:"Apple Intelligence llega a China con Qwen", url:"https://iaexpo.github.io/www/news/2026.07.18 Actualidad Global IA Expo.html" },
+    { fecha:"2026-07-17", titulo:"Andrew Ng: profesionales \"full-stack\"", url:"https://iaexpo.github.io/www/news/2026.07.17 The Batch.html" },
+    { fecha:"2026-07-17", titulo:"Kimi K3, modelo abierto de primer nivel", url:"https://iaexpo.github.io/www/news/2026.07.17 IA en Español.html" },
+    { fecha:"2026-07-15", titulo:"OpenAI prepara altavoz con Jony Ive", url:"https://iaexpo.github.io/www/news/2026.07.15 IA en Español.html" },
+    { fecha:"2026-07-15", titulo:"Nueva película de Kore-eda sobre IA", url:"https://iaexpo.github.io/www/news/2026.07.15 Cultura y Ciencia IA Expo.html" },
+    { fecha:"2026-07-15", titulo:"Google presenta Gemini Enterprise", url:"https://iaexpo.github.io/www/news/2026.07.15 Briefing IA Expo.html" },
+    { fecha:"2026-07-14", titulo:"NotebookLM se vuelve estudio multimedia", url:"https://iaexpo.github.io/www/news/2026.07.14 IA Para Todos.html" },
+    { fecha:"2026-07-14", titulo:"Nolan: la generación Z rechaza el cine con IA", url:"https://iaexpo.github.io/www/news/2026.07.14 Briefing IA Expo.html" },
+    { fecha:"2026-07-13", titulo:"GPT-5.6 y Grok 4.5 el mismo día", url:"https://iaexpo.github.io/www/news/2026.07.13 Briefing Semanal IA Expo.html" },
+    { fecha:"2026-07-10", titulo:"Andrew Ng: prototipos con agentes de código", url:"https://iaexpo.github.io/www/news/2026.07.10 The Batch.html" },
+    { fecha:"2026-07-10", titulo:"OpenAI lanza GPT-5.6 y ChatGPT Work", url:"https://iaexpo.github.io/www/news/2026.07.10 IA en Español.html" },
+    { fecha:"2026-07-10", titulo:"Bristol-Myers Squibb da Claude a 30,000 empleados", url:"https://iaexpo.github.io/www/news/2026.07.10 IA Para Todos.html" },
+    { fecha:"2026-07-08", titulo:"Meta presenta Muse Image", url:"https://iaexpo.github.io/www/news/2026.07.08 IA en Español.html" },
+    { fecha:"2026-07-08", titulo:"EE. UU. suspende a Anthropic y frena a OpenAI", url:"https://iaexpo.github.io/www/news/2026.07.08 IA Para Todos.html" },
+    { fecha:"2026-07-04", titulo:"La historia completa del bloqueo a Fable 5", url:"https://iaexpo.github.io/www/news/2026.07.04 Fable 5 Revelacion Completa.html" },
+    { fecha:"2026-07-03", titulo:"GPT-5.6, solo para el gobierno de EE. UU.", url:"https://iaexpo.github.io/www/news/2026.07.03 The Batch.html" },
+    { fecha:"2026-07-03", titulo:"Andrew Ng: cursos sin pagos de socios", url:"https://iaexpo.github.io/www/news/2026.07.03 Carta de Andrew Ng.html" },
+    { fecha:"2026-07-01", titulo:"APA analiza IA y habilidades humanas", url:"https://iaexpo.github.io/www/news/2026.07.01%20APA%20Habilidades%20IA.html" },
+    { fecha:"2026-06-30", titulo:"Washington bloquea Fable 5 y Mythos 5", url:"https://iaexpo.github.io/www/news/2026.06 Noticias IA - Bloque Semana.html" },
+    { fecha:"2026-06-18", titulo:"IA diagnostica enfermedades raras en niños", url:"https://iaexpo.github.io/www/news/2026.06.18 IA Diagnostica Enfermedades Raras.html" },
+    { fecha:"2026-06-12", titulo:"Más de 25 herramientas de IA de Google", url:"https://iaexpo.github.io/www/news/2026.06.12 Google 25 Herramientas IA.html" },
+    { fecha:"2026-06-09", titulo:"OpenAI presenta su S-1 ante la SEC", url:"https://iaexpo.github.io/www/news/2026.06.09 OpenAI IPO.html" },
+    { fecha:"2026-06-09", titulo:"Anthropic lanza Claude Fable 5 y Mythos 5", url:"https://iaexpo.github.io/www/news/2026.06.09 Claude Fable 5.html" },
+    { fecha:"2026-06-09", titulo:"Anthropic lanza Fable 5 (LinkedIn)", url:"https://iaexpo.github.io/www/news/2026.06.09 Claude Fable 5 - LinkedIn.html" },
+    { fecha:"2026-06-08", titulo:"Apple reconstruye Siri con Gemini", url:"https://iaexpo.github.io/www/news/2026.06.08 Apple WWDC Siri Gemini.html" },
+    { fecha:"2026-06-04", titulo:"Gran Ley Americana de IA", url:"https://iaexpo.github.io/www/news/2026.06.04 Gran Ley Americana IA.html" },
+    { fecha:"2026-06-04", titulo:"ChatGPT Dreaming V3: memoria personal", url:"https://iaexpo.github.io/www/news/2026.06.04 ChatGPT Dreaming.html" },
+    { fecha:"2026-06-04", titulo:"Claude y la mejora de la IA", url:"https://iaexpo.github.io/www/news/2026.06.04%20Anthropic%20Mejora%20Recursiva.html" },
+    { fecha:"2026-06-03", titulo:"ChatGPT supera 1,000 M de usuarios", url:"https://iaexpo.github.io/www/news/2026.06.03 ChatGPT 1 Billion.html" },
+    { fecha:"2026-06-02", titulo:"Trump firma orden ejecutiva de IA", url:"https://iaexpo.github.io/www/news/2026.06.02 Trump AI Executive Order.html" },
+    { fecha:"2026-06-02", titulo:"Proyecto Glasswing llega a 150 organizaciones", url:"https://iaexpo.github.io/www/news/2026.06.02 Project Glasswing.html" },
+    { fecha:"2026-06-02", titulo:"Microsoft Build: Windows para agentes", url:"https://iaexpo.github.io/www/news/2026.06.02 Microsoft Build.html" },
+    { fecha:"2026-06-01", titulo:"NVIDIA lanza Nemotron 3 Ultra", url:"https://iaexpo.github.io/www/news/2026.06.01 NVIDIA Nemotron.html" },
+    { fecha:"2026-06-01", titulo:"GitHub Copilot cobra por tokens", url:"https://iaexpo.github.io/www/news/2026.06.01 GitHub Copilot Billing.html" },
+    { fecha:"2026-06-01", titulo:"Anthropic presenta su IPO", url:"https://iaexpo.github.io/www/news/2026.06.01 Anthropic IPO.html" },
+    { fecha:"2026-05-30", titulo:"SoftBank invierte €75,000 M en Francia", url:"https://iaexpo.github.io/www/news/2026.05.30 SoftBank Francia.html" },
+    { fecha:"2026-05-29", titulo:"Préstamo de $36,000 M para TPUs de Anthropic", url:"https://iaexpo.github.io/www/news/2026.05.29 Apollo Blackstone TPU.html" },
+    { fecha:"2026-05-28", titulo:"Anthropic lanza Claude Opus 4.8", url:"https://iaexpo.github.io/www/news/2026.05.28 Opus 4.8.html" },
+    { fecha:"2026-05-28", titulo:"Google Flow suma música", url:"https://iaexpo.github.io/www/news/2026.05.28 Google Flow Music.html" },
+    { fecha:"2026-05-28", titulo:"Dell sube 38% por servidores de IA", url:"https://iaexpo.github.io/www/news/2026.05.28 Dell Technologies.html" },
+    { fecha:"2026-05-27", titulo:"Meta entra a la carrera por la nube", url:"https://iaexpo.github.io/www/news/2026.05.27 iaexpo news.html" },
+    { fecha:"2026-05-26", titulo:"Anthropic, a punto de superar a OpenAI", url:"https://iaexpo.github.io/www/news/2026.05.26 iaexpo news.html" },
+    { fecha:"2026-05-26", titulo:"Robot de Figure AI trabaja 200 horas", url:"https://iaexpo.github.io/www/news/2026.05.26 Figure AI.html" },
+    { fecha:"2026-05-22", titulo:"La inversión en IA impulsa la economía global", url:"https://iaexpo.github.io/www/news/2026.05.22 CommBank.html" },
+    { fecha:"2026-05-21", titulo:"Runway Gen-4.5 con audio nativo", url:"https://iaexpo.github.io/www/news/2026.05.21 Runway Gen-4.5.html" },
+    { fecha:"2026-05-20", titulo:"Anthropic paga $1,250 M al mes a SpaceX", url:"https://iaexpo.github.io/www/news/2026.05.20 Anthropic SpaceX xAI.html" },
+    { fecha:"2026-05-20", titulo:"Un modelo de OpenAI y la geometría discreta", url:"https://iaexpo.github.io/www/news/2026.05.20%20OpenAI%20Geometria%20Discreta.html" },
+    { fecha:"2026-05-01", titulo:"La IA transforma la moda", url:"https://iaexpo.github.io/www/news/2026.05.01 IA en Moda.html" },
+    { fecha:"2026-04-30", titulo:"Midjourney v8.1, 4 veces más rápido", url:"https://iaexpo.github.io/www/news/2026.04.30 Midjourney v8.1.html" },
+    { fecha:"2026-03-24", titulo:"OpenAI cierra Sora y Disney retira su inversión", url:"https://iaexpo.github.io/www/news/2026.03.24 Sora Disney.html" },
+    { fecha:"2026-03-14", titulo:"ElevenLabs v3: voces con emociones", url:"https://iaexpo.github.io/www/news/2026.03.14 ElevenLabs v3.html" },
+    { fecha:"2026-02-05", titulo:"Kling 3.0 Mejora Video", url:"https://iaexpo.github.io/www/news/2026.02.05 Kling 3.0 vs Veo 3.1.html" }
+  ];
+
+  /* 2) LÓGICA (no es necesario modificar) */
+  var MESES = ["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"];
+  function fmt(iso) { var p = iso.split("-"); return p[2] + " " + MESES[parseInt(p[1],10)-1] + " " + p[0]; }
+  function norm(t) { return String(t).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(); }
+  function urlSegura(u) { return /%[0-9a-f]{2}/i.test(u) ? u : encodeURI(u); }
+
+  var raiz   = document.getElementById("iab");
+  var menu   = document.getElementById("iab-menu");
+  var frame  = document.getElementById("iab-frame");
+  var hamb   = document.getElementById("iab-hamb");
+  var velo   = document.getElementById("iab-velo");
+  var buscar = document.getElementById("iab-buscar");
+  var vacio  = document.getElementById("iab-vacio");
+  var bPrev  = document.getElementById("iab-prev");
+  var bNext  = document.getElementById("iab-next");
+  var txtF   = document.getElementById("iab-fecha");
+  var txtT   = document.getElementById("iab-titulo");
+  var movil  = window.matchMedia("(max-width:768px)");
+
+  /* Agrupar por fecha (más reciente primero) y crear lista plana en el mismo orden */
+  var grupos = {};
+  NOTICIAS.forEach(function (n) { (grupos[n.fecha] = grupos[n.fecha] || []).push(n); });
+  var fechas = Object.keys(grupos).sort().reverse();
+  var orden = [], links = [], actual = -1;
+
+  fechas.forEach(function (f, i) {
+    var d = document.createElement("details");
+    if (i === 0) d.open = true;
+    var s = document.createElement("summary");
+    s.appendChild(document.createTextNode(fmt(f)));
+    var num = document.createElement("span"); num.className = "iab-num"; num.textContent = grupos[f].length;
+    s.appendChild(num);
+    var ul = document.createElement("ul");
+    grupos[f].forEach(function (n) {
+      var idx = orden.length; orden.push(n);
+      var li = document.createElement("li"), a = document.createElement("a");
+      a.href = "#"; a.textContent = n.titulo;
+      a.setAttribute("data-busca", norm(n.titulo + " " + fmt(f) + " " + f));
+      a.addEventListener("click", function (e) { e.preventDefault(); abrir(idx, { desplazar:true }); });
+      links.push(a); li.appendChild(a); ul.appendChild(li);
+    });
+    d.appendChild(s); d.appendChild(ul); menu.appendChild(d);
+  });
+
+  /* Abrir / cerrar el cajón (móvil) */
+  function abrirMenu() {
+    raiz.classList.add("abierto");
+    hamb.setAttribute("aria-expanded", "true");
+    hamb.setAttribute("aria-label", "Cerrar lista de noticias");
+    if (links[actual]) setTimeout(function () { links[actual].scrollIntoView({ block:"nearest" }); links[actual].focus({ preventScroll:true }); }, 260);
+  }
+  function cerrarMenu() {
+    raiz.classList.remove("abierto");
+    hamb.setAttribute("aria-expanded", "false");
+    hamb.setAttribute("aria-label", "Abrir lista de noticias");
+  }
+  hamb.addEventListener("click", function () { raiz.classList.contains("abierto") ? cerrarMenu() : abrirMenu(); });
+  velo.addEventListener("click", cerrarMenu);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && raiz.classList.contains("abierto")) { cerrarMenu(); hamb.focus(); } });
+  (movil.addEventListener ? movil.addEventListener("change", cerrarMenu) : movil.addListener(cerrarMenu));
+
+  /* Mostrar una noticia */
+  function abrir(i, op) {
+    op = op || {};
+    var n = orden[i]; if (!n) return;
+    actual = i;
+    links.forEach(function (x) { x.classList.remove("activa"); x.removeAttribute("aria-current"); });
+    links[i].classList.add("activa"); links[i].setAttribute("aria-current", "page");
+    var det = links[i].closest("details"); if (det) det.open = true;
+    frame.src = urlSegura(n.url);
+    frame.title = n.titulo;
+    txtF.textContent = fmt(n.fecha); txtT.textContent = n.titulo;
+    bPrev.disabled = (i === 0); bNext.disabled = (i === orden.length - 1);
+    if (movil.matches && buscar.value) { buscar.value = ""; filtrar(); }
+    cerrarMenu();
+    if (op.desplazar && movil.matches) {
+      var top = raiz.getBoundingClientRect().top;
+      if (top < 0 || top > window.innerHeight * 0.25) raiz.scrollIntoView({ behavior:"smooth", block:"start" });
+    }
+  }
+  bPrev.addEventListener("click", function () { abrir(actual - 1); });
+  bNext.addEventListener("click", function () { abrir(actual + 1); });
+
+  /* Buscador */
+  function filtrar() {
+    var q = norm(buscar.value.trim()), total = 0;
+    menu.querySelectorAll("details").forEach(function (d) {
+      var vis = 0;
+      d.querySelectorAll("li").forEach(function (li) {
+        var ok = !q || li.firstChild.getAttribute("data-busca").indexOf(q) > -1;
+        li.style.display = ok ? "" : "none"; if (ok) vis++;
+      });
+      d.style.display = vis ? "" : "none";
+      d.open = q ? vis > 0 : (links[actual] && d.contains(links[actual]));
+      total += vis;
+    });
+    vacio.style.display = total ? "none" : "block";
+  }
+  buscar.addEventListener("input", filtrar);
+
+  /* Inicio: abrir la noticia más reciente */
+  if (orden.length) abrir(0);
+})();
+</script>
