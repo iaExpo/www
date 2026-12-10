@@ -940,6 +940,11 @@
       .pg-mags .pg-mag { min-height: 500px; }
       .pg-mags .pg-mag { min-height: 0 !important; display: flex; flex-direction: column; background: #030917; }
       .pg-mags .pg-mag::after { display: none; }
+      .pg-pnls { margin-top: 56px; }
+      #programa .spk-feature { margin-bottom: 56px; }
+      #programa svg { width: 12px; height: 12px; margin-top: 1px; fill: none; stroke: currentColor; stroke-width: 2; flex-shrink: 0; }
+      .pg-pnls .pnl-wrap { margin-top: 24px; }
+      .pg-pnls svg { width: 12px; height: 12px; margin-top: 1px; fill: none; stroke: currentColor; stroke-width: 2; flex-shrink: 0; }
       .pg-mbg { height: 300px; background-size: cover; background-position: center; border-bottom: 2px solid rgba(237,193,120,0.65); flex-shrink: 0; }
       .pg-mags .pg-mi { position: relative; left: auto; right: auto; bottom: auto; padding: 0 20px 22px; flex: 1; }
       .pg-mags .pg-mf { margin-top: -66px; }
@@ -984,17 +989,12 @@
       <div class="nav-tabs">
         <!-- OCULTA 2026-12-10: <a href="#valor" class="ntab"><span class="ico">💡</span> Valor</a> -->
         <!-- OCULTA 2026-12-10: <a href="#testimoniales" class="ntab"><span class="ico">⭐</span> Testimoniales</a> -->
-        <a href="#speakers" class="ntab"><span class="ico">🎙️</span> Speakers</a>
+        <!-- OCULTA 2026-12-10: <a href="#speakers" class="ntab"><span class="ico">🎙️</span> Speakers</a> -->
         <a href="#programa" class="ntab"><span class="ico">🗓️</span> Programa</a>
-        <div class="ntab-dropdown">
-          <a href="#" class="ntab" onclick="return false;"><span class="ico">ℹ️</span> Más Info <span class="caret">▾</span></a>
-          <div class="ntab-dropdown-menu">
-            <a href="https://convocatoria.iaExpo.ai" class="ntab-dropdown-item"><span class="ico">📝</span> Call for Papers</a>
-            <a href="#hospedaje" class="ntab-dropdown-item"><span class="ico">🏨</span> Hospedaje</a>
-            <a href="#faq" class="ntab-dropdown-item"><span class="ico">❓</span> FAQ</a>
-            <a href="#contacto" class="ntab-dropdown-item"><span class="ico">📍</span> Contacto</a>
-          </div>
-        </div>
+        <a href="#tickets" class="ntab"><span class="ico">🎟️</span> Tickets</a>
+        <a href="#hospedaje" class="ntab"><span class="ico">🏨</span> Hospedaje</a>
+        <a href="#faq" class="ntab"><span class="ico">❓</span> FAQ</a>
+        <a href="#contacto" class="ntab"><span class="ico">📍</span> Contacto</a>
         <a href="#tickets" class="nav-cta">💎 Asegura tu Lugar</a>
       </div>
       <div class="hamburger" id="hbtn" onclick="toggleNav()"><span></span><span></span><span></span></div>
@@ -1003,17 +1003,12 @@
     <div class="mobile-menu" id="mmenu">
       <!-- OCULTA 2026-12-10: <a href="#valor" class="ntab" onclick="closeNav()"><span class="ico">💡</span> Valor</a> -->
       <!-- OCULTA 2026-12-10: <a href="#testimoniales" class="ntab" onclick="closeNav()"><span class="ico">⭐</span> Testimoniales</a> -->
-      <a href="#speakers" class="ntab" onclick="closeNav()"><span class="ico">🎙️</span> Speakers</a>
+      <!-- OCULTA 2026-12-10: <a href="#speakers" class="ntab" onclick="closeNav()"><span class="ico">🎙️</span> Speakers</a> -->
       <a href="#programa" class="ntab" onclick="closeNav()"><span class="ico">🗓️</span> Programa</a>
-      <div class="mobile-submenu">
-        <button type="button" class="ntab mobile-submenu-toggle" onclick="toggleMobileSubmenu(this)"><span class="ico">ℹ️</span> Más Info <span class="caret">▾</span></button>
-        <div class="mobile-submenu-list">
-          <a href="https://convocatoria.iaExpo.ai" class="ntab" onclick="closeNav()"><span class="ico">📝</span> Call for Papers</a>
-          <a href="#hospedaje" class="ntab" onclick="closeNav()"><span class="ico">🏨</span> Hospedaje</a>
-          <a href="#faq" class="ntab" onclick="closeNav()"><span class="ico">❓</span> FAQ</a>
-          <a href="#contacto" class="ntab" onclick="closeNav()"><span class="ico">📍</span> Contacto</a>
-        </div>
-      </div>
+      <a href="#tickets" class="ntab" onclick="closeNav()"><span class="ico">🎟️</span> Tickets</a>
+      <a href="#hospedaje" class="ntab" onclick="closeNav()"><span class="ico">🏨</span> Hospedaje</a>
+      <a href="#faq" class="ntab" onclick="closeNav()"><span class="ico">❓</span> FAQ</a>
+      <a href="#contacto" class="ntab" onclick="closeNav()"><span class="ico">📍</span> Contacto</a>
       <a href="#tickets" class="nav-cta" onclick="closeNav()">💎 Asegura tu Lugar</a>
     </div>
 
@@ -1295,37 +1290,14 @@
     </section>
     FIN OCULTA «Testimoniales» -->
 
+    <!-- OCULTA 2026-12-10: sección «Speakers 2027». Para mostrarla, borra esta línea y la línea FIN OCULTA de abajo (y cambia los marcadores con ~~ de vuelta a comentarios normales).
     <div class="gd"></div>
 
-    <!-- ═══════════ 07 · SPEAKERS — CONFERENCISTAS Y PANELISTAS ═══════════ -->
+    <!~~ ═══════════ 07 · SPEAKERS — CONFERENCISTAS Y PANELISTAS ═══════════ ~~>
     <section id="speakers">
       <div class="si">
         <div class="eyebrow">Speakers 2027</div>
-        <h2 class="stitle reveal">Quienes ya lo están <span class="accent">haciendo con IA</span>, en un solo escenario</h2>
-        <p class="sdesc reveal d1">Directivos, fundadores, investigadores y creadores de 7 países que comparten lo que realmente les funcionó (y lo que no) al llevar la IA a su trabajo, su empresa y su vida.</p>
-
-        <div class="spk-stats reveal d1">
-          <div><b>9</b><span>Conferencistas</span></div>
-          <div><b>8</b><span>Panelistas</span></div>
-          <div><b>2</b><span>Paneles en vivo</span></div>
-          <div><b>7</b><span>Países</span></div>
-        </div>
-
-        <!-- Destacados: anfitrión + sesiones magistrales -->
-        <div class="spk-feature">
-          <div class="spk-hero reveal">
-            <div class="spk-hero-photo"><img src="https://assets.cdn.filesafe.space/5RXj1eDQIjNx7eCHKaZA/media/6a7e0e0a99074f5ef685bda0.jpg" alt="Dr. Eduardo Pérez" loading="lazy"></div>
-            <div class="spk-hero-body">
-              <span class="spk-badge gold">Anfitrión · Apertura y clausura</span>
-              <div class="spk-hero-name">Dr. Eduardo Pérez</div>
-              <div class="spk-hero-role">Chair · IA Expo Internacional</div>
-              <p class="spk-hero-talk">Abre y cierra ambos días: <b>Bienvenida</b> el viernes 29 a las 10:00 y <b>Cierre del evento</b> el sábado 30 a las 16:10.</p>
-              <div class="spk-hero-meta"><span>Vie 29 · 10:00</span><span>Sáb 30 · 16:10</span></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Conferencias -->
+        <!~~ Conferencias ~~>
         <div class="spk-label reveal"><span>Conferencias</span><i></i></div>
         <div class="spk-grid">
           <a class="spk-card reveal" href="https://iaexpo.github.io/2027.Articulos/EdgarGonzalez.html" target="_blank" rel="noopener">
@@ -1410,7 +1382,7 @@
           </a>
         </div>
 
-        <!-- Paneles -->
+        <!~~ Paneles ~~>
         <div class="spk-label reveal"><span>Paneles</span><i></i></div>
         <div class="pnl-wrap">
           <div class="pnl reveal">
@@ -1493,6 +1465,7 @@
         </div>
       </div>
     </section>
+    FIN OCULTA «Speakers 2027» -->
 
     <div class="gd"></div>
 
@@ -1500,6 +1473,30 @@
     <section id="programa">
       <div class="si">
         <div class="eyebrow">Programa 2027</div>
+        <h2 class="stitle reveal">Quienes ya lo están <span class="accent">haciendo con IA</span>, en un solo escenario</h2>
+        <p class="sdesc reveal d1">Directivos, fundadores, investigadores y creadores de más de 10 países que comparten lo que realmente les funcionó (y lo que no) al llevar la IA a su trabajo, su empresa y su vida.</p>
+
+        <div class="spk-stats reveal d1">
+          <div><b>9</b><span>Conferencistas</span></div>
+          <div><b>8</b><span>Panelistas</span></div>
+          <div><b>2</b><span>Paneles en vivo</span></div>
+          <div><b>10+</b><span>Países</span></div>
+        </div>
+
+        <!-- Destacados: anfitrión + sesiones magistrales -->
+        <div class="spk-feature">
+          <div class="spk-hero reveal">
+            <div class="spk-hero-photo"><img src="https://assets.cdn.filesafe.space/5RXj1eDQIjNx7eCHKaZA/media/6a7e0e0a99074f5ef685bda0.jpg" alt="Dr. Eduardo Pérez" loading="lazy"></div>
+            <div class="spk-hero-body">
+              <span class="spk-badge gold">Anfitrión · Apertura y clausura</span>
+              <div class="spk-hero-name">Dr. Eduardo Pérez</div>
+              <div class="spk-hero-role">Chair · IA Expo Internacional</div>
+              <p class="spk-hero-talk">Abre y cierra ambos días: <b>Bienvenida</b> el viernes 29 a las 10:00 y <b>Cierre del evento</b> el sábado 30 a las 16:10.</p>
+              <div class="spk-hero-meta"><span>Vie 29 · 10:00</span><span>Sáb 30 · 16:10</span></div>
+            </div>
+          </div>
+        </div>
+
         <h2 class="stitle reveal">Tres días para <span class="accent">vivir la IA</span>, no solo escucharla</h2>
         <p class="sdesc reveal d1">Talleres prácticos el jueves y dos días de escenario con sesiones magistrales, conferencias, paneles en vivo y el Salón XperiencIA.</p>
 
@@ -1522,7 +1519,7 @@
             <a class="pg-sp" href="https://iaexpo.github.io/2027.Articulos/SharonTirado.html" target="_blank" rel="noopener"><div class="pg-ph" style="background-image:url('https://iaexpo.github.io/2027.Articulos/web/SharonTirado.jpg')"><span class="pg-time">14:40 – 15:20</span></div>
               <div class="pg-sb"><span class="pg-tema">Mercadotecnia y Publicidad</span><div class="pg-tt">“La IA no te va a reemplazar: te va a contratar”</div><div class="pg-nm">Sharon Tirado</div><div class="pg-rl">Fundadora · Infinia Media</div><div class="pg-foot"><span class="pg-fr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>Miami, EE. UU.</span><span class="spk-more">Ver perfil →</span></div></div></a>
           </div>
-          <div class="pg-strip"><a class="pg-st c" href="https://iaexpo.github.io/2027.Articulos/EdgarGonzalez.html" target="_blank" rel="noopener"><b>11:00</b><span>Edgar González</span></a><div class="pg-st v"><b>11:40</b><span>Salón XperiencIA</span></div><a class="pg-st c" href="https://iaexpo.github.io/2027.Articulos/RobertoDeDiego.html" target="_blank" rel="noopener"><b>12:20</b><span>Roberto de Diego</span></a><div class="pg-st m"><b>13:00</b><span>Comida</span></div><a class="pg-st c" href="https://iaexpo.github.io/2027.Articulos/LuzAngelicaForero.html" target="_blank" rel="noopener"><b>14:00</b><span>Luz Angélica Forero</span></a><a class="pg-st c" href="https://iaexpo.github.io/2027.Articulos/SharonTirado.html" target="_blank" rel="noopener"><b>14:40</b><span>Sharon Tirado</span></a><div class="pg-st v"><b>15:20</b><span>Salón XperiencIA</span></div><a class="pg-st p" href="#speakers"><b>16:00</b><span>Panel en vivo</span></a><div class="pg-st m"><b>16:50</b><span>Cierre del día</span></div></div>
+          <div class="pg-strip"><a class="pg-st c" href="https://iaexpo.github.io/2027.Articulos/EdgarGonzalez.html" target="_blank" rel="noopener"><b>11:00</b><span>Edgar González</span></a><div class="pg-st v"><b>11:40</b><span>Salón XperiencIA</span></div><a class="pg-st c" href="https://iaexpo.github.io/2027.Articulos/RobertoDeDiego.html" target="_blank" rel="noopener"><b>12:20</b><span>Roberto de Diego</span></a><div class="pg-st m"><b>13:00</b><span>Comida</span></div><a class="pg-st c" href="https://iaexpo.github.io/2027.Articulos/LuzAngelicaForero.html" target="_blank" rel="noopener"><b>14:00</b><span>Luz Angélica Forero</span></a><a class="pg-st c" href="https://iaexpo.github.io/2027.Articulos/SharonTirado.html" target="_blank" rel="noopener"><b>14:40</b><span>Sharon Tirado</span></a><div class="pg-st v"><b>15:20</b><span>Salón XperiencIA</span></div><a class="pg-st p" href="#programa-paneles"><b>16:00</b><span>Panel en vivo</span></a><div class="pg-st m"><b>16:50</b><span>Cierre del día</span></div></div>
         </div>
 
         <div class="pg-day reveal">
@@ -1537,30 +1534,107 @@
             <a class="pg-sp" href="https://iaexpo.github.io/2027.Articulos/NoeliaGonzalez.html" target="_blank" rel="noopener"><div class="pg-ph" style="background-image:url('https://iaexpo.github.io/2027.Articulos/web/NoeliaGonzalez.jpg')"><span class="pg-time">14:40 – 15:20</span></div>
               <div class="pg-sb"><span class="pg-tema">Casos Reales</span><div class="pg-tt">“La IA ya hace la tarea. ¿Y ahora qué? El desafío de reinventar cómo enseñamos y aprendemos”</div><div class="pg-nm">Noelia González</div><div class="pg-rl">Docente universitaria · Directora de Voiceinteractivos</div><div class="pg-foot"><span class="pg-fr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>Argentina</span><span class="spk-more">Ver perfil →</span></div></div></a>
           </div>
-          <div class="pg-strip"><a class="pg-st c" href="https://iaexpo.github.io/2027.Articulos/DrJavierNovoa.html" target="_blank" rel="noopener"><b>11:00</b><span>Dr. Javier Novoa</span></a><div class="pg-st v"><b>11:40</b><span>Salón XperiencIA</span></div><a class="pg-st c" href="https://iaexpo.github.io/2027.Articulos/GinaSerrano.html" target="_blank" rel="noopener"><b>12:20</b><span>Gina Serrano</span></a><a class="pg-st c" href="https://iaexpo.github.io/2027.Articulos/JuanDeLascurain.html" target="_blank" rel="noopener"><b>13:00</b><span>Juan de Lascuráin</span></a><div class="pg-st m"><b>13:40</b><span>Comida</span></div><a class="pg-st c" href="https://iaexpo.github.io/2027.Articulos/NoeliaGonzalez.html" target="_blank" rel="noopener"><b>14:40</b><span>Noelia González</span></a><a class="pg-st p" href="#speakers"><b>15:20</b><span>Panel en vivo</span></a><div class="pg-st g"><b>16:10</b><span>Clausura</span></div></div>
+          <div class="pg-strip"><a class="pg-st c" href="https://iaexpo.github.io/2027.Articulos/DrJavierNovoa.html" target="_blank" rel="noopener"><b>11:00</b><span>Dr. Javier Novoa</span></a><div class="pg-st v"><b>11:40</b><span>Salón XperiencIA</span></div><a class="pg-st c" href="https://iaexpo.github.io/2027.Articulos/GinaSerrano.html" target="_blank" rel="noopener"><b>12:20</b><span>Gina Serrano</span></a><a class="pg-st c" href="https://iaexpo.github.io/2027.Articulos/JuanDeLascurain.html" target="_blank" rel="noopener"><b>13:00</b><span>Juan de Lascuráin</span></a><div class="pg-st m"><b>13:40</b><span>Comida</span></div><a class="pg-st c" href="https://iaexpo.github.io/2027.Articulos/NoeliaGonzalez.html" target="_blank" rel="noopener"><b>14:40</b><span>Noelia González</span></a><a class="pg-st p" href="#programa-paneles"><b>15:20</b><span>Panel en vivo</span></a><div class="pg-st g"><b>16:10</b><span>Clausura</span></div></div>
         </div>
 
         <div style="text-align:center;margin-top:28px;" class="reveal">
           <a href="#tickets" class="btn-primary">Asegura tu lugar →</a>
         </div>
+        <div class="pg-day pg-pnls reveal" id="programa-paneles">
+          <div class="pg-head"><div><div class="pg-eye"><i></i>Paneles en vivo · Viernes 29 y Sábado 30</div><h3 class="pg-h3">Dos paneles, <span class="accent">ocho voces</span></h3></div></div>
+        <div class="pnl-wrap">
+          <div class="pnl reveal">
+            <div class="pnl-head">
+              <div>
+                <span class="pnl-tag">Panel · Viernes 29 · 16:00</span>
+                <div class="pnl-title">Visión y Futuro de la IA</div>
+                <div class="pnl-sub">¿Qué delegamos y qué seguimos decidiendo?</div>
+              </div>
+              <a class="pnl-mod" href="https://iaexpo.github.io/2027.Articulos/GinaSerrano.html" target="_blank" rel="noopener"><img src="https://iaexpo.github.io/2027.Articulos/web/GinaSerrano.jpg" alt="Gina Serrano" loading="lazy"><span><small>Modera</small>Gina Serrano</span></a>
+            </div>
+            <div class="pnl-grid">
+              <a class="pnl-person" href="https://iaexpo.github.io/2027.Articulos/JoePhillips.html" target="_blank" rel="noopener">
+                <img src="https://iaexpo.github.io/2027.Articulos/web/JoePhillips.jpg" alt="Joe Phillips" loading="lazy">
+                <div class="pnl-name">Joe Phillips</div>
+                <div class="pnl-role">Creador del Hybrid Workforce Standard</div>
+                <div class="pnl-from"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>San José, Costa Rica</div>
+              </a>
+              <a class="pnl-person" href="https://iaexpo.github.io/2027.Articulos/PabloCarmona.html" target="_blank" rel="noopener">
+                <img src="https://iaexpo.github.io/2027.Articulos/web/PabloCarmona.jpg" alt="Pablo Carmona" loading="lazy">
+                <div class="pnl-name">Pablo Carmona</div>
+                <div class="pnl-role">Chief AI Officer · Fundador de Beta AI</div>
+                <div class="pnl-from"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>Ciudad de México</div>
+              </a>
+              <a class="pnl-person" href="https://iaexpo.github.io/2027.Articulos/SergioGomez.html" target="_blank" rel="noopener">
+                <img src="https://iaexpo.github.io/2027.Articulos/web/SergioGomez.jpg" alt="Sergio G. Gómez" loading="lazy">
+                <div class="pnl-name">Sergio G. Gómez</div>
+                <div class="pnl-role">Fundador y CEO · Vantrium</div>
+                <div class="pnl-from"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>CDMX y Denver</div>
+              </a>
+              <a class="pnl-person" href="https://iaexpo.github.io/2027.Articulos/KarimKristell.html" target="_blank" rel="noopener">
+                <img src="https://iaexpo.github.io/2027.Articulos/web/KarimKristell.jpg" alt="Karim Kristell" loading="lazy">
+                <div class="pnl-name">Karim Kristell</div>
+                <div class="pnl-role">Psicóloga · Fundadora de Mente Colectiva</div>
+                <div class="pnl-from"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>Ciudad de México</div>
+              </a>
+            </div>
+          </div>
+          <div class="pnl reveal d1">
+            <div class="pnl-head">
+              <div>
+                <span class="pnl-tag">Panel · Sábado 30 · 15:20</span>
+                <div class="pnl-title">Casos y Experiencias Reales</div>
+                <div class="pnl-sub">Lo que funcionó, lo que falló y lo que haríamos distinto</div>
+              </div>
+              <a class="pnl-mod" href="https://iaexpo.github.io/2027.Articulos/GinaSerrano.html" target="_blank" rel="noopener"><img src="https://iaexpo.github.io/2027.Articulos/web/GinaSerrano.jpg" alt="Gina Serrano" loading="lazy"><span><small>Modera</small>Gina Serrano</span></a>
+            </div>
+            <div class="pnl-grid">
+              <a class="pnl-person" href="https://iaexpo.github.io/2027.Articulos/CristhelaChavez.html" target="_blank" rel="noopener">
+                <img src="https://iaexpo.github.io/2027.Articulos/web/CristhelaChavez.jpg" alt="Cristhela Chávez" loading="lazy">
+                <div class="pnl-name">Cristhela Chávez</div>
+                <div class="pnl-role">Fundadora y CEO · Consultoría Fourier</div>
+                <div class="pnl-from"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>Monterrey, México</div>
+              </a>
+              <a class="pnl-person" href="https://iaexpo.github.io/2027.Articulos/JeyvanSanchez.html" target="_blank" rel="noopener">
+                <img src="https://iaexpo.github.io/2027.Articulos/web/JeyvanSanchez.jpg" alt="Jeyvan Sánchez" loading="lazy">
+                <div class="pnl-name">Jeyvan Sánchez</div>
+                <div class="pnl-role">Marketing digital con IA · KBB Negocios</div>
+                <div class="pnl-from"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>Ciudad de México</div>
+              </a>
+              <a class="pnl-person" href="https://iaexpo.github.io/2027.Articulos/ValentinaNovikova.html" target="_blank" rel="noopener">
+                <img src="https://iaexpo.github.io/2027.Articulos/web/ValentinaNovikova.jpg" alt="Valentina Novikova" loading="lazy">
+                <div class="pnl-name">Valentina Novikova</div>
+                <div class="pnl-role">Abogada · Cofundadora y COO de Global Venture Visa</div>
+                <div class="pnl-from"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>Toronto, Canadá</div>
+              </a>
+              <a class="pnl-person" href="https://iaexpo.github.io/2027.Articulos/FranciscoUtrera.html" target="_blank" rel="noopener">
+                <img src="https://iaexpo.github.io/2027.Articulos/web/FranciscoUtrera.jpg" alt="Francisco Utrera Leyva" loading="lazy">
+                <div class="pnl-name">Francisco Utrera Leyva</div>
+                <div class="pnl-role">Managing Partner · Valenta · Ex AT&amp;T</div>
+                <div class="pnl-from"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>Ciudad de México</div>
+              </a>
+            </div>
+          </div>
+        </div>
+        </div>
         <div class="pg-day reveal">
           <div class="pg-head"><div><div class="pg-eye"><i></i>Jueves 28 de enero · Talleres prácticos</div><h3 class="pg-h3">Aprende haciendo, <span class="pg-goldt">resultados el mismo día</span></h3></div><span class="pg-num n1">28</span></div>
-          <div class="pg-grid">
-            <a class="pg-mag pg-tmag" href="#tickets"><span class="pg-badge">Talleres prácticos · 15:00 – 18:45</span>
-              <div class="pg-mi"><span class="pg-tema g">Hands-on · Salón Cedro y Salón Nogal</span><div class="pg-mt pg-big">4 talleres.<br>Máx. 20 personas.</div><div class="pg-rl">Dos sesiones con instructores expertos y atención personalizada. Sales con herramientas listas para usar.</div><div class="pg-price"><b>$100</b> <s>$400</s> USD · Early Bird</div><span class="pg-res">Reservar taller →</span></div></a>
+          <div class="pg-grid pg-grid4">
             <a class="pg-sp" href="https://iaexpo.github.io/2027.Articulos/NoeliaGonzalez.html" target="_blank" rel="noopener"><div class="pg-ph" style="background-image:url('https://iaexpo.github.io/2027.Articulos/web/NoeliaGonzalez.jpg')"><span class="pg-time">15:00 – 16:45</span><span class="pg-L LA pg-Lb">A</span></div>
               <div class="pg-sb"><span class="pg-tema">Taller A · Salón Cedro</span><div class="pg-tt pg-tt2">¡Hola IA! ¿Nos Conocemos?</div><div class="pg-nm">Noelia González Pereyra</div><div class="pg-rl">Directora · Voiceinteractivos</div><div class="pg-foot"><span class="pg-fr">20 cupos · $100 USD</span><span class="spk-more">Ver perfil →</span></div></div></a>
-            <a class="pg-sp" href="#tickets"><div class="pg-ph" style="background-image:url('https://assets.cdn.filesafe.space/5RXj1eDQIjNx7eCHKaZA/media/6a558fef0bc316e6a67cc189.jpg')"><span class="pg-time">15:00 – 16:45</span><span class="pg-L LB pg-Lb">B</span></div>
-              <div class="pg-sb"><span class="pg-tema">Taller B · Salón Nogal</span><div class="pg-tt pg-tt2">Tu Equipo de IA: 5 Asistentes para Multiplicar tu Productividad</div><div class="pg-nm">Max Quiroz Martínez</div><div class="pg-rl">Director · Max &amp; Ruth Training</div><div class="pg-foot"><span class="pg-fr">20 cupos · $100 USD</span><span class="spk-more">Reservar →</span></div></div></a>
+            <a class="pg-sp" href="https://iaexpo.github.io/2027.Articulos/MaxQuiroz.html" target="_blank" rel="noopener"><div class="pg-ph" style="background-image:url('https://assets.cdn.filesafe.space/5RXj1eDQIjNx7eCHKaZA/media/6a558fef0bc316e6a67cc189.jpg')"><span class="pg-time">15:00 – 16:45</span><span class="pg-L LB pg-Lb">B</span></div>
+              <div class="pg-sb"><span class="pg-tema">Taller B · Salón Nogal</span><div class="pg-tt pg-tt2">Tu Equipo de IA: 5 Asistentes para Multiplicar tu Productividad</div><div class="pg-nm">Max Quiroz Martínez</div><div class="pg-rl">Director · Max &amp; Ruth Training</div><div class="pg-foot"><span class="pg-fr">20 cupos · $100 USD</span><span class="spk-more">Ver perfil →</span></div></div></a>
             <a class="pg-sp" href="https://iaexpo.github.io/2027.Articulos/HernandoCharry.html" target="_blank" rel="noopener"><div class="pg-ph" style="background-image:url('https://iaexpo.github.io/2027.Articulos/HernandoCharry.bak.jpg')"><span class="pg-time">17:00 – 18:45</span><span class="pg-L LC pg-Lb">C</span></div>
               <div class="pg-sb"><span class="pg-tema">Taller C · Salón Cedro</span><div class="pg-tt pg-tt2">Prospección Comercial usando IA</div><div class="pg-nm">Hernando Charry Celis</div><div class="pg-rl">Consultor y Speaker · Cofundador de NOVABIZ</div><div class="pg-foot"><span class="pg-fr">20 cupos · $100 USD</span><span class="spk-more">Ver perfil →</span></div></div></a>
-            <a class="pg-sp" href="#tickets"><div class="pg-ph" style="background-image:url('https://assets.cdn.filesafe.space/5RXj1eDQIjNx7eCHKaZA/media/6a7b6982c94680bcf1fbcf02.jpg')"><span class="pg-time">17:00 – 18:45</span><span class="pg-L LD pg-Lb">D</span></div>
-              <div class="pg-sb"><span class="pg-tema">Taller D · Salón Nogal</span><div class="pg-tt pg-tt2">Tu oficina inteligente en una mochila</div><div class="pg-nm">Pau Martí Felip</div><div class="pg-rl">Profesor y divulgador · IA aplicada</div><div class="pg-foot"><span class="pg-fr">20 cupos · $100 USD</span><span class="spk-more">Reservar →</span></div></div></a>
+            <a class="pg-sp" href="https://iaexpo.github.io/2027.Articulos/PauMartiFelip.html" target="_blank" rel="noopener"><div class="pg-ph" style="background-image:url('https://assets.cdn.filesafe.space/5RXj1eDQIjNx7eCHKaZA/media/6a7b6982c94680bcf1fbcf02.jpg')"><span class="pg-time">17:00 – 18:45</span><span class="pg-L LD pg-Lb">D</span></div>
+              <div class="pg-sb"><span class="pg-tema">Taller D · Salón Nogal</span><div class="pg-tt pg-tt2">Tu oficina inteligente en una mochila</div><div class="pg-nm">Pau Martí Felip</div><div class="pg-rl">Profesor y divulgador · IA aplicada</div><div class="pg-foot"><span class="pg-fr">20 cupos · $100 USD</span><span class="spk-more">Ver perfil →</span></div></div></a>
           </div>
-          <div class="pg-strip"><a class="pg-st c" href="https://iaexpo.github.io/2027.Articulos/NoeliaGonzalez.html" target="_blank" rel="noopener"><b>15:00</b><span>Taller A · Noelia González</span></a><a class="pg-st c" href="#tickets"><b>15:00</b><span>Taller B · Max Quiroz</span></a><a class="pg-st c" href="https://iaexpo.github.io/2027.Articulos/HernandoCharry.html" target="_blank" rel="noopener"><b>17:00</b><span>Taller C · Hernando Charry</span></a><a class="pg-st c" href="#tickets"><b>17:00</b><span>Taller D · Pau Martí</span></a><div class="pg-st m"><b>18:45</b><span>Fin de talleres</span></div></div>
+          <div class="pg-strip"><a class="pg-st c" href="https://iaexpo.github.io/2027.Articulos/NoeliaGonzalez.html" target="_blank" rel="noopener"><b>15:00</b><span>Taller A · Noelia González</span></a><a class="pg-st c" href="https://iaexpo.github.io/2027.Articulos/MaxQuiroz.html" target="_blank" rel="noopener"><b>15:00</b><span>Taller B · Max Quiroz</span></a><a class="pg-st c" href="https://iaexpo.github.io/2027.Articulos/HernandoCharry.html" target="_blank" rel="noopener"><b>17:00</b><span>Taller C · Hernando Charry</span></a><a class="pg-st c" href="https://iaexpo.github.io/2027.Articulos/PauMartiFelip.html" target="_blank" rel="noopener"><b>17:00</b><span>Taller D · Pau Martí</span></a><div class="pg-st m"><b>18:45</b><span>Fin de talleres</span></div></div>
         </div>
 
-
+        <div style="text-align:center;margin-top:36px;" class="reveal">
+          <a href="#talleres" class="btn-primary btn-gold">Reserva tu taller →</a>
+        </div>
         <p class="agd-note reveal">* El programa, los horarios, los ponentes y los talleres están sujetos a cambios sin previo aviso.</p>
       </div>
     </section>
@@ -1602,21 +1676,6 @@
       </div>
     </section>
     FIN OCULTA «Resolviendo tus Dudas» -->
-
-    <div class="gd"></div>
-
-    <!-- ═══════════ 10 · RISK REVERSAL — REDUCIR RIESGO ═══════════ -->
-    <section id="risk-reversal">
-      <div class="si">
-        <div class="eyebrow">Invierte con Confianza</div>
-        <h2 class="stitle reveal">Tu entrada está protegida para que tomes la <span class="accent">decisión con tranquilidad</span></h2>
-        <div class="risk-grid">
-          <div class="risk-card reveal"><span class="risk-ico">🛡️</span><div class="risk-title">Compra sin Riesgo</div><div class="obj-a" style="font-size:12.5px;">Tienes 15 días desde tu compra para solicitar un reembolso completo, sin preguntas. Aplica a compras realizadas hasta el 31 de diciembre de 2026.</div></div>
-          <div class="risk-card reveal d1"><span class="risk-ico">🔁</span><div class="risk-title">Boleto Transferible</div><div class="obj-a" style="font-size:12.5px;">Si tus planes cambian, puedes ceder tu boleto a otra persona sin costo adicional hasta 72 horas antes del inicio del evento.</div></div>
-          <div class="risk-card reveal d2"><span class="risk-ico">💰</span><div class="risk-title">Precio Garantizado</div><div class="obj-a" style="font-size:12.5px;">Tu tarifa queda fija desde el momento de tu compra: si el precio sube, tú no pagas la diferencia; si baja, te la reembolsamos.</div></div>
-        </div>
-      </div>
-    </section>
 
     <div class="gd"></div>
 
@@ -1856,6 +1915,21 @@
       </div>
     </section>
 
+    <div class="gd"></div>
+
+    <!-- ═══════════ 10 · RISK REVERSAL — REDUCIR RIESGO ═══════════ -->
+    <section id="risk-reversal">
+      <div class="si">
+        <div class="eyebrow">Invierte con Confianza</div>
+        <h2 class="stitle reveal">Tu entrada está protegida para que tomes la <span class="accent">decisión con tranquilidad</span></h2>
+        <div class="risk-grid">
+          <div class="risk-card reveal"><span class="risk-ico">🛡️</span><div class="risk-title">Compra sin Riesgo</div><div class="obj-a" style="font-size:12.5px;">Tienes 15 días desde tu compra para solicitar un reembolso completo, sin preguntas. Aplica a compras realizadas hasta el 31 de diciembre de 2026.</div></div>
+          <div class="risk-card reveal d1"><span class="risk-ico">🔁</span><div class="risk-title">Boleto Transferible</div><div class="obj-a" style="font-size:12.5px;">Si tus planes cambian, puedes ceder tu boleto a otra persona sin costo adicional hasta 72 horas antes del inicio del evento.</div></div>
+          <div class="risk-card reveal d2"><span class="risk-ico">💰</span><div class="risk-title">Precio Garantizado</div><div class="obj-a" style="font-size:12.5px;">Tu tarifa queda fija desde el momento de tu compra: si el precio sube, tú no pagas la diferencia; si baja, te la reembolsamos.</div></div>
+        </div>
+      </div>
+    </section>
+
     <!-- OCULTA 2026-12-10: sección «Los Cupos son Limitados». Para mostrarla, borra esta línea y la línea FIN OCULTA de abajo (y cambia los marcadores con ~~ de vuelta a comentarios normales).
     <div class="gd"></div>
 
@@ -1909,7 +1983,7 @@
           </div>
           <div class="faq-item">
             <div class="faq-q" onclick="toggleFaq(this)">¿Cómo puedo ser speaker o presentar un paper?<span class="faq-arrow">+</span></div>
-            <div class="faq-a">Tenemos una convocatoria abierta para conferencistas e investigadores. Si tienes un caso de uso real de IA, investigación relevante o experiencia transformadora que compartir, puedes enviar tu propuesta escribiéndonos a info@iaExpo.ai. El equipo la revisará y te contactará en menos de 5 días hábiles.</div>
+            <div class="faq-a">La convocatoria para conferencistas e investigadores de IA Expo Internacional 2027 ya cerró. Si tienes un caso de uso real de IA, investigación relevante o experiencia transformadora que compartir en próximas ediciones, escríbenos a info@iaExpo.ai y te avisaremos cuando abra la siguiente convocatoria.</div>
           </div>
           <div class="faq-item">
             <div class="faq-q" onclick="toggleFaq(this)">¿Hay opciones de patrocinio o alianzas estratégicas?<span class="faq-arrow">+</span></div>
@@ -2084,7 +2158,6 @@
         <nav class="fmini-links">
           <a href="#tickets" class="fmini-link">Participa</a>
           <a href="https://programa.iaExpo.ai" class="fmini-link">Programa</a>
-          <a href="https://convocatoria.iaExpo.ai" class="fmini-link">Convocatoria</a>
           <a href="#hospedaje" class="fmini-link">Sede</a>
           <a href="#faq" class="fmini-link">FAQ</a>
         </nav>
