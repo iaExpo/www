@@ -938,6 +938,12 @@
       .pg-mags .pg-mf { width: 132px; height: 132px; border-width: 4px; margin-bottom: 14px; }
       .pg-mags .pg-mag-bd .pg-mf { object-position: center 15%; }
       .pg-mags .pg-mag { min-height: 500px; }
+      .pg-mags .pg-mag { min-height: 0 !important; display: flex; flex-direction: column; background: #030917; }
+      .pg-mags .pg-mag::after { display: none; }
+      .pg-mbg { height: 300px; background-size: cover; background-position: center; border-bottom: 2px solid rgba(237,193,120,0.65); flex-shrink: 0; }
+      .pg-mags .pg-mi { position: relative; left: auto; right: auto; bottom: auto; padding: 0 20px 22px; flex: 1; }
+      .pg-mags .pg-mf { margin-top: -66px; }
+      @media(max-width:560px) { .pg-mbg { height: 210px; } }
       @media(max-width:560px) { .pg-mags .pg-mf { width: 108px; height: 108px; } .pg-mags .pg-mag { min-height: 460px; } }
       @media(max-width:760px) { .pg-mags { grid-template-columns: 1fr; } .pg-mags .pg-mag { min-height: 400px; } }
       .pg-magistrales { margin-top: 36px; }
@@ -1498,9 +1504,9 @@
         <p class="sdesc reveal d1">Talleres prácticos el jueves y dos días de escenario con sesiones magistrales, conferencias, paneles en vivo y el Salón XperiencIA.</p>
 
         <div class="pg-mags reveal">
-            <a class="pg-mag" href="https://iaexpo.github.io/2027.Articulos/DrJorgeLozoya.html" target="_blank" rel="noopener" style="background-image:url('https://iaexpo.github.io/2027.Articulos/web/fantastico.jpg')"><span class="pg-badge">Sesión magistral · Vie 29 · 10:10 – 11:00</span>
+            <a class="pg-mag" href="https://iaexpo.github.io/2027.Articulos/DrJorgeLozoya.html" target="_blank" rel="noopener"><span class="pg-badge">Sesión magistral · Vie 29 · 10:10 – 11:00</span><div class="pg-mbg" style="background-image:url('https://iaexpo.github.io/2027.Articulos/web/fantastico.jpg')"></div>
               <div class="pg-mi"><img class="pg-mf" src="https://iaexpo.github.io/2027.Articulos/web/DrJorgeLozoya.jpg" alt="Dr. Jorge Lozoya" loading="lazy"><span class="pg-tema g">Visión y Futuro</span><div class="pg-mt">El Fantástico: de la historia a la experiencia inmersiva</div><div class="pg-nm">Dr. Jorge Lozoya</div><div class="pg-rl">Profesor Investigador · Tecnológico de Monterrey · líder de El Fantástico</div><span class="spk-more pg-more">Ver perfil →</span></div></a>
-            <div class="pg-mag pg-mag-bd" style="background-image:url('https://iaexpo.github.io/www/logos/b-drive.jpg')"><span class="pg-badge">Sesión magistral · Sáb 30 · 10:10 – 11:00</span>
+            <div class="pg-mag pg-mag-bd"><span class="pg-badge">Sesión magistral · Sáb 30 · 10:10 – 11:00</span><div class="pg-mbg" style="background-image:url('https://iaexpo.github.io/www/logos/b-drive.jpg')"></div>
               <div class="pg-mi"><img class="pg-mf" src="https://iaexpo.github.io/2027.Articulos/web/bdrive.jpg" alt="b-drive" loading="lazy"><span class="pg-tema g">Visión y Futuro</span><div class="pg-mt">Robots humanoides en el escenario</div><div class="pg-nm">b-drive</div><div class="pg-rl">Automatización inteligente y robótica · ponente por anunciar</div></div></div>
         </div>
 
