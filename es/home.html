@@ -880,6 +880,87 @@
         color: #00E676;
         border: 1px solid rgba(0, 230, 118, 0.3);
       }
+    
+      /* ── Agenda 2027 (desde Agenda.csv) ── */
+      .spk-feature .spk-hero:first-child { grid-column: 1 / -1; }
+      .spk-hero-bd .spk-hero-photo img { object-position: center 30%; }
+      .pnl-grid { grid-template-columns: repeat(2, 1fr); }
+      .agd-note { margin-top: 32px; text-align: center; font-size: 13.5px; color: var(--text-muted); font-style: italic; }
+      .pg-day { margin-top: 56px; }
+      .pg-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; }
+      .pg-eye { display: flex; align-items: center; gap: 12px; font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: #f0c060; font-weight: 700; }
+      .pg-eye i { display: block; width: 36px; height: 2px; background: linear-gradient(90deg, transparent, #f0c060); }
+      .pg-h3 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(26px, 3.2vw, 40px); font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; margin-top: 10px; }
+      .pg-goldt { background: linear-gradient(90deg, #f3d08b, #d9a54e); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .pg-num { font-family: 'Space Grotesk', sans-serif; font-size: clamp(56px, 8vw, 96px); font-weight: 700; line-height: 0.85; letter-spacing: -0.04em; -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .pg-num.n1 { background-image: linear-gradient(180deg, #4fd6ff, #2a6bff); }
+      .pg-num.n2 { background-image: linear-gradient(180deg, #b49bff, #7b52ff); }
+      .pg-num.n3 { background-image: linear-gradient(180deg, #f6d796, #d29b45); }
+      .pg-grid { display: grid; grid-template-columns: 1.45fr repeat(4, 1fr); gap: 14px; margin-top: 22px; }
+      .pg-mag { position: relative; min-height: 420px; border-radius: 20px; overflow: hidden; background-size: cover; background-position: center; border: 2px solid rgba(237,193,120,0.65); box-shadow: 0 0 40px rgba(237,193,120,0.12); text-decoration: none; color: var(--text); display: block; }
+      .pg-mag::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(3,9,23,0.05) 15%, rgba(3,9,23,0.75) 52%, rgba(3,9,23,0.97) 100%); }
+      .pg-badge { position: absolute; left: 14px; top: 14px; z-index: 2; background: linear-gradient(90deg, #f3d08b, #d9a54e); color: #1a1406; font-weight: 800; font-size: 12px; padding: 6px 12px; border-radius: 30px; }
+      .pg-mi { position: absolute; left: 18px; right: 18px; bottom: 18px; z-index: 2; }
+      .pg-mf { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; object-position: center 20%; border: 3px solid #edc178; display: block; margin-bottom: 10px; }
+      .pg-mt { font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 700; line-height: 1.15; margin-top: 6px; }
+      .pg-sp { border: 1px solid var(--glass-border); border-radius: 18px; overflow: hidden; background: rgba(255,255,255,0.035); text-decoration: none; color: var(--text); display: flex; flex-direction: column; transition: transform 0.3s, box-shadow 0.3s; }
+      .pg-sp:hover, .pg-mag:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(0,0,0,0.45); }
+      .pg-ph { aspect-ratio: 4 / 4.2; background-size: cover; background-position: center 22%; position: relative; }
+      .pg-ph::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(5,10,28,0.85)); }
+      .pg-time { position: absolute; left: 10px; bottom: 10px; z-index: 2; font-family: 'Space Grotesk', sans-serif; font-size: 14px; font-weight: 700; color: #fff; background: rgba(3,9,23,0.75); border: 1px solid rgba(237,193,120,0.55); padding: 3px 10px; border-radius: 9px; }
+      .pg-sb { padding: 12px 13px 14px; display: flex; flex-direction: column; flex: 1; }
+      .pg-tema { font-size: 9.5px; letter-spacing: 0.16em; text-transform: uppercase; color: #00d4ff; font-weight: 700; }
+      .pg-tema.g { color: #edc178; }
+      .pg-tt { font-size: 12.5px; line-height: 1.4; font-style: italic; color: #e6e9f6; margin: 6px 0 10px; flex: 1; }
+      .pg-nm { font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 700; line-height: 1.2; }
+      .pg-mag .pg-nm { font-size: 18px; margin-top: 8px; }
+      .pg-rl { font-size: 11.5px; color: var(--text-muted); line-height: 1.35; margin-top: 2px; }
+      .pg-mag .pg-rl { color: #c3c9e2; font-size: 12.5px; }
+      .pg-fr { display: flex; align-items: center; gap: 4px; font-size: 11px; color: #edc178; margin-top: 5px; }
+      .pg-fr svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2; }
+      .pg-foot { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--glass-border); }
+      .pg-foot .pg-fr { margin-top: 0; }
+      .pg-foot .spk-more, .pg-more, .pg-tw .spk-more { font-size: 11.5px; color: var(--cyan); font-weight: 600; white-space: nowrap; }
+      .pg-more { display: inline-block; margin-top: 8px; font-size: 12.5px !important; }
+      .pg-tw a { color: inherit; text-decoration: none; } .pg-tw .spk-more { display: block; margin-top: 4px; }
+      .pg-res { display: block; margin-top: 12px; text-align: center; font-size: 13px; font-weight: 700; color: #1a1406; background: linear-gradient(90deg, #f3d08b, #d9a54e); border-radius: 30px; padding: 8px 12px; text-decoration: none; }
+      a.pg-st { text-decoration: none; color: var(--text); transition: background 0.2s; } a.pg-st:hover { background: rgba(255,255,255,0.08); }
+      .pg-tmag { background: radial-gradient(120% 80% at 0% 0%, rgba(79,214,255,0.25), transparent 60%), radial-gradient(120% 90% at 100% 100%, rgba(124,58,237,0.35), transparent 60%), linear-gradient(160deg, #0b1636, #070b1f); }
+      .pg-tmag::after { display: none; }
+      .pg-big { font-size: 30px !important; line-height: 1.08 !important; }
+      .pg-price { margin-top: 12px; font-size: 12px; color: var(--text-muted); } .pg-price b { font-family: 'Space Grotesk', sans-serif; font-size: 30px; color: #f3d08b; } .pg-price s { margin: 0 4px; }
+      .pg-Lb { position: absolute; right: 10px; top: 8px; z-index: 2; font-size: 40px; }
+      .pg-tt2 { font-style: normal; font-weight: 600; font-size: 13.5px; }
+      .pg-grid4 { grid-template-columns: repeat(4, 1fr); }
+      .pg-mags { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 36px; }
+      .pg-mags .pg-mag { min-height: 440px; }
+      .pg-mags .pg-mt { font-size: 26px; }
+      @media(max-width:760px) { .pg-mags { grid-template-columns: 1fr; } .pg-mags .pg-mag { min-height: 400px; } }
+      .pg-magistrales { margin-top: 36px; }
+      .pg-magistrales .spk-hero:first-child { grid-column: auto; }
+      .pg-magistrales svg { width: 12px; height: 12px; margin-top: 1px; fill: none; stroke: currentColor; stroke-width: 2; flex-shrink: 0; }
+      @media(max-width:1024px) { .pg-grid4 { grid-template-columns: repeat(2, 1fr); } }
+      .pg-strip { display: flex; gap: 4px; margin-top: 14px; overflow-x: auto; scrollbar-width: none; }
+      .pg-st { flex: 1 0 84px; border-top: 3px solid; padding: 7px 8px 8px; background: rgba(255,255,255,0.03); border-radius: 0 0 8px 8px; }
+      .pg-st b { display: block; font-family: 'Space Grotesk', sans-serif; font-size: 14px; font-weight: 700; }
+      .pg-st span { display: block; font-size: 10.5px; color: var(--text-muted); line-height: 1.25; margin-top: 2px; }
+      .pg-st.m { border-color: rgba(154,163,199,0.5); } .pg-st.g { border-color: #edc178; } .pg-st.c { border-color: #00d4ff; } .pg-st.v { border-color: #a487ff; } .pg-st.p { border-color: #d39bff; }
+      .pg-st.g span, .pg-st.p span { color: #fff; font-weight: 600; }
+      .pg-talls { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 22px; }
+      .pg-tall { border: 1px solid var(--glass-border); border-radius: 18px; padding: 18px 16px; background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.015)); display: flex; flex-direction: column; }
+      .pg-tlh { display: flex; justify-content: space-between; align-items: flex-start; }
+      .pg-L { font-family: 'Space Grotesk', sans-serif; font-size: 52px; font-weight: 700; line-height: 0.85; -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .LA { background-image: linear-gradient(180deg, #4fd6ff, #2a6bff); } .LB { background-image: linear-gradient(180deg, #b49bff, #7b52ff); } .LC { background-image: linear-gradient(180deg, #d79bff, #9a52ff); } .LD { background-image: linear-gradient(180deg, #f6d796, #d29b45); }
+      .pg-ses { text-align: right; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: #f0c060; font-weight: 700; line-height: 1.6; }
+      .pg-ses span { color: var(--text-muted); }
+      .pg-tlt { font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 700; line-height: 1.2; margin-top: 14px; }
+      .pg-tall p { font-size: 13px; line-height: 1.45; color: var(--text-muted); margin-top: 8px; flex: 1; }
+      .pg-tw { border-top: 1px solid var(--glass-border); padding-top: 10px; margin-top: 14px; }
+      .pg-tw b { display: block; font-size: 14px; } .pg-tw span { font-size: 11.5px; color: var(--text-muted); }
+      .pg-tp { margin-top: 10px; font-size: 11px; color: var(--text-muted); }
+      .pg-tp b { font-family: 'Space Grotesk', sans-serif; font-size: 22px; color: #f3d08b; } .pg-tp s { margin: 0 4px; }
+      @media(max-width:1024px) { .pg-grid { grid-template-columns: repeat(2, 1fr); } .pg-mag { grid-column: 1 / -1; min-height: 360px; } .pg-talls { grid-template-columns: repeat(2, 1fr); } }
+      @media(max-width:560px) { .pg-grid { gap: 10px; } .pg-tt { font-size: 12px; } .pg-talls { grid-template-columns: 1fr; } .pg-head { align-items: flex-start; } }
     </style>
   </head>
   <body>
@@ -891,8 +972,8 @@
         <span>IA Expo Internacional 2027</span>
       </a>
       <div class="nav-tabs">
-        <a href="#valor" class="ntab"><span class="ico">💡</span> Valor</a>
-        <a href="#testimoniales" class="ntab"><span class="ico">⭐</span> Testimoniales</a>
+        <!-- OCULTA 2026-12-10: <a href="#valor" class="ntab"><span class="ico">💡</span> Valor</a> -->
+        <!-- OCULTA 2026-12-10: <a href="#testimoniales" class="ntab"><span class="ico">⭐</span> Testimoniales</a> -->
         <a href="#speakers" class="ntab"><span class="ico">🎙️</span> Speakers</a>
         <a href="#programa" class="ntab"><span class="ico">🗓️</span> Programa</a>
         <div class="ntab-dropdown">
@@ -910,8 +991,8 @@
     </nav>
     <!-- NAV MOBILE -->
     <div class="mobile-menu" id="mmenu">
-      <a href="#valor" class="ntab" onclick="closeNav()"><span class="ico">💡</span> Valor</a>
-      <a href="#testimoniales" class="ntab" onclick="closeNav()"><span class="ico">⭐</span> Testimoniales</a>
+      <!-- OCULTA 2026-12-10: <a href="#valor" class="ntab" onclick="closeNav()"><span class="ico">💡</span> Valor</a> -->
+      <!-- OCULTA 2026-12-10: <a href="#testimoniales" class="ntab" onclick="closeNav()"><span class="ico">⭐</span> Testimoniales</a> -->
       <a href="#speakers" class="ntab" onclick="closeNav()"><span class="ico">🎙️</span> Speakers</a>
       <a href="#programa" class="ntab" onclick="closeNav()"><span class="ico">🗓️</span> Programa</a>
       <div class="mobile-submenu">
@@ -979,7 +1060,8 @@
       </div>
     </section>
 
-    <!-- ═══════════ 02 · PROBLEMA — HACER VISIBLE LA OPORTUNIDAD ═══════════ -->
+    <!-- OCULTA 2026-12-10: sección «El Reto de la Inteligencia Artificial». Para mostrarla, borra esta línea y la línea FIN OCULTA de abajo (y cambia los marcadores con ~~ de vuelta a comentarios normales).
+    <!~~ ═══════════ 02 · PROBLEMA — HACER VISIBLE LA OPORTUNIDAD ═══════════ ~~>
     <section id="problema">
       <div class="si">
         <div class="eyebrow">El Reto de la Inteligencia Artificial</div>
@@ -994,10 +1076,12 @@
         </div>
       </div>
     </section>
+    FIN OCULTA «El Reto de la Inteligencia Artificial» -->
 
+    <!-- OCULTA 2026-12-10: sección «Únete a la Transformación IA». Para mostrarla, borra esta línea y la línea FIN OCULTA de abajo (y cambia los marcadores con ~~ de vuelta a comentarios normales).
     <div class="gd"></div>
 
-    <!-- ═══════════ 03 · TRANSFORMACIÓN — ANTES → DESPUÉS ═══════════ -->
+    <!~~ ═══════════ 03 · TRANSFORMACIÓN — ANTES → DESPUÉS ═══════════ ~~>
     <section id="transformacion">
       <div class="si">
         <div class="eyebrow">Únete a la Transformación IA</div>
@@ -1012,10 +1096,12 @@
         </div>
       </div>
     </section>
+    FIN OCULTA «Únete a la Transformación IA» -->
 
+    <!-- OCULTA 2026-12-10: sección «El Valor de Estar Dentro». Para mostrarla, borra esta línea y la línea FIN OCULTA de abajo (y cambia los marcadores con ~~ de vuelta a comentarios normales).
     <div class="gd"></div>
 
-    <!-- ═══════════ 04 · PROPUESTA DE VALOR — 5 DIMENSIONES ═══════════ -->
+    <!~~ ═══════════ 04 · PROPUESTA DE VALOR — 5 DIMENSIONES ═══════════ ~~>
     <section id="valor">
       <div class="si">
         <div class="eyebrow">El Valor de Estar Dentro</div>
@@ -1098,10 +1184,12 @@
         </div>
       </div>
     </section>
+    FIN OCULTA «El Valor de Estar Dentro» -->
 
+    <!-- OCULTA 2026-12-10: sección «Testimoniales». Para mostrarla, borra esta línea y la línea FIN OCULTA de abajo (y cambia los marcadores con ~~ de vuelta a comentarios normales).
     <div class="gd"></div>
 
-    <!-- ═══════════ 06 · PRUEBA — AUMENTAR CERTEZA ═══════════ -->
+    <!~~ ═══════════ 06 · PRUEBA — AUMENTAR CERTEZA ═══════════ ~~>
     <section id="testimoniales">
       <div class="si">
         <div class="eyebrow">Testimoniales</div>
@@ -1178,7 +1266,7 @@
         <h3 style="font-family:'Space Grotesk',sans-serif;font-size:32px;font-weight:700;margin:56px 0 8px;">Así se vive la <span style="background:var(--gradient-1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">IA Expo Internacional</span></h3>
         <p style="font-size:14px;color:var(--text-muted);line-height:1.6;margin-bottom:24px;max-width:640px;">Escenario, audiencia, demostraciones y encuentros reales — la parte que no se replica de la misma manera en línea.</p>
 
-        <!-- Carrusel de fotos — galería IA Expo 2026 (github.com/iaExpo/www/galeria) -->
+        <!~~ Carrusel de fotos — galería IA Expo 2026 (github.com/iaExpo/www/galeria) ~~>
         <div class="iax-carousel-wrap reveal" id="iaxCarouselWrap">
           <div class="iax-carousel-track" id="iaxTrack"></div>
           <button class="iax-carousel-btn prev" onclick="iaxMove(-1)">❮</button>
@@ -1195,6 +1283,7 @@
         </div>
       </div>
     </section>
+    FIN OCULTA «Testimoniales» -->
 
     <div class="gd"></div>
 
@@ -1203,13 +1292,13 @@
       <div class="si">
         <div class="eyebrow">Speakers 2027</div>
         <h2 class="stitle reveal">Quienes ya lo están <span class="accent">haciendo con IA</span>, en un solo escenario</h2>
-        <p class="sdesc reveal d1">Directivos, fundadores, investigadores y creadores de 6 países que comparten lo que realmente les funcionó (y lo que no) al llevar la IA a su trabajo, su empresa y su vida.</p>
+        <p class="sdesc reveal d1">Directivos, fundadores, investigadores y creadores de 7 países que comparten lo que realmente les funcionó (y lo que no) al llevar la IA a su trabajo, su empresa y su vida.</p>
 
         <div class="spk-stats reveal d1">
           <div><b>9</b><span>Conferencistas</span></div>
-          <div><b>5</b><span>Panelistas</span></div>
+          <div><b>8</b><span>Panelistas</span></div>
           <div><b>2</b><span>Paneles en vivo</span></div>
-          <div><b>6</b><span>Países</span></div>
+          <div><b>7</b><span>Países</span></div>
         </div>
 
         <!-- Destacados: anfitrión + sesiones magistrales -->
@@ -1224,16 +1313,6 @@
               <div class="spk-hero-meta"><span>Vie 29 · 10:00</span><span>Sáb 30 · 16:10</span></div>
             </div>
           </div>
-          <a class="spk-hero reveal d1" href="https://iaexpo.github.io/2027.Articulos/DrJorgeLozoya.html" target="_blank" rel="noopener">
-            <div class="spk-hero-photo"><img src="https://iaexpo.github.io/2027.Articulos/web/DrJorgeLozoya.jpg" alt="Dr. Jorge Lozoya" loading="lazy"></div>
-            <div class="spk-hero-body">
-              <span class="spk-badge">Sesión magistral · Visión y Futuro</span>
-              <div class="spk-hero-name">Dr. Jorge Lozoya</div>
-              <div class="spk-hero-role">Profesor Investigador · <b>Tecnológico de Monterrey</b></div>
-              <p class="spk-hero-talk">“El Fantástico: de la historia a la experiencia inmersiva”</p>
-              <div class="spk-hero-meta"><span>Vie 29 · 10:10</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>Monterrey, México</span><span class="spk-more">Ver perfil →</span></div>
-            </div>
-          </a>
         </div>
 
         <!-- Conferencias -->
@@ -1245,7 +1324,7 @@
               <span class="spk-track">Visión y Futuro</span>
               <div class="spk-name">Edgar González Allegre</div>
               <div class="spk-role">Cofundador · Autor de TecnoSapiens · <b>UltraMed</b></div>
-              <div class="spk-talk">“El Sistema Operativo Socrático: de metacognición a metaprompts”</div>
+              <div class="spk-talk">“El Sistema Operativo Socrático: Metacognición a Metaprompts”</div>
               <div class="spk-foot"><span class="spk-from"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>Ciudad de México, México</span><span class="spk-more">Ver perfil →</span></div>
             </div>
           </a>
@@ -1255,27 +1334,27 @@
               <span class="spk-track">Visión y Futuro</span>
               <div class="spk-name">Roberto de Diego</div>
               <div class="spk-role">Consejero independiente · Ex CEO de Jazztel y BT España · <b>Alacran Advisory</b></div>
-              <div class="spk-talk">“Delegar sin cruzar la frontera: cómo gobernar agentes de IA en un grupo asegurador”</div>
+              <div class="spk-talk">“Gobernar la inteligencia artificial agéntica: riesgos, ética y control de agentes”</div>
               <div class="spk-foot"><span class="spk-from"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>Madrid, España</span><span class="spk-more">Ver perfil →</span></div>
             </div>
           </a>
           <a class="spk-card reveal d2" href="https://iaexpo.github.io/2027.Articulos/LuzAngelicaForero.html" target="_blank" rel="noopener">
             <div class="spk-photo"><img src="https://iaexpo.github.io/2027.Articulos/web/LuzAngelicaForero.jpg" alt="Luz Angélica Forero" loading="lazy"><span class="spk-when">Vie 29 · 14:00</span></div>
             <div class="spk-body">
-              <span class="spk-track">Mercadotecnia</span>
+              <span class="spk-track">Mercadotecnia y Publicidad</span>
               <div class="spk-name">Luz Angélica Forero</div>
               <div class="spk-role">Cofundadora &amp; CMO · <b>Lanza Fácil</b></div>
-              <div class="spk-talk">“Los 5 robos para crear todo un mes de contenido en 1 día”</div>
+              <div class="spk-talk">“Los 5 robos: cómo creamos un mes de contenido en un día con un equipo de agentes de IA”</div>
               <div class="spk-foot"><span class="spk-from"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>Colombia</span><span class="spk-more">Ver perfil →</span></div>
             </div>
           </a>
           <a class="spk-card reveal d3" href="https://iaexpo.github.io/2027.Articulos/SharonTirado.html" target="_blank" rel="noopener">
-            <div class="spk-photo"><img src="https://iaexpo.github.io/2027.Articulos/web/SharonTirado.jpg" alt="Sharon Tirado" loading="lazy"><span class="spk-when">Vie 29 · 14:35</span></div>
+            <div class="spk-photo"><img src="https://iaexpo.github.io/2027.Articulos/web/SharonTirado.jpg" alt="Sharon Tirado" loading="lazy"><span class="spk-when">Vie 29 · 14:40</span></div>
             <div class="spk-body">
-              <span class="spk-track">Mercadotecnia</span>
+              <span class="spk-track">Mercadotecnia y Publicidad</span>
               <div class="spk-name">Sharon Tirado</div>
               <div class="spk-role">Fundadora · IA para ventas y marketing · <b>Infinia Media</b></div>
-              <div class="spk-talk">“De usar IA a vender servicios de IA: experiencias en negocios latinos”</div>
+              <div class="spk-talk">“La IA no te va a reemplazar: te va a contratar”</div>
               <div class="spk-foot"><span class="spk-from"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>Miami, EE. UU.</span><span class="spk-more">Ver perfil →</span></div>
             </div>
           </a>
@@ -1285,25 +1364,25 @@
               <span class="spk-track">Cultura Empresarial</span>
               <div class="spk-name">Dr. Javier Novoa</div>
               <div class="spk-role">Director General · Cultura organizacional · <b>Cultura Ágil</b></div>
-              <div class="spk-talk">“El sentido de propósito ante la IA: cómo potenciar (y no inhibir) el talento”</div>
+              <div class="spk-talk">“Cómo generar organizaciones potenciadas por inteligencia artificial”</div>
               <div class="spk-foot"><span class="spk-from"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>Ciudad de México, México</span><span class="spk-more">Ver perfil →</span></div>
             </div>
           </a>
           <a class="spk-card reveal d1" href="https://iaexpo.github.io/2027.Articulos/GinaSerrano.html" target="_blank" rel="noopener">
             <div class="spk-photo"><img src="https://iaexpo.github.io/2027.Articulos/web/GinaSerrano.jpg" alt="Gina Serrano" loading="lazy"><span class="spk-when">Sáb 30 · 12:20</span></div>
             <div class="spk-body">
-              <span class="spk-track">ROI y Automatización</span>
+              <span class="spk-track">Casos Reales</span>
               <div class="spk-name">Gina Serrano</div>
               <div class="spk-role">Coach en comunicación · Conductora de TV · <b>Comunicación estratégica</b></div>
-              <div class="spk-talk">“De los nervios a la claridad: IA y comunicación ejecutiva”</div>
+              <div class="spk-talk">“De los nervios a la claridad: inteligencia artificial aplicada al coaching en comunicación ejecutiva”</div>
               <div class="spk-foot"><span class="spk-from"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>Ciudad de México, México</span><span class="spk-more">Ver perfil →</span></div>
             </div>
           </a>
           <a class="spk-card reveal d2" href="https://iaexpo.github.io/2027.Articulos/JuanDeLascurain.html" target="_blank" rel="noopener">
-            <div class="spk-photo"><img src="https://iaexpo.github.io/2027.Articulos/web/JuanDeLascurain.jpg" alt="Juan de Lascurain" loading="lazy"><span class="spk-when">Sáb 30 · 13:00</span></div>
+            <div class="spk-photo"><img src="https://iaexpo.github.io/2027.Articulos/web/JuanDeLascurain.jpg" alt="Juan de Lascuráin" loading="lazy"><span class="spk-when">Sáb 30 · 13:00</span></div>
             <div class="spk-body">
               <span class="spk-track">Casos Reales</span>
-              <div class="spk-name">Juan de Lascurain</div>
+              <div class="spk-name">Juan de Lascuráin</div>
               <div class="spk-role">Artista y diseñador · <b>Dream Big World</b></div>
               <div class="spk-talk">“La IA es magia, pero se necesita un mago para hacer magia”</div>
               <div class="spk-foot"><span class="spk-from"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>Ciudad de México, México</span><span class="spk-more">Ver perfil →</span></div>
@@ -1315,7 +1394,7 @@
               <span class="spk-track">Casos Reales</span>
               <div class="spk-name">Noelia González</div>
               <div class="spk-role">Docente universitaria · Directora · <b>Voiceinteractivos</b></div>
-              <div class="spk-talk">“La IA ya hace la tarea. ¿Y ahora qué?”</div>
+              <div class="spk-talk">“La IA ya hace la tarea. ¿Y ahora qué? El desafío de reinventar cómo enseñamos y aprendemos”</div>
               <div class="spk-foot"><span class="spk-from"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>Argentina</span><span class="spk-more">Ver perfil →</span></div>
             </div>
           </a>
@@ -1340,6 +1419,12 @@
                 <div class="pnl-role">Creador del Hybrid Workforce Standard</div>
                 <div class="pnl-from"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>San José, Costa Rica</div>
               </a>
+              <a class="pnl-person" href="https://iaexpo.github.io/2027.Articulos/PabloCarmona.html" target="_blank" rel="noopener">
+                <img src="https://iaexpo.github.io/2027.Articulos/web/PabloCarmona.jpg" alt="Pablo Carmona" loading="lazy">
+                <div class="pnl-name">Pablo Carmona</div>
+                <div class="pnl-role">Chief AI Officer · Fundador de Beta AI</div>
+                <div class="pnl-from"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>Ciudad de México</div>
+              </a>
               <a class="pnl-person" href="https://iaexpo.github.io/2027.Articulos/SergioGomez.html" target="_blank" rel="noopener">
                 <img src="https://iaexpo.github.io/2027.Articulos/web/SergioGomez.jpg" alt="Sergio G. Gómez" loading="lazy">
                 <div class="pnl-name">Sergio G. Gómez</div>
@@ -1358,7 +1443,7 @@
             <div class="pnl-head">
               <div>
                 <span class="pnl-tag">Panel · Sábado 30 · 15:20</span>
-                <div class="pnl-title">Casos y experiencias reales</div>
+                <div class="pnl-title">Casos y Experiencias Reales</div>
                 <div class="pnl-sub">Lo que funcionó, lo que falló y lo que haríamos distinto</div>
               </div>
               <a class="pnl-mod" href="https://iaexpo.github.io/2027.Articulos/GinaSerrano.html" target="_blank" rel="noopener"><img src="https://iaexpo.github.io/2027.Articulos/web/GinaSerrano.jpg" alt="Gina Serrano" loading="lazy"><span><small>Modera</small>Gina Serrano</span></a>
@@ -1370,6 +1455,18 @@
                 <div class="pnl-role">Fundadora y CEO · Consultoría Fourier</div>
                 <div class="pnl-from"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>Monterrey, México</div>
               </a>
+              <a class="pnl-person" href="https://iaexpo.github.io/2027.Articulos/JeyvanSanchez.html" target="_blank" rel="noopener">
+                <img src="https://iaexpo.github.io/2027.Articulos/web/JeyvanSanchez.jpg" alt="Jeyvan Sánchez" loading="lazy">
+                <div class="pnl-name">Jeyvan Sánchez</div>
+                <div class="pnl-role">Marketing digital con IA · KBB Negocios</div>
+                <div class="pnl-from"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>Ciudad de México</div>
+              </a>
+              <a class="pnl-person" href="https://iaexpo.github.io/2027.Articulos/ValentinaNovikova.html" target="_blank" rel="noopener">
+                <img src="https://iaexpo.github.io/2027.Articulos/web/ValentinaNovikova.jpg" alt="Valentina Novikova" loading="lazy">
+                <div class="pnl-name">Valentina Novikova</div>
+                <div class="pnl-role">Abogada · Cofundadora y COO de Global Venture Visa</div>
+                <div class="pnl-from"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>Toronto, Canadá</div>
+              </a>
               <a class="pnl-person" href="https://iaexpo.github.io/2027.Articulos/FranciscoUtrera.html" target="_blank" rel="noopener">
                 <img src="https://iaexpo.github.io/2027.Articulos/web/FranciscoUtrera.jpg" alt="Francisco Utrera Leyva" loading="lazy">
                 <div class="pnl-name">Francisco Utrera Leyva</div>
@@ -1380,14 +1477,9 @@
           </div>
         </div>
 
-        <div class="spk-teaser reveal">
-          <span class="spk-badge">Sábado 30 · 10:10 · Sesión magistral</span>
-          <p><b>Robots humanoides en el escenario.</b> Muy pronto anunciaremos la sesión magistral del sábado y la experiencia de b-drive.</p>
-        </div>
-
         <div class="spk-ctas reveal">
           <a href="#tickets" class="nav-cta" style="display:inline-flex;font-size:14px;padding:14px 32px;margin-left:0;">Asegura tu lugar →</a>
-          <a href="https://programa.iaExpo.ai" class="spk-ghost">Ver programa completo</a>
+          <a href="#programa" class="spk-ghost">Ver programa completo</a>
         </div>
       </div>
     </section>
@@ -1397,50 +1489,76 @@
     <!-- ═══════════ 07.5 · PROGRAMA — CONDENSADO ═══════════ -->
     <section id="programa">
       <div class="si">
-        <div class="eyebrow">Programa</div>
-        <h2 class="stitle reveal">Compartiendo Experiencias Reales.<br><span class="accent">Aprende de Quienes Ya lo Han Logrado.</span></h2>
-        <p class="sdesc reveal d1">Talleres prácticos, keynotes internacionales, tracks temáticos y networking estructurado — un vistazo a lo que vivirás.</p>
+        <div class="eyebrow">Programa 2027</div>
+        <h2 class="stitle reveal">Tres días para <span class="accent">vivir la IA</span>, no solo escucharla</h2>
+        <p class="sdesc reveal d1">Talleres prácticos el jueves y dos días de escenario con sesiones magistrales, conferencias, paneles en vivo y el Salón XperiencIA.</p>
 
-        <div class="prog-grid">
-          <div class="prog-day reveal">
-            <div class="prog-day-tag" style="color:var(--purple-light);">TALLERES + APERTURA</div>
-            <div class="prog-day-name">Día 1 · Jueves 28 Enero</div>
-            <ul class="prog-day-list">
-              <li>🛠️ Talleres prácticos en grupos reducidos (máx. 20 personas)</li>
-              <li>🥂 Cena privada y cóctel de bienvenida VIP</li>
-            </ul>
-          </div>
-          <div class="prog-day reveal d1">
-            <div class="prog-day-tag" style="color:var(--cyan);">CONFERENCIAS + EXPO</div>
-            <div class="prog-day-name">Día 2 · Viernes 29 Enero</div>
-            <ul class="prog-day-list">
-              <li>🎙️ Keynote Internacional de apertura</li>
-              <li>🔭 Track: Visión y Futuro de IA en las Empresas</li>
-              <li>📣 Track: Marketing y Publicidad con IA</li>
-              <li>🔗 Networking estructurado 1:1</li>
-            </ul>
-          </div>
-          <div class="prog-day reveal d2">
-            <div class="prog-day-tag" style="color:var(--orange);">CASOS REALES + CIERRE</div>
-            <div class="prog-day-name">Día 3 · Sábado 30 Enero</div>
-            <ul class="prog-day-list">
-              <li>💬 Panel: Impacto Global de IA en Empresas</li>
-              <li>💰 Track: ROI — Operaciones y Automatización</li>
-              <li>✨ Track: ExperiencIA — Casos Reales</li>
-              <li>🎊 Clausura y anuncio IA Expo 2028</li>
-            </ul>
-          </div>
+        <div class="pg-mags reveal">
+            <a class="pg-mag" href="https://iaexpo.github.io/2027.Articulos/DrJorgeLozoya.html" target="_blank" rel="noopener" style="background-image:url('https://iaexpo.github.io/2027.Articulos/web/fantastico.jpg')"><span class="pg-badge">Sesión magistral · Vie 29 · 10:10 – 11:00</span>
+              <div class="pg-mi"><img class="pg-mf" src="https://iaexpo.github.io/2027.Articulos/web/DrJorgeLozoya.jpg" alt="Dr. Jorge Lozoya" loading="lazy"><span class="pg-tema g">Visión y Futuro</span><div class="pg-mt">El Fantástico: de la historia a la experiencia inmersiva</div><div class="pg-nm">Dr. Jorge Lozoya</div><div class="pg-rl">Profesor Investigador · Tecnológico de Monterrey · líder de El Fantástico</div><span class="spk-more pg-more">Ver perfil →</span></div></a>
+            <div class="pg-mag" style="background-image:url('https://iaexpo.github.io/2027.Articulos/web/bdrive.jpg')"><span class="pg-badge">Sesión magistral · Sáb 30 · 10:10 – 11:00</span>
+              <div class="pg-mi"><img class="pg-mf" src="https://iaexpo.github.io/2027.Articulos/web/bdrive.jpg" alt="b-drive" loading="lazy"><span class="pg-tema g">Visión y Futuro</span><div class="pg-mt">Robots humanoides en el escenario</div><div class="pg-nm">b-drive</div><div class="pg-rl">Automatización inteligente y robótica · ponente por anunciar</div></div></div>
         </div>
 
-        <div style="text-align:center;margin-top:36px;" class="reveal">
-          <a href="https://programa.iaExpo.ai" class="btn-primary">Ver Programa Completo →</a>
+        <div class="pg-day reveal">
+          <div class="pg-head"><div><div class="pg-eye"><i></i>Viernes 29 de enero · Día 1 de conferencias</div><h3 class="pg-h3">Visión, Futuro y <span class="accent">Marketing</span></h3></div><span class="pg-num n2">29</span></div>
+          <div class="pg-grid pg-grid4">
+            <a class="pg-sp" href="https://iaexpo.github.io/2027.Articulos/EdgarGonzalez.html" target="_blank" rel="noopener"><div class="pg-ph" style="background-image:url('https://iaexpo.github.io/2027.Articulos/web/EdgarGonzalez.jpg')"><span class="pg-time">11:00 – 11:40</span></div>
+              <div class="pg-sb"><span class="pg-tema">Visión y Futuro</span><div class="pg-tt">“El Sistema Operativo Socrático: Metacognición a Metaprompts”</div><div class="pg-nm">Edgar González</div><div class="pg-rl">Cofundador UltraMed · Autor de TecnoSapiens</div><div class="pg-foot"><span class="pg-fr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>Ciudad de México</span><span class="spk-more">Ver perfil →</span></div></div></a>
+            <a class="pg-sp" href="https://iaexpo.github.io/2027.Articulos/RobertoDeDiego.html" target="_blank" rel="noopener"><div class="pg-ph" style="background-image:url('https://iaexpo.github.io/2027.Articulos/web/RobertoDeDiego.jpg')"><span class="pg-time">12:20 – 13:00</span></div>
+              <div class="pg-sb"><span class="pg-tema">Visión y Futuro</span><div class="pg-tt">“Gobernar la inteligencia artificial agéntica: riesgos, ética y control de agentes”</div><div class="pg-nm">Roberto de Diego</div><div class="pg-rl">Consejero · Ex CEO de Jazztel y BT España</div><div class="pg-foot"><span class="pg-fr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>Madrid, España</span><span class="spk-more">Ver perfil →</span></div></div></a>
+            <a class="pg-sp" href="https://iaexpo.github.io/2027.Articulos/LuzAngelicaForero.html" target="_blank" rel="noopener"><div class="pg-ph" style="background-image:url('https://iaexpo.github.io/2027.Articulos/web/LuzAngelicaForero.jpg')"><span class="pg-time">14:00 – 14:40</span></div>
+              <div class="pg-sb"><span class="pg-tema">Mercadotecnia y Publicidad</span><div class="pg-tt">“Los 5 robos: cómo creamos un mes de contenido en un día con un equipo de agentes de IA”</div><div class="pg-nm">Luz Angélica Forero</div><div class="pg-rl">Cofundadora &amp; CMO · Lanza Fácil</div><div class="pg-foot"><span class="pg-fr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>Colombia</span><span class="spk-more">Ver perfil →</span></div></div></a>
+            <a class="pg-sp" href="https://iaexpo.github.io/2027.Articulos/SharonTirado.html" target="_blank" rel="noopener"><div class="pg-ph" style="background-image:url('https://iaexpo.github.io/2027.Articulos/web/SharonTirado.jpg')"><span class="pg-time">14:40 – 15:20</span></div>
+              <div class="pg-sb"><span class="pg-tema">Mercadotecnia y Publicidad</span><div class="pg-tt">“La IA no te va a reemplazar: te va a contratar”</div><div class="pg-nm">Sharon Tirado</div><div class="pg-rl">Fundadora · Infinia Media</div><div class="pg-foot"><span class="pg-fr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>Miami, EE. UU.</span><span class="spk-more">Ver perfil →</span></div></div></a>
+          </div>
+          <div class="pg-strip"><a class="pg-st c" href="https://iaexpo.github.io/2027.Articulos/EdgarGonzalez.html" target="_blank" rel="noopener"><b>11:00</b><span>Edgar González</span></a><div class="pg-st v"><b>11:40</b><span>Salón XperiencIA</span></div><a class="pg-st c" href="https://iaexpo.github.io/2027.Articulos/RobertoDeDiego.html" target="_blank" rel="noopener"><b>12:20</b><span>Roberto de Diego</span></a><div class="pg-st m"><b>13:00</b><span>Comida</span></div><a class="pg-st c" href="https://iaexpo.github.io/2027.Articulos/LuzAngelicaForero.html" target="_blank" rel="noopener"><b>14:00</b><span>Luz Angélica Forero</span></a><a class="pg-st c" href="https://iaexpo.github.io/2027.Articulos/SharonTirado.html" target="_blank" rel="noopener"><b>14:40</b><span>Sharon Tirado</span></a><div class="pg-st v"><b>15:20</b><span>Salón XperiencIA</span></div><a class="pg-st p" href="#speakers"><b>16:00</b><span>Panel en vivo</span></a><div class="pg-st m"><b>16:50</b><span>Cierre del día</span></div></div>
         </div>
+
+        <div class="pg-day reveal">
+          <div class="pg-head"><div><div class="pg-eye"><i></i>Sábado 30 de enero · Día 2 de conferencias</div><h3 class="pg-h3">Casos reales, <span class="pg-goldt">lecciones aplicables</span></h3></div><span class="pg-num n3">30</span></div>
+          <div class="pg-grid pg-grid4">
+            <a class="pg-sp" href="https://iaexpo.github.io/2027.Articulos/DrJavierNovoa.html" target="_blank" rel="noopener"><div class="pg-ph" style="background-image:url('https://iaexpo.github.io/2027.Articulos/web/DrJavierNovoa.jpg')"><span class="pg-time">11:00 – 11:40</span></div>
+              <div class="pg-sb"><span class="pg-tema">Cultura Empresarial</span><div class="pg-tt">“Cómo generar organizaciones potenciadas por inteligencia artificial”</div><div class="pg-nm">Dr. Javier Novoa</div><div class="pg-rl">Director General · Cultura Ágil</div><div class="pg-foot"><span class="pg-fr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>Ciudad de México</span><span class="spk-more">Ver perfil →</span></div></div></a>
+            <a class="pg-sp" href="https://iaexpo.github.io/2027.Articulos/GinaSerrano.html" target="_blank" rel="noopener"><div class="pg-ph" style="background-image:url('https://iaexpo.github.io/2027.Articulos/web/GinaSerrano.jpg')"><span class="pg-time">12:20 – 13:00</span></div>
+              <div class="pg-sb"><span class="pg-tema">Casos Reales</span><div class="pg-tt">“De los nervios a la claridad: inteligencia artificial aplicada al coaching en comunicación ejecutiva”</div><div class="pg-nm">Gina Serrano</div><div class="pg-rl">Coach en comunicación · Conductora de TV</div><div class="pg-foot"><span class="pg-fr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>Ciudad de México</span><span class="spk-more">Ver perfil →</span></div></div></a>
+            <a class="pg-sp" href="https://iaexpo.github.io/2027.Articulos/JuanDeLascurain.html" target="_blank" rel="noopener"><div class="pg-ph" style="background-image:url('https://iaexpo.github.io/2027.Articulos/web/JuanDeLascurain.jpg')"><span class="pg-time">13:00 – 13:40</span></div>
+              <div class="pg-sb"><span class="pg-tema">Casos Reales</span><div class="pg-tt">“La IA es magia, pero se necesita un mago para hacer magia”</div><div class="pg-nm">Juan de Lascuráin</div><div class="pg-rl">Artista y diseñador · Dream Big World</div><div class="pg-foot"><span class="pg-fr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>Ciudad de México</span><span class="spk-more">Ver perfil →</span></div></div></a>
+            <a class="pg-sp" href="https://iaexpo.github.io/2027.Articulos/NoeliaGonzalez.html" target="_blank" rel="noopener"><div class="pg-ph" style="background-image:url('https://iaexpo.github.io/2027.Articulos/web/NoeliaGonzalez.jpg')"><span class="pg-time">14:40 – 15:20</span></div>
+              <div class="pg-sb"><span class="pg-tema">Casos Reales</span><div class="pg-tt">“La IA ya hace la tarea. ¿Y ahora qué? El desafío de reinventar cómo enseñamos y aprendemos”</div><div class="pg-nm">Noelia González</div><div class="pg-rl">Docente universitaria · Directora de Voiceinteractivos</div><div class="pg-foot"><span class="pg-fr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>Argentina</span><span class="spk-more">Ver perfil →</span></div></div></a>
+          </div>
+          <div class="pg-strip"><a class="pg-st c" href="https://iaexpo.github.io/2027.Articulos/DrJavierNovoa.html" target="_blank" rel="noopener"><b>11:00</b><span>Dr. Javier Novoa</span></a><div class="pg-st v"><b>11:40</b><span>Salón XperiencIA</span></div><a class="pg-st c" href="https://iaexpo.github.io/2027.Articulos/GinaSerrano.html" target="_blank" rel="noopener"><b>12:20</b><span>Gina Serrano</span></a><a class="pg-st c" href="https://iaexpo.github.io/2027.Articulos/JuanDeLascurain.html" target="_blank" rel="noopener"><b>13:00</b><span>Juan de Lascuráin</span></a><div class="pg-st m"><b>13:40</b><span>Comida</span></div><a class="pg-st c" href="https://iaexpo.github.io/2027.Articulos/NoeliaGonzalez.html" target="_blank" rel="noopener"><b>14:40</b><span>Noelia González</span></a><a class="pg-st p" href="#speakers"><b>15:20</b><span>Panel en vivo</span></a><div class="pg-st g"><b>16:10</b><span>Clausura</span></div></div>
+        </div>
+
+        <div style="text-align:center;margin-top:28px;" class="reveal">
+          <a href="#tickets" class="btn-primary">Asegura tu lugar →</a>
+        </div>
+        <div class="pg-day reveal">
+          <div class="pg-head"><div><div class="pg-eye"><i></i>Jueves 28 de enero · Talleres prácticos</div><h3 class="pg-h3">Aprende haciendo, <span class="pg-goldt">resultados el mismo día</span></h3></div><span class="pg-num n1">28</span></div>
+          <div class="pg-grid">
+            <a class="pg-mag pg-tmag" href="#tickets"><span class="pg-badge">Talleres prácticos · 15:00 – 18:45</span>
+              <div class="pg-mi"><span class="pg-tema g">Hands-on · Salón Cedro y Salón Nogal</span><div class="pg-mt pg-big">4 talleres.<br>Máx. 20 personas.</div><div class="pg-rl">Dos sesiones con instructores expertos y atención personalizada. Sales con herramientas listas para usar.</div><div class="pg-price"><b>$100</b> <s>$400</s> USD · Early Bird</div><span class="pg-res">Reservar taller →</span></div></a>
+            <a class="pg-sp" href="https://iaexpo.github.io/2027.Articulos/NoeliaGonzalez.html" target="_blank" rel="noopener"><div class="pg-ph" style="background-image:url('https://iaexpo.github.io/2027.Articulos/web/NoeliaGonzalez.jpg')"><span class="pg-time">15:00 – 16:45</span><span class="pg-L LA pg-Lb">A</span></div>
+              <div class="pg-sb"><span class="pg-tema">Taller A · Salón Cedro</span><div class="pg-tt pg-tt2">¡Hola IA! ¿Nos Conocemos?</div><div class="pg-nm">Noelia González Pereyra</div><div class="pg-rl">Directora · Voiceinteractivos</div><div class="pg-foot"><span class="pg-fr">20 cupos · $100 USD</span><span class="spk-more">Ver perfil →</span></div></div></a>
+            <a class="pg-sp" href="#tickets"><div class="pg-ph" style="background-image:url('https://assets.cdn.filesafe.space/5RXj1eDQIjNx7eCHKaZA/media/6a558fef0bc316e6a67cc189.jpg')"><span class="pg-time">15:00 – 16:45</span><span class="pg-L LB pg-Lb">B</span></div>
+              <div class="pg-sb"><span class="pg-tema">Taller B · Salón Nogal</span><div class="pg-tt pg-tt2">Tu Equipo de IA: 5 Asistentes para Multiplicar tu Productividad</div><div class="pg-nm">Max Quiroz Martínez</div><div class="pg-rl">Director · Max &amp; Ruth Training</div><div class="pg-foot"><span class="pg-fr">20 cupos · $100 USD</span><span class="spk-more">Reservar →</span></div></div></a>
+            <a class="pg-sp" href="https://iaexpo.github.io/2027.Articulos/HernandoCharry.html" target="_blank" rel="noopener"><div class="pg-ph" style="background-image:url('https://iaexpo.github.io/2027.Articulos/HernandoCharry.bak.jpg')"><span class="pg-time">17:00 – 18:45</span><span class="pg-L LC pg-Lb">C</span></div>
+              <div class="pg-sb"><span class="pg-tema">Taller C · Salón Cedro</span><div class="pg-tt pg-tt2">Prospección Comercial usando IA</div><div class="pg-nm">Hernando Charry Celis</div><div class="pg-rl">Consultor y Speaker · Cofundador de NOVABIZ</div><div class="pg-foot"><span class="pg-fr">20 cupos · $100 USD</span><span class="spk-more">Ver perfil →</span></div></div></a>
+            <a class="pg-sp" href="#tickets"><div class="pg-ph" style="background-image:url('https://assets.cdn.filesafe.space/5RXj1eDQIjNx7eCHKaZA/media/6a7b6982c94680bcf1fbcf02.jpg')"><span class="pg-time">17:00 – 18:45</span><span class="pg-L LD pg-Lb">D</span></div>
+              <div class="pg-sb"><span class="pg-tema">Taller D · Salón Nogal</span><div class="pg-tt pg-tt2">Tu oficina inteligente en una mochila</div><div class="pg-nm">Pau Martí Felip</div><div class="pg-rl">Profesor y divulgador · IA aplicada</div><div class="pg-foot"><span class="pg-fr">20 cupos · $100 USD</span><span class="spk-more">Reservar →</span></div></div></a>
+          </div>
+          <div class="pg-strip"><a class="pg-st c" href="https://iaexpo.github.io/2027.Articulos/NoeliaGonzalez.html" target="_blank" rel="noopener"><b>15:00</b><span>Taller A · Noelia González</span></a><a class="pg-st c" href="#tickets"><b>15:00</b><span>Taller B · Max Quiroz</span></a><a class="pg-st c" href="https://iaexpo.github.io/2027.Articulos/HernandoCharry.html" target="_blank" rel="noopener"><b>17:00</b><span>Taller C · Hernando Charry</span></a><a class="pg-st c" href="#tickets"><b>17:00</b><span>Taller D · Pau Martí</span></a><div class="pg-st m"><b>18:45</b><span>Fin de talleres</span></div></div>
+        </div>
+
+
+        <p class="agd-note reveal">* El programa, los horarios, los ponentes y los talleres están sujetos a cambios sin previo aviso.</p>
       </div>
     </section>
 
+    <!-- OCULTA 2026-12-10: sección «Resolviendo tus Dudas». Para mostrarla, borra esta línea y la línea FIN OCULTA de abajo (y cambia los marcadores con ~~ de vuelta a comentarios normales).
     <div class="gd"></div>
 
-    <!-- ═══════════ 09 · OBJECIONES — ELIMINAR RAZONES PARA NO COMPRAR ═══════════ -->
+    <!~~ ═══════════ 09 · OBJECIONES — ELIMINAR RAZONES PARA NO COMPRAR ═══════════ ~~>
     <section id="objeciones">
       <div class="si">
         <div class="eyebrow">Resolviendo tus Dudas</div>
@@ -1473,6 +1591,7 @@
         </div>
       </div>
     </section>
+    FIN OCULTA «Resolviendo tus Dudas» -->
 
     <div class="gd"></div>
 
@@ -1727,9 +1846,10 @@
       </div>
     </section>
 
+    <!-- OCULTA 2026-12-10: sección «Los Cupos son Limitados». Para mostrarla, borra esta línea y la línea FIN OCULTA de abajo (y cambia los marcadores con ~~ de vuelta a comentarios normales).
     <div class="gd"></div>
 
-    <!-- ═══════════ 12 · URGENCIA — DAR UNA RAZÓN PARA ACTUAR AHORA ═══════════ -->
+    <!~~ ═══════════ 12 · URGENCIA — DAR UNA RAZÓN PARA ACTUAR AHORA ═══════════ ~~>
     <section id="urgencia">
       <div class="si">
         <div class="eyebrow">Los Cupos son Limitados</div>
@@ -1751,6 +1871,7 @@
         </div>
       </div>
     </section>
+    FIN OCULTA «Los Cupos son Limitados» -->
 
     <div class="gd"></div>
 
