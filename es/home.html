@@ -935,6 +935,10 @@
       .pg-mags { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 36px; }
       .pg-mags .pg-mag { min-height: 440px; }
       .pg-mags .pg-mt { font-size: 26px; }
+      .pg-mags .pg-mf { width: 132px; height: 132px; border-width: 4px; margin-bottom: 14px; }
+      .pg-mags .pg-mag-bd .pg-mf { object-position: center 15%; }
+      .pg-mags .pg-mag { min-height: 500px; }
+      @media(max-width:560px) { .pg-mags .pg-mf { width: 108px; height: 108px; } .pg-mags .pg-mag { min-height: 460px; } }
       @media(max-width:760px) { .pg-mags { grid-template-columns: 1fr; } .pg-mags .pg-mag { min-height: 400px; } }
       .pg-magistrales { margin-top: 36px; }
       .pg-magistrales .spk-hero:first-child { grid-column: auto; }
@@ -1496,7 +1500,7 @@
         <div class="pg-mags reveal">
             <a class="pg-mag" href="https://iaexpo.github.io/2027.Articulos/DrJorgeLozoya.html" target="_blank" rel="noopener" style="background-image:url('https://iaexpo.github.io/2027.Articulos/web/fantastico.jpg')"><span class="pg-badge">Sesión magistral · Vie 29 · 10:10 – 11:00</span>
               <div class="pg-mi"><img class="pg-mf" src="https://iaexpo.github.io/2027.Articulos/web/DrJorgeLozoya.jpg" alt="Dr. Jorge Lozoya" loading="lazy"><span class="pg-tema g">Visión y Futuro</span><div class="pg-mt">El Fantástico: de la historia a la experiencia inmersiva</div><div class="pg-nm">Dr. Jorge Lozoya</div><div class="pg-rl">Profesor Investigador · Tecnológico de Monterrey · líder de El Fantástico</div><span class="spk-more pg-more">Ver perfil →</span></div></a>
-            <div class="pg-mag" style="background-image:url('https://iaexpo.github.io/2027.Articulos/web/bdrive.jpg')"><span class="pg-badge">Sesión magistral · Sáb 30 · 10:10 – 11:00</span>
+            <div class="pg-mag pg-mag-bd" style="background-image:url('https://iaexpo.github.io/www/logos/b-drive.jpg')"><span class="pg-badge">Sesión magistral · Sáb 30 · 10:10 – 11:00</span>
               <div class="pg-mi"><img class="pg-mf" src="https://iaexpo.github.io/2027.Articulos/web/bdrive.jpg" alt="b-drive" loading="lazy"><span class="pg-tema g">Visión y Futuro</span><div class="pg-mt">Robots humanoides en el escenario</div><div class="pg-nm">b-drive</div><div class="pg-rl">Automatización inteligente y robótica · ponente por anunciar</div></div></div>
         </div>
 
