@@ -1,6 +1,6 @@
 <style>
   .iab { --azul:#0b3d91; --acento:#00a6d6; --fondo:#f4f7fb; --borde:#dbe3ee; --texto:#1c2733; --barra:56px;
-         position:relative; display:flex; height:85vh; min-height:520px; font-family:Arial,Helvetica,sans-serif;
+         position:relative; display:flex; height:var(--iab-alto, max(110vh, 1300px)); min-height:520px; font-family:Arial,Helvetica,sans-serif;
          color:var(--texto); background:#fff; border:1px solid var(--borde); border-radius:10px; overflow:hidden; }
   .iab * { box-sizing:border-box; }
 
@@ -78,8 +78,11 @@
                 background:rgba(10,20,40,.45); opacity:0; pointer-events:none; transition:opacity .25s; }
     .iab.abierto .iab-velo { opacity:1; pointer-events:auto; }
 
-    .iab-visor { flex:none; height:78vh; height:calc(100svh - 130px); min-height:420px; }
+    .iab-visor { flex:none; height:var(--iab-alto, max(110vh, 1300px)); min-height:420px; }
   }
+  .iab-ampliar { display:block; margin:12px 0 0 auto; padding:9px 14px; font:600 13px Arial,Helvetica,sans-serif;
+                 color:#0b3d91; background:#fff; border:1px solid #dbe3ee; border-radius:8px; cursor:pointer; }
+  .iab-ampliar:hover, .iab-ampliar:focus-visible { border-color:#00a6d6; color:#007fa5; }
   @media (prefers-reduced-motion:reduce) { .iab * { transition:none !important; } }
 </style>
 
@@ -108,6 +111,7 @@
     <iframe id="iab-frame" title="Noticia" loading="lazy"></iframe>
   </main>
 </div>
+<button type="button" class="iab-ampliar" id="iab-ampliar" aria-controls="iab">Ampliar índice y noticia</button>
 
 <script>
 (function () {
@@ -1121,6 +1125,13 @@
   var txtF   = document.getElementById("iab-fecha");
   var txtT   = document.getElementById("iab-titulo");
   var movil  = window.matchMedia("(max-width:768px)");
+  var ampliar = document.getElementById("iab-ampliar");
+
+  ampliar.addEventListener("click", function () {
+    var panel = movil.matches ? raiz.querySelector(".iab-visor") : raiz;
+    var alto = Math.ceil(panel.getBoundingClientRect().height);
+    raiz.style.setProperty("--iab-alto", (alto + 600) + "px");
+  });
 
   /* Agrupar por fecha (más reciente primero) y crear lista plana en el mismo orden */
   var grupos = {};
